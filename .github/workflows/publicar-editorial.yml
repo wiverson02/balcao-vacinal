@@ -1,0 +1,148 @@
+name: Publicar editorial
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  statuses: read
+
+concurrency:
+  group: publicar-editorial
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Exigir execução a partir de main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Execute este workflow selecionando a branch main."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Verificar secrets obrigatórios
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          EDITOR_EMAIL: ${{ secrets.EDITOR_EMAIL }}
+          EDITOR_PASSWORD: ${{ secrets.EDITOR_PASSWORD }}
+        run: |
+          faltando=0
+          for nome in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY EDITOR_EMAIL EDITOR_PASSWORD; do
+            if [ -z "${!nome}" ]; then
+              echo "::error::Configure o secret $nome no repositório."
+              faltando=1
+            fi
+          done
+          exit "$faltando"
+
+      - name: Verificar PR de publicação em aberto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prs_abertos=$(gh pr list \
+            --base main \
+            --state open \
+            --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("automation/publicacao-editorial-"))] | length')
+
+          if [ "$prs_abertos" -gt 0 ]; then
+            echo "::error::Já existe um PR automatizado de publicação aberto. Revise-o antes de iniciar outra publicação."
+            exit 1
+          fi
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Exportar conteúdo aprovado e validar
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          EDITOR_EMAIL: ${{ secrets.EDITOR_EMAIL }}
+          EDITOR_PASSWORD: ${{ secrets.EDITOR_PASSWORD }}
+        run: npm run publicar
+
+      - name: Verificar alterações
+        id: alteracoes
+        run: |
+          if git diff --quiet -- src/data; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Os dados públicos já estão atualizados."
+            exit 0
+          fi
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Criar branch e abrir PR
+        if: steps.alteracoes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="automation/publicacao-editorial-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/calendario.json src/data/fontes.json src/data/guia_vacinas.json src/data/meta.json
+          git commit -m "chore: publica dados editoriais"
+          git push origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Publica dados editoriais aprovados" \
+            --body "Atualiza os JSONs públicos com os dados aprovados no Supabase. O comando \`npm run publicar\` validou a exportação e executou os testes. Este PR será mesclado automaticamente somente depois que os previews da Vercel para o site e o painel forem concluídos com sucesso."
+
+      - name: Aguardar previews Vercel
+        id: vercel
+        if: steps.alteracoes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="automation/publicacao-editorial-${GITHUB_RUN_ID}"
+          pr_number=$(gh pr view "$branch" --json number --jq '.number')
+          pr_sha=$(gh pr view "$pr_number" --json headRefOid --jq '.headRefOid')
+          echo "number=$pr_number" >> "$GITHUB_OUTPUT"
+
+          for tentativa in $(seq 1 90); do
+            estados=$(gh api "repos/$GITHUB_REPOSITORY/commits/$pr_sha/status")
+            site=$(printf '%s' "$estados" | jq -r --arg contexto "Vercel – balcao-vacinal" '[.statuses[] | select(.context == $contexto)] | (max_by(.updated_at) | .state) // ""')
+            painel=$(printf '%s' "$estados" | jq -r --arg contexto "Vercel – balcao-vacinal-admin" '[.statuses[] | select(.context == $contexto)] | (max_by(.updated_at) | .state) // ""')
+
+            if [ "$site" = "failure" ] || [ "$site" = "error" ] || [ "$painel" = "failure" ] || [ "$painel" = "error" ]; then
+              echo "::error::Um preview da Vercel falhou. O PR permanecerá aberto e não será publicado."
+              exit 1
+            fi
+
+            if [ "$site" = "success" ] && [ "$painel" = "success" ]; then
+              echo "Os previews do site e do painel passaram."
+              exit 0
+            fi
+
+            sleep 20
+          done
+
+          echo "::error::Os previews da Vercel não ficaram prontos em 30 minutos. O PR permanecerá aberto."
+          exit 1
+
+      - name: Mesclar após validações
+        if: steps.alteracoes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.vercel.outputs.number }}
+        run: |
+          gh pr merge "$PR_NUMBER" --merge
+          estado=$(gh pr view "$PR_NUMBER" --json state --jq '.state')
+          if [ "$estado" != "MERGED" ]; then
+            echo "::error::O GitHub não confirmou a mesclagem do PR."
+            exit 1
+          fi

@@ -362,7 +362,7 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
   return (
     <section>
       <h1>Guia clínico-comercial</h1>
-      <p className="ajuda">Somente vacinas aprovadas com fonte vinculada entram em src/data/guia_vacinas.json após executar a publicação explicitamente.</p>
+      <p className="ajuda">Somente vacinas aprovadas com fonte vinculada entram no app; a publicação passa por exportação, testes e validação dos previews.</p>
       <section className="fila-revisao" aria-label="Fila editorial do Guia">
         <div className="resumo-guia" aria-label="Resumo das fichas">
           <span><b>{vacinas.length}</b> fichas</span>

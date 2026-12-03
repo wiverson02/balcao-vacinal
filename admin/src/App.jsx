@@ -404,8 +404,7 @@ function Painel({ email }) {
         </section>
       </main>
       <footer>
-        Só itens com status <b>aprovado</b> chegam ao app. As mudanças daqui só aparecem no site depois de rodar
-        <code> npm run publicar</code> no projeto. Revise os JSONs gerados, faça commit e envie para <code>main</code>; o deploy público é automático.
+        Só itens com status <b>aprovado</b> chegam ao app. Com a automação configurada, alterações aprovadas passam por exportação, testes e previews antes da publicação automática.
       </footer>
     </>
   );
