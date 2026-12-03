@@ -28,7 +28,14 @@
      [
       "Hexavalente",
       "Difteria, tétano, coqueluche, poliomielite, Hib e hepatite B",
-      "1ª dose."
+      "1ª dose.",
+      [],
+      {
+       "marcas": "Hexaxim® (Sanofi) ou Infanrix Hexa® (GSK)",
+       "diferencial_sus": "Hexavalente acelular (6 em 1)",
+       "beneficio": "Reúne seis proteções em uma única vacina, com componente acelular contra a coqueluche, que a SBIm considera preferível por causar eventos adversos menos frequentes e menos intensos. Menos picadas para o bebê em cada visita.",
+       "ficha_imunizacao": ""
+      }
      ],
      [
       "Pneumocócica conjugada",

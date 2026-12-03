@@ -49,13 +49,19 @@ describe("calendario.json: vacinas (nome, protege contra, esquema)",()=>{
     cal[modo].crianca.forEach(f=>f[1].forEach(v=>todas.push([`${modo} / ${f[0]}`,v])));
     Object.entries(cal[modo].grupos).forEach(([g,l])=>l.forEach(v=>todas.push([`${modo} / ${g}`,v])));
   }
-  it("toda vacina tem 3 textos e, opcionalmente, uma lista de blocos extras válidos",()=>{
+  it("toda vacina tem 3 textos e, opcionalmente, extras e campos comerciais válidos",()=>{
     todas.forEach(([onde,v])=>{
-      expect([3,4],`${onde}: ${JSON.stringify(v)}`).toContain(v.length);
+      expect([3,4,5],`${onde}: ${JSON.stringify(v)}`).toContain(v.length);
       v.slice(0,3).forEach((x,i)=>expect(texto(x),`${onde} / ${v[0]}: campo ${i} vazio ou com espaço sobrando`).toBe(true));
-      if(v.length===4){
+      if(v.length>=4){
         expect(Array.isArray(v[3]),`${onde} / ${v[0]}: extras`).toBe(true);
         v[3].forEach((extra)=>expect(["alerta","nota","esquema","contraindicacao"]).toContain(extra.tipo));
+      }
+      if(v.length===5){
+        expect(v[4]&&typeof v[4]==="object"&&!Array.isArray(v[4]),`${onde} / ${v[0]}: campos comerciais`).toBe(true);
+        ["marcas","diferencial_sus","beneficio","ficha_imunizacao"].forEach((campo)=>{
+          expect(v[4][campo]===null||typeof v[4][campo]==="string",`${onde} / ${v[0]}: ${campo}`).toBe(true);
+        });
       }
     });
   });
