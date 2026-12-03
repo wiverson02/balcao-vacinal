@@ -11,3 +11,4 @@ fontes/
 .env.local
 .env.*.local
 admin/.env.local
+supabase/.temp/
