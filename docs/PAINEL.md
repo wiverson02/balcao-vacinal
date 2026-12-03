@@ -6,6 +6,8 @@ O painel é uma bancada de edição. O app público **não lê o Supabase**: ele
 Painel (admin/) → Supabase → npm run publicar → JSONs em src/data → commit/push → Vercel
 ```
 
+Para executar `npm run publicar` localmente, use Node.js 22 ou superior: a versão atual do cliente Supabase exige o WebSocket nativo disponível nessa versão.
+
 Só itens com status **aprovado** vão para o app. Rascunho e arquivado ficam no banco.
 
 ## Acesso em produção
