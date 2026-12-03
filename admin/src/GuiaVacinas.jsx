@@ -392,7 +392,7 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
             </select>
           </label>
           <label>
-            Fonte
+            Filtrar por fonte
             <select value={filtroFonte} disabled={Boolean(editando)} onChange={(evento) => setFiltroFonte(evento.target.value)}>
               <option value="todas">Todas</option>
               <option value="sem-fonte">Sem fonte válida</option>

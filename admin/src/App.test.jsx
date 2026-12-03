@@ -159,12 +159,18 @@ describe("tela de vacinas", () => {
     await screen.findByText("BCG");
     fireEvent.click(screen.getAllByRole("button", { name: "Editar" })[0]);
     fireEvent.change(screen.getByLabelText("Esquema"), { target: { value: "  Dose única, ao nascer  " } });
+    fireEvent.change(screen.getByLabelText("Nomes comerciais"), { target: { value: "  Marca comercial  " } });
+    fireEvent.change(screen.getByLabelText("Diferencial exibido no resumo"), { target: { value: "  Diferencial  " } });
+    fireEvent.change(screen.getByLabelText("Por que recomendar?"), { target: { value: "  Benefício  " } });
+    fireEvent.change(screen.getByLabelText("Ficha de imunização"), { target: { value: "  Ficha  " } });
     fireEvent.change(screen.getByLabelText("Página"), { target: { value: "  " } });
     fireEvent.click(screen.getByRole("button", { name: "Revisar e aprovar" }));
     expect(api.atualizarItem).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Confirmar aprovação" }));
     await waitFor(() => expect(api.atualizarItem).toHaveBeenCalledWith("i1", {
       nome: "BCG", protege: "Tuberculose", esquema: "Dose única, ao nascer",
+      marcas: "Marca comercial", diferencial_sus: "Diferencial",
+      beneficio: "Benefício", ficha_imunizacao: "Ficha",
       fonte_id: "f1", pagina: null, trecho: null, status: "aprovado", extras: [],
     }));
   });
