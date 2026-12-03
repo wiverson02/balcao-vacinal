@@ -24,8 +24,14 @@ export function linhasDoCalendario(calendario, meta) {
     const novoBloco = (tipo, rotulo, idadeMin, vacinas) => {
       const fonteId = meta.secoes[chaveSecao(rede, tipo, rotulo)]?.[0] ?? null;
       blocos.push({ rede, tipo, rotulo, idade_min_meses: idadeMin, ordem: ++ordemBloco });
-      vacinas.forEach(([nome, protege, esquema, extras], i) => {
-        itens.push({
+      vacinas.forEach(([nome, protege, esquema, extras, camposCard], i) => {
+        const camposComerciais = {
+          marcas: camposCard?.marcas ?? null,
+          diferencial_sus: camposCard?.diferencial_sus ?? null,
+          beneficio: camposCard?.beneficio ?? null,
+          ficha_imunizacao: camposCard?.ficha_imunizacao ?? null,
+        };
+        const item = {
           bloco_ref: chaveBloco(rede, tipo, rotulo),
           ordem: i + 1,
           nome,
@@ -34,7 +40,11 @@ export function linhasDoCalendario(calendario, meta) {
           extras: extras ?? [],
           fonte_id: fonteId,
           status: "aprovado",
-        });
+        };
+        for (const [campo, valor] of Object.entries(camposComerciais)) {
+          if (valor !== null) item[campo] = valor;
+        }
+        itens.push(item);
       });
     };
     for (const [rotulo, vacinas, idadeMin] of calendario[rede].crianca) novoBloco("faixa", rotulo, idadeMin, vacinas);
@@ -70,7 +80,15 @@ export function calendarioDasLinhas({ blocos, itens }, base) {
       .sort(porOrdem)
       .map((i) => {
         const vacina = [i.nome, i.protege, i.esquema];
-        if (i.extras?.length) vacina.push(i.extras);
+        const camposCard = {
+          marcas: i.marcas ?? null,
+          diferencial_sus: i.diferencial_sus ?? null,
+          beneficio: i.beneficio ?? null,
+          ficha_imunizacao: i.ficha_imunizacao ?? null,
+        };
+        const temCamposCard = Object.values(camposCard).some((valor) => valor !== null);
+        if (i.extras?.length || temCamposCard) vacina.push(i.extras ?? []);
+        if (temCamposCard) vacina.push(camposCard);
         return vacina;
       });
   for (const rede of REDES) {

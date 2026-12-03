@@ -157,6 +157,11 @@ function validarEstruturaEditorial(exportacao) {
         }
       });
     }
+    for (const campo of ["marcas", "diferencial_sus", "beneficio", "ficha_imunizacao"]) {
+      if (item[campo] != null && typeof item[campo] !== "string") {
+        problemas.push(`${nome} tem ${campo} inválido.`);
+      }
+    }
   });
 
   if (!itens.some((item) => objeto(item) && item.status === "aprovado")) {

@@ -43,6 +43,12 @@ kbd { padding: 3px 7px; border: 1px solid var(--borda); border-radius: 5px; back
 .item.rascunho { border-style: dashed; } .item.arquivado { opacity: .6; }
 .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .acoes { margin-left: auto; display: flex; gap: 4px; }
+.fila-revisao { display: grid; gap: 10px; margin: 16px 0; padding: 14px; border: 1px solid var(--borda); border-radius: 10px; background: #fff; }
+.resumo-guia { display: flex; flex-wrap: wrap; gap: 6px 18px; color: #555b73; font-size: 14px; }
+.resumo-guia b { color: var(--texto); }
+.filtros-guia { display: grid; grid-template-columns: minmax(0, 2fr) minmax(140px, 1fr) minmax(160px, 1fr); gap: 10px; }
+.filtros-guia label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.fonte-resumo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; color: #555b73; }
 .esquema { margin: 6px 0 0; font-size: 14px; color: #3a4059; }
 .chip { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
 .chip.aprovado { color: var(--verde); } .chip.rascunho { color: var(--amarelo); } .chip.arquivado { color: #666; }
@@ -55,7 +61,7 @@ input, select, textarea { font: inherit; padding: 7px 9px; border: 1px solid var
 .grupo-campos label small { font-weight: 400; }
 .vazio { padding: 14px; border: 1px dashed var(--borda); border-radius: 8px; color: #555b73; }
 code { background: #eceefa; padding: 1px 5px; border-radius: 4px; }
-@media (max-width: 640px) { .duas { grid-template-columns: 1fr; } .acoes { margin-left: 0; } .resultado-global small { width: 100%; margin-left: 0; } }
+@media (max-width: 640px) { .duas, .filtros-guia { grid-template-columns: 1fr; } .acoes { margin-left: 0; } .resultado-global small { width: 100%; margin-left: 0; } }
 
 .studio { margin: 12px 0; }
 .studio-grade { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); align-items: start; gap: 14px; }

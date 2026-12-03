@@ -1,8 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { CardConferenciaFonte, StudioSplit } from "./Studio";
 import Card from "../../src/components/Card";
+import produtos from "../../src/data/produtos.json";
 
-const vazio = { nome: "", protege: "", esquema: "", fonte_id: "", pagina: "", trecho: "", extras: [] };
+const vazio = {
+  nome: "",
+  protege: "",
+  esquema: "",
+  fonte_id: "",
+  pagina: "",
+  trecho: "",
+  marcas: "",
+  diferencial_sus: "",
+  beneficio: "",
+  ficha_imunizacao: "",
+  extras: [],
+};
 const limpar = (v) => (v.trim() === "" ? null : v.trim());
 const TIPOS_EXTRA = [
   ["alerta", "Alerta"],
@@ -17,6 +30,10 @@ export default function ItemForm({ item, fontes, onSalvar, onCancelar, onExcluir
   const [v, setV] = useState(() => ({
     ...vazio,
     ...item,
+    marcas: item?.marcas ?? (privado ? produtos.CN[item?.nome]?.marcas : "") ?? "",
+    diferencial_sus: item?.diferencial_sus ?? (privado ? produtos.CN[item?.nome]?.diferencial_sus : "") ?? "",
+    beneficio: item?.beneficio ?? (privado ? produtos.CN[item?.nome]?.beneficio : "") ?? "",
+    ficha_imunizacao: item?.ficha_imunizacao ?? (privado ? produtos.FI[item?.nome] : "") ?? "",
     fonte_id: item?.fonte_id ?? "",
     pagina: item?.pagina ?? "",
     trecho: item?.trecho ?? "",
@@ -41,6 +58,10 @@ export default function ItemForm({ item, fontes, onSalvar, onCancelar, onExcluir
         fonte_id: limpar(v.fonte_id),
         pagina: limpar(v.pagina),
         trecho: limpar(v.trecho),
+        marcas: v.marcas.trim(),
+        diferencial_sus: v.diferencial_sus.trim(),
+        beneficio: v.beneficio.trim(),
+        ficha_imunizacao: v.ficha_imunizacao.trim(),
         status,
         extras: v.extras.map((extra) => ({
           tipo: extra.tipo,
@@ -67,8 +88,20 @@ export default function ItemForm({ item, fontes, onSalvar, onCancelar, onExcluir
 
   const preview = (
     <Card
-      v={[v.nome.trim() || "Nome da vacina", v.protege.trim(), v.esquema.trim(), v.extras]}
+      v={[
+        v.nome.trim() || "Nome da vacina",
+        v.protege.trim(),
+        v.esquema.trim(),
+        v.extras,
+        {
+          marcas: v.marcas,
+          diferencial_sus: v.diferencial_sus,
+          beneficio: v.beneficio,
+          ficha_imunizacao: v.ficha_imunizacao,
+        },
+      ]}
       privado={privado}
+      expandido
     />
   );
 
@@ -78,6 +111,14 @@ export default function ItemForm({ item, fontes, onSalvar, onCancelar, onExcluir
         <label>Nome da vacina<input {...campo("nome")} required /></label>
         <label>Protege contra<input {...campo("protege")} required /></label>
         <label>Esquema<textarea rows={3} {...campo("esquema")} required /></label>
+        <fieldset className="grupo-campos">
+          <legend>Conteúdo complementar do card</legend>
+          <label>Nomes comerciais<textarea rows={2} {...campo("marcas")} /></label>
+          <label>Diferencial exibido no resumo<textarea rows={2} {...campo("diferencial_sus")} /></label>
+          <label>Por que recomendar?<textarea rows={4} {...campo("beneficio")} /></label>
+          <label>Ficha de imunização<textarea rows={4} {...campo("ficha_imunizacao")} /></label>
+          <small className="ajuda">Os valores existentes do catálogo são carregados como ponto de partida e ficam salvos no item ao gravar.</small>
+        </fieldset>
         <div className="duas">
           <label>
             Fonte

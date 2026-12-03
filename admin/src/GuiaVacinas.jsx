@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   apagarGuiaVacina,
   atualizarGuiaVacina,
@@ -36,6 +36,11 @@ const TIPOS_EXTRA = [
   ["esquema", "Esquema"],
   ["contraindicacao", "Contraindicação"],
 ];
+const normalizarBusca = (texto) => String(texto ?? "")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase()
+  .trim();
 
 const slugify = (texto) => texto
   .normalize("NFD")
@@ -132,7 +137,7 @@ function GuiaVacinaForm({ vacina, fontes, ordem, onSalvar, onCancelar, salvando:
     ...Object.fromEntries(CAMPOS_LISTA.map(([nome]) => [nome, textoParaLista(valores[nome])])),
     extras,
   };
-  const preview = <Card {...criarModeloCardGuia(valores.nome.trim() || "Nova vacina", dadosPreview)} />;
+  const preview = <Card {...criarModeloCardGuia(valores.nome.trim() || "Nova vacina", dadosPreview)} expandido />;
 
   return (
     <StudioSplit preview={preview}>
@@ -246,6 +251,9 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
   const [retryAction, setRetryAction] = useState(null);
+  const [busca, setBusca] = useState("");
+  const [filtroStatus, setFiltroStatus] = useState("todos");
+  const [filtroFonte, setFiltroFonte] = useState("todas");
 
   const carregar = useCallback(async () => {
     setErro("");
@@ -264,6 +272,9 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
   useEffect(() => { carregar(); }, [carregar]);
   useEffect(() => {
     if (foco?.tipo !== "guia" || !vacinas.some((vacina) => vacina.id === foco.id)) return;
+    setBusca("");
+    setFiltroStatus("todos");
+    setFiltroFonte("todas");
     setEditando(foco.id);
     onFocoConsumido?.();
   }, [foco, vacinas, onFocoConsumido]);
@@ -284,6 +295,34 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
       setSalvando(false);
     }
   };
+
+  const fontesPorId = useMemo(() => new Map(fontes.map((fonte) => [fonte.id, fonte])), [fontes]);
+  const contagens = useMemo(() => vacinas.reduce((resultado, vacina) => {
+    resultado[vacina.status] = (resultado[vacina.status] ?? 0) + 1;
+    const fonte = fontesPorId.get(vacina.fonte_id);
+    if (!fonte) resultado.semFonte += 1;
+    else if (!fonte.conferido_em) resultado.fontePendente += 1;
+    return resultado;
+  }, { rascunho: 0, aprovado: 0, arquivado: 0, semFonte: 0, fontePendente: 0 }), [vacinas, fontesPorId]);
+  const vacinasFiltradas = useMemo(() => {
+    const consulta = normalizarBusca(busca);
+    return vacinas.filter((vacina) => {
+      if (filtroStatus !== "todos" && vacina.status !== filtroStatus) return false;
+      const fonte = fontesPorId.get(vacina.fonte_id);
+      if (filtroFonte === "sem-fonte" && fonte) return false;
+      if (filtroFonte === "nao-conferida" && (!fonte || fonte.conferido_em)) return false;
+      if (filtroFonte === "conferida" && !fonte?.conferido_em) return false;
+      const texto = normalizarBusca([
+        vacina.nome,
+        vacina.rede,
+        vacina.status,
+        fonte?.instituicao,
+        fonte?.titulo,
+      ].join(" "));
+      return !consulta || texto.includes(consulta);
+    });
+  }, [busca, filtroFonte, filtroStatus, fontesPorId, vacinas]);
+  const filtrosAtivos = Boolean(busca.trim()) || filtroStatus !== "todos" || filtroFonte !== "todas";
 
   const mover = async (vacina, direcao) => {
     setErro("");
@@ -324,6 +363,59 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
     <section>
       <h1>Guia clínico-comercial</h1>
       <p className="ajuda">Somente vacinas aprovadas com fonte vinculada entram em src/data/guia_vacinas.json após executar a publicação explicitamente.</p>
+      <section className="fila-revisao" aria-label="Fila editorial do Guia">
+        <div className="resumo-guia" aria-label="Resumo das fichas">
+          <span><b>{vacinas.length}</b> fichas</span>
+          <span><b>{contagens.rascunho}</b> rascunhos</span>
+          <span><b>{contagens.semFonte}</b> sem fonte válida</span>
+          <span><b>{contagens.fontePendente}</b> com fonte não conferida</span>
+        </div>
+        <div className="filtros-guia">
+          <label>
+            Buscar ficha ou fonte
+            <input
+              type="search"
+              value={busca}
+              disabled={Boolean(editando)}
+              onChange={(evento) => setBusca(evento.target.value)}
+              placeholder="Ex.: Hexavalente, SBIm"
+              autoComplete="off"
+            />
+          </label>
+          <label>
+            Status
+            <select value={filtroStatus} disabled={Boolean(editando)} onChange={(evento) => setFiltroStatus(evento.target.value)}>
+              <option value="todos">Todos</option>
+              <option value="rascunho">Rascunhos</option>
+              <option value="aprovado">Aprovadas</option>
+              <option value="arquivado">Arquivadas</option>
+            </select>
+          </label>
+          <label>
+            Fonte
+            <select value={filtroFonte} disabled={Boolean(editando)} onChange={(evento) => setFiltroFonte(evento.target.value)}>
+              <option value="todas">Todas</option>
+              <option value="sem-fonte">Sem fonte válida</option>
+              <option value="nao-conferida">Não conferida</option>
+              <option value="conferida">Conferida</option>
+            </select>
+          </label>
+        </div>
+        <div className="linha">
+          <small className="ajuda" aria-live="polite">
+            Exibindo {vacinasFiltradas.length} de {vacinas.length} fichas.
+            {filtrosAtivos && " Limpe os filtros para reordenar a lista completa."}
+            {editando && " Finalize ou cancele a edição para alterar os filtros."}
+          </small>
+          {filtrosAtivos && (
+            <button type="button" disabled={Boolean(editando)} onClick={() => {
+              setBusca("");
+              setFiltroStatus("todos");
+              setFiltroFonte("todas");
+            }}>Limpar filtros</button>
+          )}
+        </div>
+      </section>
       {erro && (
         <div className="erro" role="alert">
           <p>{erro}</p>
@@ -332,18 +424,31 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
       )}
       {carregando && <p role="status">Carregando fichas do Guia...</p>}
       <ul className="lista">
-        {vacinas.map((vacina, indice) => (
+        {vacinasFiltradas.map((vacina) => {
+          const fonte = fontesPorId.get(vacina.fonte_id);
+          const indiceNaLista = vacinas.findIndex((registro) => registro.id === vacina.id);
+          return (
           <li key={vacina.id} className={`item ${vacina.status}`}>
             <div className="linha">
               <b>{vacina.nome}</b>
               <span className={`chip ${vacina.status}`}>{vacina.status}</span>
-              <small>{vacina.fonte_id ?? "sem fonte"} · {vacina.rede}</small>
+              <small className="fonte-resumo">
+                {fonte
+                  ? `${fonte.instituicao} · ${fonte.titulo}`
+                  : vacina.fonte_id ? "Fonte vinculada não encontrada" : "Sem fonte vinculada"}
+                {fonte && (
+                  <span className={`chip ${fonte.conferido_em ? "aprovado" : "rascunho"}`}>
+                    {fonte.conferido_em ? `Conferida em ${fonte.conferido_em}` : "Não conferida"}
+                  </span>
+                )}
+                <span className="chip">{vacina.rede}</span>
+              </small>
               <time className="atualizado-em" dateTime={vacina.atualizado_em ?? ""}>
                 Atualizado em {formatarAtualizadoEm(vacina.atualizado_em)}
               </time>
               <span className="acoes">
-                <button aria-label={`Subir ${vacina.nome}`} disabled={Boolean(erro) || salvando || carregando || indice === 0} onClick={() => mover(vacina, -1)}>↑</button>
-                <button aria-label={`Descer ${vacina.nome}`} disabled={Boolean(erro) || salvando || carregando || indice === vacinas.length - 1} onClick={() => mover(vacina, 1)}>↓</button>
+                <button aria-label={`Subir ${vacina.nome}`} title={filtrosAtivos ? "Limpe os filtros para reordenar" : undefined} disabled={Boolean(erro) || salvando || carregando || filtrosAtivos || indiceNaLista === 0} onClick={() => mover(vacina, -1)}>↑</button>
+                <button aria-label={`Descer ${vacina.nome}`} title={filtrosAtivos ? "Limpe os filtros para reordenar" : undefined} disabled={Boolean(erro) || salvando || carregando || filtrosAtivos || indiceNaLista === vacinas.length - 1} onClick={() => mover(vacina, 1)}>↓</button>
                 <button disabled={Boolean(erro) || salvando || carregando} onClick={() => setEditando(editando === vacina.id ? null : vacina.id)}>Editar</button>
                 <button className="perigo" disabled={Boolean(erro) || salvando || carregando} onClick={() => excluir(vacina)}>Excluir</button>
               </span>
@@ -359,7 +464,11 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
               />
             )}
           </li>
-        ))}
+          );
+        })}
+        {!carregando && vacinasFiltradas.length === 0 && (
+          <li className="vazio">Nenhuma ficha corresponde aos filtros selecionados.</li>
+        )}
       </ul>
       {editando === "novo" ? (
         <GuiaVacinaForm
@@ -370,7 +479,12 @@ export default function GuiaVacinas({ onAlteracao, foco, onFocoConsumido }) {
           onCancelar={() => setEditando(null)}
         />
       ) : (
-        <button className="primario" disabled={Boolean(erro) || carregando || salvando} onClick={() => setEditando("novo")}>+ Nova vacina no guia</button>
+        <button className="primario" disabled={Boolean(erro) || carregando || salvando} onClick={() => {
+          setBusca("");
+          setFiltroStatus("todos");
+          setFiltroFonte("todas");
+          setEditando("novo");
+        }}>+ Nova vacina no guia</button>
       )}
     </section>
   );
