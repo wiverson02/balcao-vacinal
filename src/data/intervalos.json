@@ -42,9 +42,27 @@
   "meses"
  ],
  [
-  "HPV (2 doses)",
+  "HPV9 (<20 anos, 2 doses)",
   6,
   "6 meses",
+  "meses"
+ ],
+ [
+  "HPV9 20+: 2ª dose (1 mês após a 1ª)",
+  1,
+  "1 mês; intervalo recomendado de 1 a 2 meses após a 1ª dose",
+  "meses"
+ ],
+ [
+  "HPV9 20+: 2ª dose (2 meses após a 1ª)",
+  2,
+  "2 meses; intervalo recomendado de 1 a 2 meses após a 1ª dose",
+  "meses"
+ ],
+ [
+  "HPV9 20+: 3ª dose (6 meses após a 1ª)",
+  6,
+  "6 meses após a 1ª dose",
   "meses"
  ],
  [

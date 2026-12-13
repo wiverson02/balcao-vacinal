@@ -152,6 +152,11 @@
       "Febre amarela",
       "Febre amarela",
       "1ª dose."
+     ],
+     [
+      "Influenza",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     9
@@ -188,6 +193,11 @@
       "Meningocócica B",
       "Meningite e sepse por meningococo B",
       "Reforço, entre 12 e 15 meses."
+     ],
+     [
+      "Influenza",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     12
@@ -203,7 +213,12 @@
      [
       "DTPa + VIP",
       "Difteria, tétano, coqueluche e poliomielite",
-      "1º reforço."
+      "1º reforço. Incluir Hib conforme o histórico: vacina combinada DTPa-VIP-Hib ou DTPa-VIP + Hib."
+     ],
+     [
+      "Influenza",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     15
@@ -215,6 +230,11 @@
       "Hepatite A",
       "Hepatite A",
       "2ª dose, 6 meses após a 1ª."
+     ],
+     [
+      "Influenza",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     18
@@ -241,6 +261,11 @@
       "Meningocócica ACWY",
       "Meningococos A, C, W e Y",
       "2º reforço entre 5 e 6 anos."
+     ],
+     [
+      "Influenza",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     48
@@ -262,6 +287,11 @@
       "Dengue",
       "Dengue (4 sorotipos)",
       "A partir dos 4 anos: 2 doses (0-3 meses). Contraindicada para imunodeprimidos, gestantes e lactantes."
+     ],
+     [
+      "Influenza",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     108
@@ -406,7 +436,7 @@
     [
      "Influenza",
      "Gripe",
-     "Dose única anual com Influvac®."
+     "Dose única anual, de preferência a HD3V. Se indisponível, usar a vacina 3V ou 4V disponível. Em risco epidemiológico, considerar 2ª dose a partir de 3 meses após a dose anual."
     ],
     [
      "Pneumocócica conjugada",
@@ -473,7 +503,7 @@
     [
      "VSR (materna)",
      "Vírus sincicial respiratório",
-     "Abrysvo®, 1 dose a partir de 28 semanas, a cada gestação. A bula vai de 24 a 36 semanas; entre 24 e 27, a critério médico."
+     "Abrysvo®, 1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico."
     ],
     [
      "Hepatite B",
@@ -520,7 +550,7 @@
    "Varicela": "Vacinada é quem recebeu 2 doses após 1 ano de idade, com 3 meses de intervalo. Em surto ou exposição domiciliar: 1ª dose a partir de 9 meses e mais 2 doses após 1 ano.",
    "Tetraviral (SCRV)": "A SBIm prefere a tetraviral (SCRV) para a 2ª dose de tríplice viral e varicela, a partir de 15 meses, com 3 meses de intervalo da dose anterior.",
    "HPV": "Não vacinados: 2 doses de HPV9 (0-6 meses). 1 dose de HPV4: completar com HPV9 após 6 meses. HPV2 ou HPV4 completo: 2 doses de HPV9 após 1 ano da última dose.",
-   "DTPa + VIP": "Inclua o reforço de Hib (15 a 18 meses), de preferência em vacina combinada. Não há Hib de rotina em crianças saudáveis a partir dos 5 anos.",
+   "DTPa + VIP": "Inclua o reforço de Hib aos 15–18 meses, conforme o histórico: vacina combinada DTPa-VIP-Hib ou DTPa-VIP + Hib. Não há Hib de rotina em crianças saudáveis a partir dos 5 anos.",
    "dTpa-VIP": "Reforço indicado entre 4 e 6 anos (Refortrix IPV®). O reforço seguinte será com dTpa (Refortrix®) 5 anos depois, entre 9 e 11 anos.",
    "Dengue": "A partir de 4 anos, 2 doses (0-3 meses), sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes.",
    "Nirsevimabe (VSR)": "Menores de 12 meses: 50 mg IM se peso abaixo de 5 kg; 100 mg se 5 kg ou mais. De 12 a 23 meses com risco: 200 mg (2 doses de 100 mg)."
@@ -667,7 +697,7 @@
     ],
     [
      "VSR",
-     "Abrysvo®, 1 dose IM a partir de 28 semanas, sem limite superior de idade gestacional, em gestantes de qualquer idade e a cada gestação. A Anvisa licencia de 24 a 36 semanas; entre 24 e 27, a critério médico. Pode ser coadministrada com as outras vacinas de rotina. A alternativa é o nirsevimabe no bebê."
+     "Abrysvo®, 1 dose IM a partir de 28 semanas, sem limite superior de idade gestacional, em gestantes de qualquer idade e a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico. Pode ser coadministrada com as outras vacinas de rotina. A alternativa é o nirsevimabe no bebê."
     ],
     [
      "Febre amarela",
@@ -830,6 +860,11 @@
       "Covid-19 (Pfizer pediátrica)",
       "Formas graves da covid-19",
       "3ª dose."
+     ],
+     [
+      "Influenza trivalente",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     9
@@ -851,6 +886,11 @@
       "Meningocócica ACWY",
       "Meningococos A, C, W e Y",
       "1º reforço."
+     ],
+     [
+      "Influenza trivalente",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     12
@@ -877,6 +917,11 @@
       "Tetraviral (SCRV)",
       "Sarampo, caxumba, rubéola e varicela",
       "Dose única."
+     ],
+     [
+      "Influenza trivalente",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     15
@@ -898,6 +943,11 @@
       "Febre amarela",
       "Febre amarela",
       "Reforço."
+     ],
+     [
+      "Influenza trivalente",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     48
@@ -909,6 +959,11 @@
       "HPV quadrivalente",
       "Papilomavírus humano 6, 11, 16 e 18",
       "Dose única, dos 9 aos 14 anos."
+     ],
+     [
+      "Influenza trivalente",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     108

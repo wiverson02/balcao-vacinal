@@ -140,7 +140,36 @@ describe("materiais.json",()=>{
   });
   it("usa o calendário adulto SBIm atualizado",()=>{
     const adulto=materiais.find(([url])=>url.includes("adulto-Calend-SBIm"));
-    expect(adulto?.[0]).toBe("https://sbim.org.br/images/adulto-Calend-SBIm-2026-27-260914.pdf_2026-09-16.pdf");
+    expect(adulto?.[0]).toBe("https://sbim.org.br/images/adulto-Calend-SBIm-2026-27-260929.pdf_2026-10-02.pdf");
+  });
+  it("Materiais aponta para todas as versões SBIm registradas em fontes.json",()=>{
+    const documentos=fontes.filter(f=>f.instituicao==="SBIm"&&f.arquivo);
+    documentos.forEach(f=>{
+      const url=`https://sbim.org.br/images/${f.arquivo}`;
+      expect(materiais.some(([material])=>material===url),f.id).toBe(true);
+    });
+  });
+  it("inclui o livreto SBIm 2026/27 versão 29/09/2026",()=>{
+    expect(materiais.some(([url,titulo])=>
+      url==="https://sbim.org.br/images/livreto-Calend-SBIm-2026-27-260929.pdf_2026-10-02.pdf"&&
+      titulo==="Livreto dos calendários SBIm 2026/27",
+    )).toBe(true);
+  });
+});
+
+describe("regras vacinais integradas",()=>{
+  it("VSR gestante mantém a mesma indicação no calendário e no cadastro de produtos",()=>{
+    const cartao=cal.privada.grupos.Gestante.find(v=>v[0]==="VSR (materna)");
+    const beneficio=produtos.CN["VSR (materna)"].beneficio.gestante;
+    expect(cartao[2]).toContain("sem limite superior de idade gestacional");
+    expect(beneficio).toContain("sem limite superior de idade gestacional");
+    expect(cartao[2]).toContain("24 a 36 semanas");
+    expect(beneficio).toContain("24 a 36 semanas");
+  });
+  it("influenza do idoso prefere HD3V sem fixar marca",()=>{
+    const influenza=cal.privada.grupos.Idoso.find(v=>v[0]==="Influenza");
+    expect(influenza[2]).toContain("de preferência a HD3V");
+    expect(influenza[2]).not.toMatch(/Influvac|Abbott/);
   });
 });
 

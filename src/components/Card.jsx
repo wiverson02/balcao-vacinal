@@ -36,4 +36,4 @@ export default function Card({v,privado,produtoKey,marcas,diferencial_sus,benefi
     {blocos.filter(x=>x&&TIPOS_EXTRA.has(x.tipo)&&x.titulo&&x.conteudo).map((x,i)=><div className={`extra extra-${x.tipo}`} key={`${x.tipo}-${i}`}><b>{x.titulo}</b><p>{x.conteudo}</p></div>)}
   </article>);
 }
-export const Lista=({itens,privado,grupo="padrao",rotular=false,diferencialNoCorpo=false})=><div className="grid">{itens.map((v,i)=><Card key={i} v={rotular?rotularCard(v[0],v):v} produtoKey={v[0]} privado={privado} grupo={grupo} diferencialNoCorpo={diferencialNoCorpo}/>)}</div>;
+export const Lista=({itens,privado,grupo="padrao",rotular=false,diferencialNoCorpo=false,semMarcas=[]})=><div className="grid">{itens.map((v,i)=><Card key={i} v={rotular?rotularCard(v[0],v):v} produtoKey={v[0]} privado={privado} grupo={grupo} diferencialNoCorpo={diferencialNoCorpo} marcas={semMarcas.includes(v[0])?"":undefined}/>)}</div>;
