@@ -1,62 +1,74 @@
 [
  [
   "Hexavalente",
-  60,
-  "2 meses"
+  2,
+  "2 meses",
+  "meses"
  ],
  [
   "Pneumocócica conjugada",
-  60,
-  "2 meses"
+  2,
+  "2 meses",
+  "meses"
  ],
  [
   "Rotavírus",
-  60,
-  "2 meses, respeitando a idade máxima"
+  2,
+  "2 meses, respeitando a idade máxima",
+  "meses"
  ],
  [
   "Meningocócica B",
-  60,
-  "2 meses"
+  2,
+  "2 meses",
+  "meses"
  ],
  [
   "Meningocócica ACWY",
-  60,
-  "2 meses"
+  2,
+  "2 meses",
+  "meses"
  ],
  [
   "Hepatite B (1ª para 2ª dose)",
-  30,
-  "1 mês"
+  1,
+  "1 mês",
+  "meses"
  ],
  [
   "Hepatite A",
-  180,
-  "6 meses"
+  6,
+  "6 meses",
+  "meses"
  ],
  [
   "HPV (2 doses)",
-  180,
-  "6 meses"
+  6,
+  "6 meses",
+  "meses"
  ],
  [
   "Influenza (1ª temporada)",
   30,
-  "30 dias"
+  "30 dias",
+  "dias"
  ],
  [
   "Dengue",
-  90,
-  "3 meses"
+  3,
+  "3 meses",
+  "meses"
  ],
  [
   "Herpes-zóster recombinante",
-  60,
-  "2 a 6 meses (mínimo de 2)"
+  2,
+  "2 a 6 meses (mínimo de 2)",
+  "meses"
  ],
  [
   "Tríplice viral",
   30,
-  "mínimo de 30 dias"
+  "mínimo de 30 dias",
+  "dias"
  ]
 ]

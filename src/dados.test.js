@@ -65,10 +65,14 @@ describe("calendario.json: vacinas (nome, protege contra, esquema)",()=>{
       }
     });
   });
-  it("a rede privada e o SUS têm os mesmos grupos de adolescente, adulto, idoso e gestante",()=>{
-    const g=["Adolescente","Adulto","Idoso","Gestante"];
-    expect(Object.keys(cal.privada.grupos)).toEqual(g);
-    expect(Object.keys(cal.sus.grupos)).toEqual(g);
+  it("o SUS inclui o grupo Jovem sem adicionar ACWY ou dengue de rotina",()=>{
+    expect(Object.keys(cal.privada.grupos)).toEqual(["Adolescente","Adulto","Idoso","Gestante"]);
+    expect(Object.keys(cal.sus.grupos)).toEqual(["Adolescente","Jovem","Adulto","Idoso","Gestante"]);
+    expect(cal.sus.grupos.Jovem.map(v=>v[0])).toEqual([
+      "Hepatite B","dT (dupla adulto)","Febre amarela","Tríplice viral (SCR)","dTpa",
+      "Dengue (Butantan)","Varicela","Pneumocócica 23-valente","HPV quadrivalente",
+    ]);
+    expect(cal.sus.grupos.Jovem.some(v=>v[0]==="Meningocócica ACWY"||v[0]==="Dengue")).toBe(false);
   });
 });
 
@@ -92,7 +96,16 @@ describe("produtos.json: nomes comerciais da rede",()=>{
   it("cada produto (CN) tem marcas preenchidas; diferencial e benefício podem ficar vazios (ex.: Febre amarela), mas sem espaço sobrando",()=>{
     Object.entries(produtos.CN).forEach(([n,p])=>{
       expect(texto(p.marcas),`CN "${n}": marcas vazio`).toBe(true);
-      ["diferencial_sus","beneficio"].forEach(c=>expect(typeof p[c]==="string"&&p[c]===p[c].trim(),`CN "${n}": campo ${c} ausente ou com espaço sobrando`).toBe(true));
+      expect(typeof p.diferencial_sus==="string"&&p.diferencial_sus===p.diferencial_sus.trim(),`CN "${n}": diferencial_sus ausente ou com espaço sobrando`).toBe(true);
+      if(typeof p.beneficio==="string")expect(p.beneficio===p.beneficio.trim(),`CN "${n}": benefício com espaço sobrando`).toBe(true);
+      else{
+        expect(p.beneficio&&typeof p.beneficio==="object"&&!Array.isArray(p.beneficio),`CN "${n}": benefício inválido`).toBe(true);
+        const chaves=["padrao","crianca","adolescente","adulto","idoso","gestante"];
+        Object.entries(p.beneficio).forEach(([grupo,valor])=>{
+          expect(chaves,`CN "${n}": grupo "${grupo}" desconhecido`).toContain(grupo);
+          expect(texto(valor),`CN "${n}": benefício de "${grupo}" vazio ou com espaço sobrando`).toBe(true);
+        });
+      }
     });
   });
   it("cada chave de CN e FI aponta para uma vacina do calendário da rede privada ou da lista EX (erro de digitação some silenciosamente na tela)",()=>{
@@ -105,12 +118,13 @@ describe("produtos.json: nomes comerciais da rede",()=>{
 });
 
 describe("intervalos.json",()=>{
-  it("cada linha é [nome, dias inteiros maiores que 0, texto]",()=>{
+  it("cada linha define nome, quantidade, texto e unidade de calendário",()=>{
     intervalos.forEach(r=>{
-      expect(r.length,JSON.stringify(r)).toBe(3);
+      expect(r.length,JSON.stringify(r)).toBe(4);
       expect(texto(r[0]),JSON.stringify(r)).toBe(true);
-      expect(Number.isInteger(r[1])&&r[1]>0,`${r[0]}: dias inválidos`).toBe(true);
+      expect(Number.isInteger(r[1])&&r[1]>0,`${r[0]}: quantidade inválida`).toBe(true);
       expect(texto(r[2]),`${r[0]}: texto vazio`).toBe(true);
+      expect(["dias","meses"],`${r[0]}: unidade inválida`).toContain(r[3]);
     });
   });
   it("nomes não se repetem",()=>{const n=intervalos.map(r=>r[0]);expect(new Set(n).size).toBe(n.length)});
@@ -123,6 +137,10 @@ describe("materiais.json",()=>{
       expect(new URL(url).protocol,url).toBe("https:");
       expect(texto(titulo),url).toBe(true);expect(texto(desc),url).toBe(true);
     });
+  });
+  it("usa o calendário adulto SBIm atualizado",()=>{
+    const adulto=materiais.find(([url])=>url.includes("adulto-Calend-SBIm"));
+    expect(adulto?.[0]).toBe("https://sbim.org.br/images/adulto-Calend-SBIm-2026-27-260914.pdf_2026-09-16.pdf");
   });
 });
 

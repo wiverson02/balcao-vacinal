@@ -17,7 +17,7 @@
      [
       "Nirsevimabe (VSR)",
       "Vírus sincicial respiratório",
-      "Dose única, de preferência na maternidade, se a mãe não foi vacinada na gestação, ou em prematuros e bebês de risco."
+      "Dose única até 11 meses se a mãe não foi vacinada, é imunossuprimida ou o parto ocorreu menos de 14 dias após a vacinação materna; também para prematuros (<37 semanas) até antes dos 12 meses. Com comorbidade elegível, Nirsevimabe até antes dos 24 meses. No PNI: prematuros (<37 semanas) até 5 meses e 29 dias e crianças com comorbidades elegíveis até antes dos 24 meses, de fevereiro a agosto. Em 12-23 meses, a dose é 200 mg (2 doses de 100 mg). Confirme elegibilidade e dose com o pediatra."
      ]
     ],
     0
@@ -235,7 +235,7 @@
      [
       "Dengue",
       "Dengue (4 sorotipos)",
-      "A partir dos 4 anos, 2 doses com 3 meses de intervalo."
+      "A partir dos 4 anos: 2 doses (0-3 meses). Contraindicada para imunodeprimidos, gestantes e lactantes."
      ],
      [
       "Meningocócica ACWY",
@@ -257,6 +257,11 @@
       "dTpa",
       "Difteria, tétano e coqueluche",
       "Reforço 5 anos após o anterior, de preferência entre 9 e 11 anos."
+     ],
+     [
+      "Dengue",
+      "Dengue (4 sorotipos)",
+      "A partir dos 4 anos: 2 doses (0-3 meses). Contraindicada para imunodeprimidos, gestantes e lactantes."
      ]
     ],
     108
@@ -305,9 +310,14 @@
      "Dose anual."
     ],
     [
+     "VSR",
+     "Vírus sincicial respiratório",
+     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos."
+    ],
+    [
      "Dengue",
      "Dengue (4 sorotipos)",
-     "2 doses com 3 meses de intervalo."
+     "Qdenga®: 2 doses (0-3 meses), sem exigir infecção prévia. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Febre amarela",
@@ -364,7 +374,7 @@
     [
      "Dengue",
      "Dengue (4 sorotipos)",
-     "2 doses com 3 meses de intervalo, até 60 anos."
+     "Qdenga®, 2 doses (0-3 meses), até 60 anos, sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Herpes-zóster recombinante",
@@ -389,7 +399,7 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "Não é rotina. A partir dos 18 anos, 1 dose para doença cardiovascular ou respiratória crônica relevante."
+     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos."
     ]
    ],
    "Idoso": [
@@ -432,6 +442,11 @@
      "Febre amarela",
      "Febre amarela",
      "Para idosos não vacinados: avaliar risco e benefício. SBIm: 2 doses, a 2ª 10 anos depois."
+    ],
+    [
+     "Dengue",
+     "Dengue (4 sorotipos)",
+     "Qdenga®: 2 doses (0-3 meses), licenciada dos 4 aos 60 anos. No grupo Idoso, somente para pessoas de 60 anos, até antes de completar 61. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Meningocócica ACWY",
@@ -507,7 +522,7 @@
    "HPV": "Não vacinados: 2 doses de HPV9 (0-6 meses). 1 dose de HPV4: completar com HPV9 após 6 meses. HPV2 ou HPV4 completo: 2 doses de HPV9 após 1 ano da última dose.",
    "DTPa + VIP": "Inclua o reforço de Hib (15 a 18 meses), de preferência em vacina combinada. Não há Hib de rotina em crianças saudáveis a partir dos 5 anos.",
    "dTpa-VIP": "Reforço indicado entre 4 e 6 anos (Refortrix IPV®). O reforço seguinte será com dTpa (Refortrix®) 5 anos depois, entre 9 e 11 anos.",
-   "Dengue": "A partir de 4 anos, 2 doses com 3 meses de intervalo, independente de contato prévio com a dengue.",
+   "Dengue": "A partir de 4 anos, 2 doses (0-3 meses), sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes.",
    "Nirsevimabe (VSR)": "Menores de 12 meses: 50 mg IM se peso abaixo de 5 kg; 100 mg se 5 kg ou mais. De 12 a 23 meses com risco: 200 mg (2 doses de 100 mg)."
   },
   "resgateGrupos": {
@@ -542,7 +557,7 @@
     ],
     [
      "Dengue",
-     "Qdenga®, licenciada de 4 a 60 anos, em 2 doses (0-3 meses), sem exigir contato prévio com a dengue. Contraindicada para gestantes e nutrizes."
+     "Qdenga®, licenciada de 4 a 60 anos, em 2 doses (0-3 meses), sem exigir contato prévio com a dengue. Contraindicada para imunodeprimidos, gestantes e nutrizes."
     ],
     [
      "Influenza",
@@ -584,7 +599,7 @@
     ],
     [
      "Dengue",
-     "Qdenga®, 2 doses (0-3 meses), até 60 anos, sem exigir contato prévio. Contraindicada para gestantes e lactantes."
+     "Qdenga®, 2 doses (0-3 meses), até 60 anos, sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Meningocócica B",
@@ -935,6 +950,53 @@
      "Febre amarela",
      "Febre amarela",
      "Dose única."
+    ]
+   ],
+   "Jovem": [
+    [
+     "Hepatite B",
+     "Hepatite B",
+     "Iniciar ou completar 3 doses, conforme o histórico vacinal."
+    ],
+    [
+     "dT (dupla adulto)",
+     "Difteria e tétano",
+     "Completar 3 doses; depois, reforço a cada 10 anos (a cada 5 anos em situações de exposição de risco)."
+    ],
+    [
+     "Febre amarela",
+     "Febre amarela",
+     "Dose única; reforço para quem recebeu a dose antes dos 5 anos."
+    ],
+    [
+     "Tríplice viral (SCR)",
+     "Sarampo, caxumba e rubéola",
+     "2 doses, conforme o histórico vacinal."
+    ],
+    [
+     "dTpa",
+     "Difteria, tétano e coqueluche",
+     "Somente para trabalhadores da saúde."
+    ],
+    [
+     "Dengue (Butantan)",
+     "Dengue",
+     "Somente para trabalhadores da Atenção Primária à Saúde, conforme a estratégia vigente do PNI."
+    ],
+    [
+     "Varicela",
+     "Catapora",
+     "Somente para indígenas e trabalhadores da saúde sem histórico da doença."
+    ],
+    [
+     "Pneumocócica 23-valente",
+     "Doença pneumocócica",
+     "Somente para indígenas sem histórico de vacina pneumocócica conjugada."
+    ],
+    [
+     "HPV quadrivalente",
+     "HPV",
+     "Somente para grupos prioritários, conforme o PNI."
     ]
    ],
    "Adulto": [
