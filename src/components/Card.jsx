@@ -20,7 +20,7 @@ function ConteudoGuia({dados}){
   ];
   return <>{campos.filter(([,valor])=>Array.isArray(valor)?valor.length>0:Boolean(valor)).map(([titulo,valor])=><p className="guia-detalhe" key={titulo}><b>{titulo}:</b> {Array.isArray(valor)?valor.join("; "):valor}</p>)}</>;
 }
-export default function Card({v,privado,produtoKey,marcas,diferencial_sus,beneficio,extras,dadosGuia,expandido=false}){
+export default function Card({v,privado,produtoKey,marcas,diferencial_sus,beneficio,extras,dadosGuia,expandido=true}){
   const k=produtoKey||v[0],c=privado&&produtos.CN[k],f=privado&&produtos.FI[k];
   const camposCard=v[4]??{};
   const textoMarcas=marcas??camposCard.marcas??dadosGuia?.nome_comercial??c?.marcas;

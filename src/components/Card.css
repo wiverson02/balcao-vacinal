@@ -23,7 +23,7 @@ details.c summary {
   align-items: flex-start;
   justify-content: center;
   gap: 2px;
-  padding-right: 32px;
+  padding-right: 88px;
   cursor: pointer;
   list-style: none;
 }
@@ -33,13 +33,13 @@ details.c summary::after {
   top: 50%;
   right: 2px;
   color: var(--tx);
-  content: "+";
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1;
+  content: "+ Detalhes";
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.2;
   transform: translateY(-50%);
 }
-details.c[open] summary::after { content: "−"; }
+details.c[open] summary::after { content: "− Ocultar"; }
 details.c summary b {
   max-width: 100%;
   margin-bottom: 5px;
