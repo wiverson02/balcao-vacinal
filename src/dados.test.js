@@ -92,7 +92,16 @@ describe("produtos.json: nomes comerciais da rede",()=>{
   it("cada produto (CN) tem marcas preenchidas; diferencial e benefício podem ficar vazios (ex.: Febre amarela), mas sem espaço sobrando",()=>{
     Object.entries(produtos.CN).forEach(([n,p])=>{
       expect(texto(p.marcas),`CN "${n}": marcas vazio`).toBe(true);
-      ["diferencial_sus","beneficio"].forEach(c=>expect(typeof p[c]==="string"&&p[c]===p[c].trim(),`CN "${n}": campo ${c} ausente ou com espaço sobrando`).toBe(true));
+      expect(typeof p.diferencial_sus==="string"&&p.diferencial_sus===p.diferencial_sus.trim(),`CN "${n}": diferencial_sus ausente ou com espaço sobrando`).toBe(true);
+      if(typeof p.beneficio==="string")expect(p.beneficio===p.beneficio.trim(),`CN "${n}": benefício com espaço sobrando`).toBe(true);
+      else{
+        expect(p.beneficio&&typeof p.beneficio==="object"&&!Array.isArray(p.beneficio),`CN "${n}": benefício inválido`).toBe(true);
+        const chaves=["padrao","crianca","adolescente","adulto","idoso","gestante"];
+        Object.entries(p.beneficio).forEach(([grupo,valor])=>{
+          expect(chaves,`CN "${n}": grupo "${grupo}" desconhecido`).toContain(grupo);
+          expect(texto(valor),`CN "${n}": benefício de "${grupo}" vazio ou com espaço sobrando`).toBe(true);
+        });
+      }
     });
   });
   it("cada chave de CN e FI aponta para uma vacina do calendário da rede privada ou da lista EX (erro de digitação some silenciosamente na tela)",()=>{

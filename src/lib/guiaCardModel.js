@@ -15,7 +15,6 @@ export const MARCAS_GUIA = { "Pneumocócica conjugada": "Prevenar 20® (Pfizer)"
 export const DIFERENCIAIS_GUIA = { "Pneumocócica conjugada": "VPC20 (20 sorotipos)" };
 export const BENEFICIOS_GUIA = {
   "Tetraviral (SCRV)": "Reúne sarampo, caxumba, rubéola e varicela em uma única aplicação. Aos 12 meses pode substituir as duas injeções separadas e, na 2ª dose, a partir dos 15 meses, é a opção preferida pela SBIm, com intervalo de 3 meses da dose anterior.",
-  "Pneumocócica conjugada": "Protege contra 20 tipos de pneumococo, causadores de pneumonia, meningite e infecção no sangue. Quem já recebeu a VPC10 pode se beneficiar de doses adicionais de VPC20.",
 };
 
 function criarIndice() {
@@ -57,6 +56,7 @@ export function criarModeloCardGuia(nome, vacina = indiceGuiaPublico.guias[nome]
   return {
     v: texto,
     privado: true,
+    grupo: "padrao",
     produtoKey: nome,
     dadosGuia: vacina,
     marcas: vacina?.nome_comercial || MARCAS_GUIA[nome] || produto?.marcas,
