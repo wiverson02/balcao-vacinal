@@ -1,5 +1,5 @@
 import {describe,it,expect,beforeEach,afterEach,vi} from "vitest";
-import {meses,txtIdade,TP,TS,faixa,grupo,idadeMeses} from "./lib";
+import {meses,txtIdade,TP,TS,faixa,grupo,idadeMeses,resolverBeneficio} from "./lib";
 import calendario from "./data/calendario.json";
 
 // Data fixa para os testes de idade não dependerem do dia em que rodam: 15/06/2026, meio-dia.
@@ -122,15 +122,32 @@ describe("grupo (Criança, Adolescente, Adulto, Idoso, Gestante)",()=>{
     expect(grupo(720)).toBe("Idoso");
     expect(grupo(1200)).toBe("Idoso");
   });
-  it("gestante vale só entre 12 e 59 anos",()=>{
+  it("gestante prevalece sobre a faixa etária adulta ou idosa",()=>{
     expect(grupo(131,true)).toBe("Criança");
     expect(grupo(132,true)).toBe("Gestante");
     expect(grupo(300,true)).toBe("Gestante");
     expect(grupo(719,true)).toBe("Gestante");
-    expect(grupo(720,true)).toBe("Idoso");
+    expect(grupo(780,true)).toBe("Gestante");
   });
   it("sem marcar gestante nunca devolve Gestante",()=>{
     for(const m of [0,132,300,719,720])expect(grupo(m,false)).not.toBe("Gestante");
+  });
+});
+
+describe("resolverBeneficio",()=>{
+  it("mantém compatibilidade com benefícios antigos em string",()=>{
+    expect(resolverBeneficio("Adulto","Texto legado")).toBe("Texto legado");
+  });
+  it("escolhe o texto do público e usa padrao quando a chave não existe",()=>{
+    const beneficio={padrao:"Texto geral",adulto:"Texto adulto"};
+    expect(resolverBeneficio("Adulto",beneficio)).toBe("Texto adulto");
+    expect(resolverBeneficio("Idoso",beneficio)).toBe("Texto geral");
+  });
+  it("continua procurando fontes antigas se um objeto não tiver texto aplicável",()=>{
+    expect(resolverBeneficio("Gestante",{crianca:"Texto infantil"},"Texto legado")).toBe("Texto legado");
+  });
+  it("normaliza o rótulo Criança para a chave crianca",()=>{
+    expect(resolverBeneficio("Criança",{crianca:"Texto infantil",padrao:"Texto geral"})).toBe("Texto infantil");
   });
 });
 

@@ -2,7 +2,7 @@ import {useState} from "react";import cal from "../data/calendario.json";import 
 export default function Caderneta(){
   const [a,setA]=useState(""),[e,setE]=useState(""),[n,setN]=useState(""),[sus,setSus]=useState(false),[ck,setCk]=useState({});
   const m=idadeMeses(a,e,n),T=sus?TS:TP,F=(sus?cal.sus:cal.privada).crianca,RES=cal.privada.resgateCrianca;
-  const soSus=v=>!sus&&/^Só no SUS/.test(v[2]),rs=nm=>!sus&&RES[nm]?<small>{RES[nm]}</small>:null,key=(i,j)=>`${sus}${i}_${j}`,isNirsevimabe=v=>v[0]==="Nirsevimabe (VSR)";
+  const soSus=v=>!sus&&/^Só no SUS/.test(v[2]),rs=nm=>!sus&&RES[nm]?<small> — {RES[nm]}</small>:null,key=(i,j)=>`${sus}${i}_${j}`,isNirsevimabe=v=>v[0]==="Nirsevimabe (VSR)";
   const pend=[],enc=[];let prox="";const ok=m!==null&&m>=0&&m<=131;
   if(ok)F.forEach((b,i)=>{if(m<T[i]){if(!prox)prox=`${b[0]}, em ${T[i]-m} ${T[i]-m===1?"mês":"meses"}`;return}
     b[1].forEach((v,j)=>{if(isNirsevimabe(v)||ck[key(i,j)])return;soSus(v)?enc.push(v[0]):pend.push([b[0],v])})});

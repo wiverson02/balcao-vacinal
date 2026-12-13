@@ -6,5 +6,17 @@ export const txtIdade=(m)=>m<24?`${m} meses`:m<144?`${Math.floor(m/12)} anos e $
 // então não existe mais uma tabela separada para manter em sincronia: rede privada (TP) e SUS (TS).
 export const TP=cal.privada.crianca.map(f=>f[2]),TS=cal.sus.crianca.map(f=>f[2]);
 export const faixa=(m,T)=>T.reduce((k,t,i)=>m>=t?i:k,0);
-export const grupo=(m,gest)=>gest&&m>=132&&m<720?"Gestante":m>=720?"Idoso":m>=240?"Adulto":m>=132?"Adolescente":"Criança";
+export const grupo=(m,gest)=>gest&&m>=132?"Gestante":m>=720?"Idoso":m>=240?"Adulto":m>=132?"Adolescente":"Criança";
 export const idadeMeses=(a,e,n)=>n?meses(n):a===""&&e===""?null:(+a||0)*12+(+e||0);
+
+export function resolverBeneficio(publico,...fontes){
+  const chave=String(publico??"padrao").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  for(const fonte of fontes){
+    if(typeof fonte==="string")return fonte;
+    if(!fonte||typeof fonte!=="object"||Array.isArray(fonte))continue;
+    const especifico=fonte[chave];
+    if(typeof especifico==="string"&&especifico.trim())return especifico;
+    if(typeof fonte.padrao==="string"&&fonte.padrao.trim())return fonte.padrao;
+  }
+  return undefined;
+}

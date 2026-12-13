@@ -13,17 +13,37 @@
  "Pneumocócica conjugada": {
   "marcas": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD, VPC15)",
   "diferencial_sus": "Cobre 15 ou 20 tipos",
-  "beneficio": "Maior e mais moderna cobertura contra pneumonias, meningites e otites do que a versão do SUS (que cobre apenas 10 tipos)."
+  "beneficio": {
+   "padrao": "A indicação depende da idade, dos fatores de risco e do histórico vacinal.",
+   "crianca": "A SBIm prefere VPC20 ou VPC15 no esquema 3+1; doses adicionais dependem da vacina já recebida e da idade de início.",
+   "adulto": "VPC20 em dose única a partir dos 50 anos, ou em qualquer idade com comorbidade de risco.",
+   "idoso": "VPC20 em dose única; esquemas prévios devem ser avaliados conforme o calendário.",
+   "gestante": "Só em gestantes de risco: VPC20 em dose única."
+  }
  },
  "Meningocócica B": {
   "marcas": "Bexsero® (GSK)",
   "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Cobre a principal causa de meningite bacteriana grave e sepse em bebês, crianças e adolescentes, não disponível na rede pública."
+  "beneficio": {
+   "padrao": "Indicação conforme idade e risco epidemiológico.",
+   "crianca": "Proteção contra meningite e sepse por meningococo B. Esquema conforme idade.",
+   "adolescente": "2 doses com intervalo mínimo de 1 mês; não é oferecida no SUS.",
+   "adulto": "Até 50 anos, conforme risco epidemiológico; 2 doses com 1 mês de intervalo, quando indicada.",
+   "idoso": "O calendário consultado não traz orientação específica para este grupo.",
+   "gestante": "Considerar conforme risco; 2 doses com 1 mês de intervalo."
+  }
  },
  "Meningocócica ACWY": {
   "marcas": "Menveo® (GSK) e Nimenrix® (Pfizer)",
   "diferencial_sus": "Proteção ampliada",
-  "beneficio": "Amplia a proteção de 1 para 4 tipos de meningite (A, C, W e Y) logo nos primeiros meses de vida. No SUS, bebês recebem apenas proteção para o tipo C."
+  "beneficio": {
+   "padrao": "Indicação conforme idade, histórico vacinal e situação epidemiológica.",
+   "crianca": "Proteção contra meningococos A, C, W e Y, com doses e reforços conforme a idade.",
+   "adolescente": "Reforço conforme histórico vacinal; para não vacinados, o esquema depende da idade.",
+   "adulto": "1 dose conforme a situação epidemiológica.",
+   "idoso": "Em surtos e viagens para áreas de risco: 1 dose.",
+   "gestante": "Considerar conforme a situação epidemiológica ou comorbidades: 1 dose."
+  }
  },
  "Dengue": {
   "marcas": "Qdenga® (Takeda)",
@@ -53,7 +73,14 @@
  "Tríplice viral": {
   "marcas": "MMR II® (MSD)",
   "diferencial_sus": "Rede Privada",
-  "beneficio": "Protege contra sarampo, caxumba e rubéola em duas doses: a 1ª aos 12 meses e a 2ª a partir dos 15 meses. Em surto ou exposição domiciliar, a 1ª dose pode ser antecipada para a partir dos 6 meses, e ainda são necessárias mais duas doses após 1 ano de idade."
+  "beneficio": {
+   "padrao": "Indicação e esquema variam conforme o histórico vacinal e a situação epidemiológica.",
+   "crianca": "Proteção contra sarampo, caxumba e rubéola. O esquema inclui doses aos 12 e 15 meses; em surto ou exposição domiciliar, seguir as orientações do calendário.",
+   "adolescente": "2 doses acima de 1 ano, com intervalo mínimo de 1 mês.",
+   "adulto": "2 doses após 1 ano de idade; em surto, pode ser indicada uma 3ª dose.",
+   "idoso": "Em situação de risco aumentado: 1 dose, a critério médico; contraindicada em imunodeprimidos.",
+   "gestante": "Contraindicada durante a gestação; pode ser feita no puerpério e na amamentação, conforme o calendário."
+  }
  },
  "Varicela": {
   "marcas": "Varivax® (MSD)",
@@ -63,7 +90,14 @@
  "Hepatite A": {
   "marcas": "Vacqta® infantil e adulto (MSD)",
   "diferencial_sus": "Esquema completo de 2 doses",
-  "beneficio": "Assegura proteção duradoura ao fígado com o esquema de 2 doses (o SUS oferece apenas 1 dose aos 15 meses)."
+  "beneficio": {
+   "padrao": "A indicação depende do histórico vacinal e das situações previstas no calendário.",
+   "crianca": "2 doses; a 2ª é aplicada 6 meses após a 1ª.",
+   "adolescente": "Hepatite A: 2 doses (0-6 meses).",
+   "adulto": "Hepatite A: 2 doses (0-6 meses); a vacina combinada A+B segue o esquema do calendário.",
+   "idoso": "A vacina isolada é indicada após sorologia, exposição ou surto: 2 doses (0-6 meses).",
+   "gestante": "Em situações especiais: 2 doses (0-6 meses); é uma vacina inativada."
+  }
  },
  "Hepatites A e B": {
   "marcas": "Twinrix® (GSK) para hepatites A e B",
@@ -73,7 +107,14 @@
  "dTpa": {
   "marcas": "Refortrix® (GSK) — Refortrix IPV® pode substituí-la se necessário",
   "diferencial_sus": "Acelular + Coqueluche",
-  "beneficio": "Reforço acelular (menos dor e febre) que inclui proteção contra coqueluche — ausente na dupla adulto (dT) do SUS — essencial a cada 10 anos para adolescentes, adultos, idosos, gestantes e rede de apoio de bebês."
+  "beneficio": {
+   "padrao": "Reforço contra difteria, tétano e coqueluche, conforme o calendário.",
+   "crianca": "Reforço 5 anos após o anterior, de preferência entre 9 e 11 anos.",
+   "adolescente": "Reforço com dTpa a cada 10 anos; atualizar esquemas incompletos conforme o calendário.",
+   "adulto": "Reforço com dTpa a cada 10 anos; atualizar esquemas incompletos conforme o calendário.",
+   "idoso": "Atualizar com intervalo mínimo de 4 semanas da última dose de dT ou TT.",
+   "gestante": "1 dose a cada gestação, a partir da 20ª semana."
+  }
  },
  "dTpa-VIP": {
   "marcas": "Refortrix IPV® (GSK)",
@@ -83,12 +124,19 @@
  "VSR": {
   "marcas": "Arexvy® (GSK) e Abrysvo® (Pfizer)",
   "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Inovação para blindar adultos 60+ contra pneumonias graves causadas pelo Vírus Sincicial Respiratório."
+  "beneficio": {
+   "padrao": "A indicação depende do grupo e dos fatores de risco previstos no calendário.",
+   "adulto": "Para pessoas a partir de 18 anos com doença cardiovascular ou respiratória crônica relevante; não é vacinação de rotina.",
+   "idoso": "A partir dos 60 anos para quem tem risco de forma grave; rotina a partir dos 70 anos."
+  }
  },
  "VSR (materna)": {
   "marcas": "Abrysvo® (Pfizer)",
   "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Aplicada na gestante para transferir anticorpos e proteger o recém-nascido contra a bronquiolite nos primeiros e mais críticos meses de vida."
+  "beneficio": {
+   "padrao": "Indicação durante a gestação conforme idade gestacional e calendário.",
+   "gestante": "1 dose a partir de 28 semanas, a cada gestação; entre 24 e 27 semanas, a critério médico."
+  }
  },
  "Nirsevimabe (VSR)": {
   "marcas": "Beyfortus® (Sanofi)",

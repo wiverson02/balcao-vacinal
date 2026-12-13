@@ -29,7 +29,7 @@ export default function Guia() {
       ...(TERMOS_GUIA[nome] || []),
       modelo.marcas,
       modelo.diferencial_sus,
-      modelo.beneficio,
+      ...(typeof modelo.beneficio === "string" ? [modelo.beneficio] : Object.values(modelo.beneficio || {})),
       produtosCatalogo.FI[nome],
       ...Object.values(guia || {}).flatMap((valor) =>
         Array.isArray(valor) ? valor : typeof valor === "string" ? [valor] : [],
