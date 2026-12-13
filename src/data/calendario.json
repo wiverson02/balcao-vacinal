@@ -17,7 +17,7 @@
      [
       "Nirsevimabe (VSR)",
       "Vírus sincicial respiratório",
-      "Dose única, de preferência na maternidade, se a mãe não foi vacinada na gestação, ou em prematuros e bebês de risco."
+      "Dose única até 11 meses se a mãe não foi vacinada, é imunossuprimida ou o parto ocorreu menos de 14 dias após a vacinação materna; também para prematuros (<37 semanas) até antes dos 12 meses. Com comorbidade elegível, Nirsevimabe até antes dos 24 meses. No PNI: prematuros (<37 semanas) até 5 meses e 29 dias e crianças com comorbidades elegíveis até antes dos 24 meses, de fevereiro a agosto. Em 12-23 meses, a dose é 200 mg (2 doses de 100 mg). Confirme elegibilidade e dose com o pediatra."
      ]
     ],
     0
@@ -40,7 +40,7 @@
      [
       "Pneumocócica conjugada",
       "Doenças pneumocócicas",
-      "1ª dose. A SBIm prefere VPC20 ou VPC15, no esquema 3+1 (2, 4, 6 meses e reforço aos 12)."
+      "1ª dose. A SBIm prefere Pneumo 20 ou Pneumo 15, no esquema 3+1 (2, 4, 6 meses e reforço aos 12)."
      ],
      [
       "Rotavírus",
@@ -235,7 +235,7 @@
      [
       "Dengue",
       "Dengue (4 sorotipos)",
-      "A partir dos 4 anos, 2 doses com 3 meses de intervalo."
+      "A partir dos 4 anos: 2 doses (0-3 meses). Contraindicada para imunodeprimidos, gestantes e lactantes."
      ],
      [
       "Meningocócica ACWY",
@@ -257,6 +257,11 @@
       "dTpa",
       "Difteria, tétano e coqueluche",
       "Reforço 5 anos após o anterior, de preferência entre 9 e 11 anos."
+     ],
+     [
+      "Dengue",
+      "Dengue (4 sorotipos)",
+      "A partir dos 4 anos: 2 doses (0-3 meses). Contraindicada para imunodeprimidos, gestantes e lactantes."
      ]
     ],
     108
@@ -305,9 +310,14 @@
      "Dose anual."
     ],
     [
+     "VSR",
+     "Vírus sincicial respiratório",
+     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos."
+    ],
+    [
      "Dengue",
      "Dengue (4 sorotipos)",
-     "2 doses com 3 meses de intervalo."
+     "Qdenga®: 2 doses (0-3 meses), sem exigir infecção prévia. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Febre amarela",
@@ -364,7 +374,7 @@
     [
      "Dengue",
      "Dengue (4 sorotipos)",
-     "2 doses com 3 meses de intervalo, até 60 anos."
+     "Qdenga®, 2 doses (0-3 meses), até 60 anos, sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Herpes-zóster recombinante",
@@ -379,7 +389,7 @@
     [
      "Pneumocócica conjugada",
      "Doenças pneumocócicas",
-     "Rotina a partir dos 50 anos: VPC20 em dose única. Em qualquer idade, se houver comorbidade de risco."
+     "Rotina a partir dos 50 anos: Pneumo 20 em dose única. Em qualquer idade, se houver comorbidade de risco."
     ],
     [
      "Meningocócica ACWY",
@@ -389,7 +399,7 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "Não é rotina. A partir dos 18 anos, 1 dose para doença cardiovascular ou respiratória crônica relevante."
+     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos."
     ]
    ],
    "Idoso": [
@@ -401,7 +411,7 @@
     [
      "Pneumocócica conjugada",
      "Doenças pneumocócicas",
-     "Rotina: VPC20 em dose única. Com a VPC20 não há esquema sequencial com a VPP23."
+     "Rotina: Pneumo 20 em dose única. Com Pneumo 20 não há esquema sequencial com a VPP23."
     ],
     [
      "Herpes-zóster recombinante",
@@ -432,6 +442,11 @@
      "Febre amarela",
      "Febre amarela",
      "Para idosos não vacinados: avaliar risco e benefício. SBIm: 2 doses, a 2ª 10 anos depois."
+    ],
+    [
+     "Dengue",
+     "Dengue (4 sorotipos)",
+     "Qdenga®: 2 doses (0-3 meses), licenciada dos 4 aos 60 anos. No grupo Idoso, somente para pessoas de 60 anos, até antes de completar 61. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Meningocócica ACWY",
@@ -478,7 +493,7 @@
     [
      "Pneumocócica conjugada",
      "Doenças pneumocócicas",
-     "Só em gestantes de risco: VPC20 em dose única."
+     "Só em gestantes de risco: Pneumo 20 em dose única."
     ],
     [
      "Meningocócica ACWY",
@@ -495,7 +510,7 @@
   "resgateCrianca": {
    "Hepatite B": "Esquema 0, 1 e 6 meses (4 doses se usar combinada com hepatite B). Mãe HBsAg positiva: aplicar também HBIG até 7 dias após o parto.",
    "Rotavírus": "Em atraso: 1ª dose até 11 meses e 29 dias e última até 23 meses e 29 dias (uso off label). Intervalo mínimo de 30 dias. Se alguma dose for pentavalente ou desconhecida, aplicar 3 doses.",
-   "Pneumocócica conjugada": "Esquema 3+1 para quem inicia até os 6 meses, respeitando a bula para a idade de início. Quem tomou VPC10 se beneficia de doses adicionais de VPC20 ou VPC15. Saudável com VPC13 completa não precisa revacinar.",
+   "Pneumocócica conjugada": "Esquema 3+1 para quem inicia até os 6 meses, respeitando a bula para a idade de início. Quem tomou Pneumo 10 se beneficia de doses adicionais de Pneumo 20 ou Pneumo 15. Saudável com VPC13 completa não precisa revacinar.",
    "Meningocócica ACWY": "Quem tomou MenC: intervalo mínimo de 1 mês da última dose. Seguir o esquema do fabricante para a idade de início. 2º reforço aos 5-6 anos ou 5 anos após a última dose.",
    "Meningocócica B": "A partir de 2 meses. De 12 a 23 meses: 2 doses com 2 meses de intervalo e reforço (ver comentário 9 do PDF). A partir de 24 meses: 2 doses com intervalo mínimo de 1 a 2 meses.",
    "Influenza": "Primovacinação em menores de 9 anos: 2 doses com 30 dias de intervalo. Depois, dose única anual.",
@@ -507,7 +522,7 @@
    "HPV": "Não vacinados: 2 doses de HPV9 (0-6 meses). 1 dose de HPV4: completar com HPV9 após 6 meses. HPV2 ou HPV4 completo: 2 doses de HPV9 após 1 ano da última dose.",
    "DTPa + VIP": "Inclua o reforço de Hib (15 a 18 meses), de preferência em vacina combinada. Não há Hib de rotina em crianças saudáveis a partir dos 5 anos.",
    "dTpa-VIP": "Reforço indicado entre 4 e 6 anos (Refortrix IPV®). O reforço seguinte será com dTpa (Refortrix®) 5 anos depois, entre 9 e 11 anos.",
-   "Dengue": "A partir de 4 anos, 2 doses com 3 meses de intervalo, independente de contato prévio com a dengue.",
+   "Dengue": "A partir de 4 anos, 2 doses (0-3 meses), sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes.",
    "Nirsevimabe (VSR)": "Menores de 12 meses: 50 mg IM se peso abaixo de 5 kg; 100 mg se 5 kg ou mais. De 12 a 23 meses com risco: 200 mg (2 doses de 100 mg)."
   },
   "resgateGrupos": {
@@ -542,7 +557,7 @@
     ],
     [
      "Dengue",
-     "Qdenga®, licenciada de 4 a 60 anos, em 2 doses (0-3 meses), sem exigir contato prévio com a dengue. Contraindicada para gestantes e nutrizes."
+     "Qdenga®, licenciada de 4 a 60 anos, em 2 doses (0-3 meses), sem exigir contato prévio com a dengue. Contraindicada para imunodeprimidos, gestantes e nutrizes."
     ],
     [
      "Influenza",
@@ -572,7 +587,7 @@
     ],
     [
      "Pneumocócica conjugada",
-     "VPC20 em dose única a partir dos 50 anos, ou em qualquer idade com comorbidade de risco."
+     "Pneumo 20 em dose única a partir dos 50 anos, ou em qualquer idade com comorbidade de risco."
     ],
     [
      "Tríplice viral e varicela",
@@ -584,7 +599,7 @@
     ],
     [
      "Dengue",
-     "Qdenga®, 2 doses (0-3 meses), até 60 anos, sem exigir contato prévio. Contraindicada para gestantes e lactantes."
+     "Qdenga®, 2 doses (0-3 meses), até 60 anos, sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Meningocócica B",
@@ -606,7 +621,7 @@
     ],
     [
      "Pneumocócica conjugada",
-     "Quem já recebeu VPP23: esperar 1 ano para a VPC20. Esquema sequencial incompleto com VPC13 ou VPC15 e/ou VPP23: concluir com VPC20 em dose única, respeitando 2 meses da última VPC13 ou VPC15 e 1 ano da VPP23. Esquema sequencial completo: 1 dose de VPC20 só a critério médico, com esses mesmos intervalos."
+     "Quem já recebeu VPP23: esperar 1 ano para Pneumo 20. Esquema sequencial incompleto com VPC13 ou Pneumo 15 e/ou VPP23: concluir com Pneumo 20 em dose única, respeitando 2 meses da última VPC13 ou Pneumo 15 e 1 ano da VPP23. Esquema sequencial completo: 1 dose de Pneumo 20 só a critério médico, com esses mesmos intervalos."
     ],
     [
      "Influenza",
@@ -664,7 +679,7 @@
     ],
     [
      "Hepatites, pneumocócica e meningocócicas",
-     "Hepatite B (só SUS): 3 doses (0-1-6) em não vacinadas. Hepatite A: 2 doses (0-6), vacina inativada. A+B: abaixo de 16 anos 0-6; a partir de 16, 0-1-6. VPC20 em dose única só em gestantes de risco. Meningo ACWY e B: considerar pela situação epidemiológica ou comorbidade; MenB em 2 doses com 1 mês (Bexsero®, até 50 anos)."
+     "Hepatite B (só SUS): 3 doses (0-1-6) em não vacinadas. Hepatite A: 2 doses (0-6), vacina inativada. A+B: abaixo de 16 anos 0-6; a partir de 16, 0-1-6. Pneumo 20 em dose única só em gestantes de risco. Meningo ACWY e B: considerar pela situação epidemiológica ou comorbidade; MenB em 2 doses com 1 mês (Bexsero®, até 50 anos)."
     ]
    ]
   }
@@ -935,6 +950,53 @@
      "Febre amarela",
      "Febre amarela",
      "Dose única."
+    ]
+   ],
+   "Jovem": [
+    [
+     "Hepatite B",
+     "Hepatite B",
+     "Iniciar ou completar 3 doses, conforme o histórico vacinal."
+    ],
+    [
+     "dT (dupla adulto)",
+     "Difteria e tétano",
+     "Completar 3 doses; depois, reforço a cada 10 anos (a cada 5 anos em situações de exposição de risco)."
+    ],
+    [
+     "Febre amarela",
+     "Febre amarela",
+     "Dose única; reforço para quem recebeu a dose antes dos 5 anos."
+    ],
+    [
+     "Tríplice viral (SCR)",
+     "Sarampo, caxumba e rubéola",
+     "2 doses, conforme o histórico vacinal."
+    ],
+    [
+     "dTpa",
+     "Difteria, tétano e coqueluche",
+     "Somente para trabalhadores da saúde."
+    ],
+    [
+     "Dengue (Butantan)",
+     "Dengue",
+     "Somente para trabalhadores da Atenção Primária à Saúde, conforme a estratégia vigente do PNI."
+    ],
+    [
+     "Varicela",
+     "Catapora",
+     "Somente para indígenas e trabalhadores da saúde sem histórico da doença."
+    ],
+    [
+     "Pneumocócica 23-valente",
+     "Doença pneumocócica",
+     "Somente para indígenas sem histórico de vacina pneumocócica conjugada."
+    ],
+    [
+     "HPV quadrivalente",
+     "HPV",
+     "Somente para grupos prioritários, conforme o PNI."
     ]
    ],
    "Adulto": [

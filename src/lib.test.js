@@ -1,5 +1,5 @@
 import {describe,it,expect,beforeEach,afterEach,vi} from "vitest";
-import {meses,txtIdade,TP,TS,faixa,grupo,idadeMeses,resolverBeneficio} from "./lib";
+import {meses,adicionarMesesCalendario,txtIdade,TP,TS,faixa,grupo,idadeMeses,resolverBeneficio} from "./lib";
 import calendario from "./data/calendario.json";
 
 // Data fixa para os testes de idade não dependerem do dia em que rodam: 15/06/2026, meio-dia.
@@ -42,6 +42,20 @@ describe("meses (idade em meses a partir da data de nascimento)",()=>{
     expect(meses("2024-02-29")).toBe(12);
     vi.setSystemTime(new Date("2025-02-27T12:00:00"));
     expect(meses("2024-02-29")).toBe(11);
+  });
+});
+
+describe("adicionarMesesCalendario",()=>{
+  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  it("preserva o dia ao adicionar meses no calendário",()=>{
+    expect(iso(adicionarMesesCalendario("2026-01-31",6))).toBe("2026-07-31");
+  });
+  it("ajusta para o último dia quando o mês de destino é mais curto",()=>{
+    expect(iso(adicionarMesesCalendario("2026-01-31",1))).toBe("2026-02-28");
+    expect(iso(adicionarMesesCalendario("2024-02-29",12))).toBe("2025-02-28");
+  });
+  it("mantém datas inválidas inválidas",()=>{
+    expect(adicionarMesesCalendario("data-inválida",6).getTime()).toBeNaN();
   });
 });
 

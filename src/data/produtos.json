@@ -11,14 +11,14 @@
   "beneficio": "Protege contra 5 sorotipos causadores de diarreia grave e internação, enquanto a versão oferecida no SUS protege contra apenas 1."
  },
  "Pneumocócica conjugada": {
-  "marcas": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD, VPC15)",
+  "marcas": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD, Pneumo 15)",
   "diferencial_sus": "Cobre 15 ou 20 tipos",
   "beneficio": {
    "padrao": "A indicação depende da idade, dos fatores de risco e do histórico vacinal.",
-   "crianca": "A SBIm prefere VPC20 ou VPC15 no esquema 3+1; doses adicionais dependem da vacina já recebida e da idade de início.",
-   "adulto": "VPC20 em dose única a partir dos 50 anos, ou em qualquer idade com comorbidade de risco.",
-   "idoso": "VPC20 em dose única; esquemas prévios devem ser avaliados conforme o calendário.",
-   "gestante": "Só em gestantes de risco: VPC20 em dose única."
+   "crianca": "A SBIm prefere Pneumo 20 ou Pneumo 15 no esquema 3+1; doses adicionais dependem da vacina já recebida e da idade de início.",
+   "adulto": "Pneumo 20 em dose única a partir dos 50 anos, ou em qualquer idade com comorbidade de risco.",
+   "idoso": "Pneumo 20 em dose única; esquemas prévios devem ser avaliados conforme o calendário.",
+   "gestante": "Só em gestantes de risco: Pneumo 20 em dose única."
   }
  },
  "Meningocócica B": {
@@ -126,7 +126,8 @@
   "diferencial_sus": "Exclusiva Rede Privada",
   "beneficio": {
    "padrao": "A indicação depende do grupo e dos fatores de risco previstos no calendário.",
-   "adulto": "Para pessoas a partir de 18 anos com doença cardiovascular ou respiratória crônica relevante; não é vacinação de rotina.",
+   "adolescente": "Não é rotina. Indicada a partir dos 18 anos para doença cardiovascular ou respiratória crônica clinicamente relevante, com prioridade para insuficiência cardíaca, doença coronariana, DPOC, asma moderada/grave e imunodeficiência moderada/grave, especialmente em pessoas frágeis, acamadas ou institucionalizadas. Diabetes, doença hepática crônica, obesidade, condições neurológicas e outras comorbidades de risco: a critério médico. Dose única (Arexvy® ou Abrysvo®).",
+   "adulto": "Não é rotina. Indicada a partir dos 18 anos para doença cardiovascular ou respiratória crônica clinicamente relevante, com prioridade para insuficiência cardíaca, doença coronariana, DPOC, asma moderada/grave e imunodeficiência moderada/grave, especialmente em pessoas frágeis, acamadas ou institucionalizadas. Diabetes, doença hepática crônica, obesidade, condições neurológicas e outras comorbidades de risco: a critério médico. Dose única (Arexvy® ou Abrysvo®).",
    "idoso": "A partir dos 60 anos para quem tem risco de forma grave; rotina a partir dos 70 anos."
   }
  },
@@ -140,8 +141,8 @@
  },
  "Nirsevimabe (VSR)": {
   "marcas": "Beyfortus® (Sanofi)",
-  "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Anticorpo monoclonal inovador que blinda o bebê diretamente contra a bronquiolite e internações pelo vírus VSR em sua primeira temporada."
+  "diferencial_sus": "Rede privada e PNI para grupos elegíveis",
+  "beneficio": "Anticorpo monoclonal preventivo contra VSR; elegibilidade, dose e momento variam conforme idade, vacinação materna, prematuridade e comorbidades."
  },
  "Febre tifoide": {
   "marcas": "Typhim® (Sanofi)",

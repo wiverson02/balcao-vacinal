@@ -8,11 +8,14 @@ export const TEXTOS_GUIA = {
   Hexavalente: ["DTPa-VIP-Hib-HB", "Difteria, tétano, coqueluche, poliomielite, Haemophilus influenzae b e hepatite B", "Indicada para: Criança."],
   "dTpa-VIP": ["dTpa-VIP", "Difteria, tétano, coqueluche e poliomielite", "Indicada para: Criança (reforço) e também adolescentes e adultos, conforme bula."],
   "Tetraviral (SCRV)": ["Tetraviral (SCRV)", "Sarampo, caxumba, rubéola e varicela", "Indicada para: Criança: 1ª dose aos 12 meses (opcional, no lugar de SCR + varicela separadas) e 2ª dose a partir dos 15 meses (preferencial)."],
-  "Pneumocócica conjugada": ["Pneumocócica conjugada", "Doenças pneumocócicas", "Indicada para: Criança: 2, 4 e 6 meses + reforço entre 12 e 15 meses (esquema 3+1)."],
+  "Pneumocócica conjugada": ["Pneumocócica conjugada", "Doenças pneumocócicas", "Indicada para: crianças conforme o calendário; adultos a partir dos 50 anos (rotina) e adultos menores de 50 com comorbidade de risco; gestantes com risco de doença pneumocócica invasiva."],
+  Dengue: ["Dengue", "Dengue (4 sorotipos)", "Qdenga®: 2 doses (0-3 meses), licenciada dos 4 aos 60 anos. Contraindicada para imunodeprimidos, gestantes e lactantes."],
+  "Tríplice viral": ["Tríplice viral", "Sarampo, caxumba e rubéola", "Para suscetíveis acima de 1 ano: 2 doses, com intervalo mínimo de 1 mês, conforme histórico. A partir dos 60 anos, não é de rotina; pode ser considerada em situações de risco, a critério médico. Contraindicada durante a gestação e em imunodeprimidos."],
+  "Nirsevimabe (VSR)": ["Nirsevimabe (VSR)", "Proteção contra formas graves da infecção pelo VSR", "SBIm: dose única até 11 meses para recém-nascidos de mães não vacinadas, imunossuprimidas ou vacinadas há menos de 14 dias no parto, e para prematuros (<37 semanas). Com comorbidade elegível, Nirsevimabe até antes dos 24 meses. PNI: prematuros (<37 semanas) até 5 meses e 29 dias e crianças com comorbidades elegíveis até antes dos 24 meses, de fevereiro a agosto. Em 12-23 meses, a dose é 200 mg (2 doses de 100 mg)."],
 };
 export const TERMOS_GUIA = { "Tríplice viral": ["SCR"] };
 export const MARCAS_GUIA = { "Pneumocócica conjugada": "Prevenar 20® (Pfizer)" };
-export const DIFERENCIAIS_GUIA = { "Pneumocócica conjugada": "VPC20 (20 sorotipos)" };
+export const DIFERENCIAIS_GUIA = { "Pneumocócica conjugada": "Pneumo 20 (20 tipos)" };
 export const BENEFICIOS_GUIA = {
   "Tetraviral (SCRV)": "Reúne sarampo, caxumba, rubéola e varicela em uma única aplicação. Aos 12 meses pode substituir as duas injeções separadas e, na 2ª dose, a partir dos 15 meses, é a opção preferida pela SBIm, com intervalo de 3 meses da dose anterior.",
 };

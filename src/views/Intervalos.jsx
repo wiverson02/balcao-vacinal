@@ -1,7 +1,7 @@
-import {useState} from "react";import R from "../data/intervalos.json";import cal from "../data/calendario.json";
+import {useState} from "react";import R from "../data/intervalos.json";import cal from "../data/calendario.json";import {adicionarMesesCalendario} from "../lib";
 export default function Intervalos(){
   const [k,setK]=useState(0),[d,setD]=useState("");let out="";
-  if(d){const x=new Date(d+"T12:00");x.setDate(x.getDate()+R[k][1]);out="Próxima dose a partir de "+x.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}
+  if(d){const unidade=R[k][3],quantidade=R[k][1],x=unidade==="meses"?adicionarMesesCalendario(d,quantidade):new Date(d+"T12:00");if(unidade==="dias")x.setDate(x.getDate()+quantidade);out="Próxima dose a partir de "+x.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}
   return(<><h2>Intervalos e aprazamento</h2>
     <div className="box"><p>Escolha a vacina e a data da dose aplicada para ver quando agendar a próxima.</p>
       <select value={k} onChange={x=>setK(+x.target.value)}>{R.map((r,i)=><option key={i} value={i}>{r[0]} ({r[2]})</option>)}</select> <input type="date" value={d} onChange={x=>setD(x.target.value)}/><div className="res">{out}</div></div>
