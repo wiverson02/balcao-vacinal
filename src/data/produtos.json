@@ -95,7 +95,7 @@
   "beneficio": "Garante eficácia máxima com a aplicação de 2 doses específicas contra a catapora, minimizando casos de escape."
  },
  "Hepatite A": {
-  "marcas": "Vacqta® infantil e adulto (MSD)",
+  "marcas": "Vacqta® (MSD), apresentações infantil e adulta",
   "diferencial_sus": "Esquema completo de 2 doses",
   "beneficio": {
    "padrao": "A indicação depende do histórico vacinal e das situações previstas no calendário.",
@@ -112,7 +112,7 @@
   "beneficio": "Garante a imunização contra os dois tipos de hepatite (A e B) com menor número de injeções no esquema adulto e adolescente."
  },
  "dTpa": {
-  "marcas": "Refortrix® (GSK) — Refortrix IPV® pode substituí-la se necessário",
+  "marcas": "Refortrix® (GSK) — Refortrix IPV® (GSK) pode substituí-la se necessário",
   "diferencial_sus": "Acelular + Coqueluche",
   "beneficio": {
    "padrao": "Reforço contra difteria, tétano e coqueluche, conforme o calendário.",
