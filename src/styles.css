@@ -430,17 +430,6 @@ a.box {
   text-decoration: none;
 }
 
-.card2 {
-  min-height: 100px;
-  cursor: pointer;
-}
-
-.card2 b {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--tx);
-}
-
 footer {
   max-width: 1240px;
   margin: auto;
@@ -556,9 +545,6 @@ ul.pd {
     padding: 30px 34px;
   }
 
-  .card2 {
-    min-height: 112px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

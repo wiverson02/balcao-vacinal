@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import Inicio from "./views/Inicio";import Calendario from "./views/Calendario";import Guia from "./views/Guia";
 import Intervalos from "./views/Intervalos";import Caderneta from "./views/Caderneta";import Materiais from "./views/Materiais";
 const Privada=()=><Calendario modo="privada"/>,Sus=()=><Calendario modo="sus"/>;
-const ABAS=[["inicio","Início",Inicio],["privada","Rede privada",Privada],["sus","Calendário SUS",Sus],["guia","Guia de vacinas",Guia],["intervalos","Intervalos",Intervalos],["caderneta","Caderneta",Caderneta],["materiais","Materiais",Materiais]];
+const ABAS=[["inicio","Início",Inicio],["privada","Particular",Privada],["sus","SUS",Sus],["guia","Buscar vacina",Guia],["intervalos","Quando voltar?",Intervalos],["caderneta","O que está atrasado?",Caderneta],["materiais","Materiais",Materiais]];
 const lerHash=()=>(typeof location!=="undefined"?location.hash.slice(1):"")||"inicio";
 export default function App(){
   const [h,setH]=useState(lerHash);

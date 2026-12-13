@@ -10,6 +10,7 @@ import {
   TERMOS_GUIA,
   TEXTOS_GUIA,
 } from "../lib/guiaCardModel";
+import {rotularCard} from "../lib/rotulosCard";
 
 const normalizarBusca = (texto) =>
   texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -25,6 +26,7 @@ export default function Guia() {
       nome,
       ...mapa[nome].d,
       ...mapa[nome].g,
+      ...rotularCard(nome, modelo.v).slice(0, 2),
       ...(TEXTOS_GUIA[nome] || []),
       ...(TERMOS_GUIA[nome] || []),
       modelo.marcas,
@@ -41,7 +43,7 @@ export default function Guia() {
 
   return (
     <>
-      <h2>Guia de vacinas</h2>
+      <h2>Buscar vacina</h2>
       <label htmlFor="busca-guia-publico">Buscar vacina ou doença</label>
       <input
         id="busca-guia-publico"
@@ -53,7 +55,10 @@ export default function Guia() {
       />
       <div className="grid">
         {nomes.length
-          ? nomes.map((nome) => <Card key={nome} {...criarModeloCardGuia(nome, guias[nome])} />)
+          ? nomes.map((nome) => {
+            const modelo = criarModeloCardGuia(nome, guias[nome]);
+            return <Card key={nome} {...modelo} v={rotularCard(nome, modelo.v)} diferencialNoCorpo />;
+          })
           : <p className="muted">Nenhuma vacina encontrada. Tente outro termo.</p>}
       </div>
     </>

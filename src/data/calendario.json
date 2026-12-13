@@ -40,7 +40,7 @@
      [
       "Pneumocócica conjugada",
       "Doenças pneumocócicas",
-      "1ª dose. A SBIm prefere VPC20 ou VPC15, no esquema 3+1 (2, 4, 6 meses e reforço aos 12)."
+      "1ª dose. A SBIm prefere Pneumo 20 ou Pneumo 15, no esquema 3+1 (2, 4, 6 meses e reforço aos 12)."
      ],
      [
       "Rotavírus",
@@ -379,7 +379,7 @@
     [
      "Pneumocócica conjugada",
      "Doenças pneumocócicas",
-     "Rotina a partir dos 50 anos: VPC20 em dose única. Em qualquer idade, se houver comorbidade de risco."
+     "Rotina a partir dos 50 anos: Pneumo 20 em dose única. Em qualquer idade, se houver comorbidade de risco."
     ],
     [
      "Meningocócica ACWY",
@@ -401,7 +401,7 @@
     [
      "Pneumocócica conjugada",
      "Doenças pneumocócicas",
-     "Rotina: VPC20 em dose única. Com a VPC20 não há esquema sequencial com a VPP23."
+     "Rotina: Pneumo 20 em dose única. Com Pneumo 20 não há esquema sequencial com a VPP23."
     ],
     [
      "Herpes-zóster recombinante",
@@ -478,7 +478,7 @@
     [
      "Pneumocócica conjugada",
      "Doenças pneumocócicas",
-     "Só em gestantes de risco: VPC20 em dose única."
+     "Só em gestantes de risco: Pneumo 20 em dose única."
     ],
     [
      "Meningocócica ACWY",
@@ -495,7 +495,7 @@
   "resgateCrianca": {
    "Hepatite B": "Esquema 0, 1 e 6 meses (4 doses se usar combinada com hepatite B). Mãe HBsAg positiva: aplicar também HBIG até 7 dias após o parto.",
    "Rotavírus": "Em atraso: 1ª dose até 11 meses e 29 dias e última até 23 meses e 29 dias (uso off label). Intervalo mínimo de 30 dias. Se alguma dose for pentavalente ou desconhecida, aplicar 3 doses.",
-   "Pneumocócica conjugada": "Esquema 3+1 para quem inicia até os 6 meses, respeitando a bula para a idade de início. Quem tomou VPC10 se beneficia de doses adicionais de VPC20 ou VPC15. Saudável com VPC13 completa não precisa revacinar.",
+   "Pneumocócica conjugada": "Esquema 3+1 para quem inicia até os 6 meses, respeitando a bula para a idade de início. Quem tomou Pneumo 10 se beneficia de doses adicionais de Pneumo 20 ou Pneumo 15. Saudável com VPC13 completa não precisa revacinar.",
    "Meningocócica ACWY": "Quem tomou MenC: intervalo mínimo de 1 mês da última dose. Seguir o esquema do fabricante para a idade de início. 2º reforço aos 5-6 anos ou 5 anos após a última dose.",
    "Meningocócica B": "A partir de 2 meses. De 12 a 23 meses: 2 doses com 2 meses de intervalo e reforço (ver comentário 9 do PDF). A partir de 24 meses: 2 doses com intervalo mínimo de 1 a 2 meses.",
    "Influenza": "Primovacinação em menores de 9 anos: 2 doses com 30 dias de intervalo. Depois, dose única anual.",
@@ -572,7 +572,7 @@
     ],
     [
      "Pneumocócica conjugada",
-     "VPC20 em dose única a partir dos 50 anos, ou em qualquer idade com comorbidade de risco."
+     "Pneumo 20 em dose única a partir dos 50 anos, ou em qualquer idade com comorbidade de risco."
     ],
     [
      "Tríplice viral e varicela",
@@ -606,7 +606,7 @@
     ],
     [
      "Pneumocócica conjugada",
-     "Quem já recebeu VPP23: esperar 1 ano para a VPC20. Esquema sequencial incompleto com VPC13 ou VPC15 e/ou VPP23: concluir com VPC20 em dose única, respeitando 2 meses da última VPC13 ou VPC15 e 1 ano da VPP23. Esquema sequencial completo: 1 dose de VPC20 só a critério médico, com esses mesmos intervalos."
+     "Quem já recebeu VPP23: esperar 1 ano para Pneumo 20. Esquema sequencial incompleto com VPC13 ou Pneumo 15 e/ou VPP23: concluir com Pneumo 20 em dose única, respeitando 2 meses da última VPC13 ou Pneumo 15 e 1 ano da VPP23. Esquema sequencial completo: 1 dose de Pneumo 20 só a critério médico, com esses mesmos intervalos."
     ],
     [
      "Influenza",
@@ -664,7 +664,7 @@
     ],
     [
      "Hepatites, pneumocócica e meningocócicas",
-     "Hepatite B (só SUS): 3 doses (0-1-6) em não vacinadas. Hepatite A: 2 doses (0-6), vacina inativada. A+B: abaixo de 16 anos 0-6; a partir de 16, 0-1-6. VPC20 em dose única só em gestantes de risco. Meningo ACWY e B: considerar pela situação epidemiológica ou comorbidade; MenB em 2 doses com 1 mês (Bexsero®, até 50 anos)."
+     "Hepatite B (só SUS): 3 doses (0-1-6) em não vacinadas. Hepatite A: 2 doses (0-6), vacina inativada. A+B: abaixo de 16 anos 0-6; a partir de 16, 0-1-6. Pneumo 20 em dose única só em gestantes de risco. Meningo ACWY e B: considerar pela situação epidemiológica ou comorbidade; MenB em 2 doses com 1 mês (Bexsero®, até 50 anos)."
     ]
    ]
   }
