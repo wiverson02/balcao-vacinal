@@ -6,6 +6,7 @@ import materiais from "./data/materiais.json";
 import fontes from "./data/fontes.json";
 import meta from "./data/meta.json";
 import guiaVacinas from "./data/guia_vacinas.json";
+import {resolverBeneficio} from "./lib";
 
 // Estes testes protegem os dados, não a tela. Rode `npm test` depois de editar qualquer JSON em src/data/.
 // Se um deles falhar, a mensagem diz qual vacina ou faixa está com problema.
@@ -93,11 +94,11 @@ describe("calendario.json: esquemas de resgate (atraso)",()=>{
 });
 
 describe("produtos.json: nomes comerciais da rede",()=>{
-  it("cada produto (CN) tem marcas preenchidas; diferencial e benefício podem ficar vazios (ex.: Febre amarela), mas sem espaço sobrando",()=>{
+  it("cada produto (CN) tem marca e benefício preenchidos; diferencial pode ficar vazio, sem espaços sobrando",()=>{
     Object.entries(produtos.CN).forEach(([n,p])=>{
       expect(texto(p.marcas),`CN "${n}": marcas vazio`).toBe(true);
       expect(typeof p.diferencial_sus==="string"&&p.diferencial_sus===p.diferencial_sus.trim(),`CN "${n}": diferencial_sus ausente ou com espaço sobrando`).toBe(true);
-      if(typeof p.beneficio==="string")expect(p.beneficio===p.beneficio.trim(),`CN "${n}": benefício com espaço sobrando`).toBe(true);
+      if(typeof p.beneficio==="string")expect(texto(p.beneficio),`CN "${n}": benefício vazio ou com espaço sobrando`).toBe(true);
       else{
         expect(p.beneficio&&typeof p.beneficio==="object"&&!Array.isArray(p.beneficio),`CN "${n}": benefício inválido`).toBe(true);
         const chaves=["padrao","crianca","adolescente","adulto","idoso","gestante"];
@@ -106,7 +107,38 @@ describe("produtos.json: nomes comerciais da rede",()=>{
           expect(texto(valor),`CN "${n}": benefício de "${grupo}" vazio ou com espaço sobrando`).toBe(true);
         });
       }
+      expect(texto(resolverBeneficio("padrao",p.beneficio)),`CN "${n}": benefício ausente no Guia`).toBe(true);
     });
+  });
+  it("cards privados têm nome comercial e benefício, salvo exceções justificadas",()=>{
+    const excecoes={
+      "Criança|BCG":{campos:["marcas","benefício"],motivo:"A própria entrada informa que BCG é aplicada somente no SUS."},
+      "Criança|Hepatite B":{campos:["marcas","benefício"],motivo:"Marca monovalente e benefício comercial privado ainda precisam de confirmação na tabela da rede."},
+      "Criança|Covid-19":{campos:["marcas","benefício"],motivo:"A entrada informa que a vacinação infantil é exclusiva do PNI."},
+      "Adolescente|Covid-19":{campos:["marcas","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas nas fontes cadastradas."},
+      "Adulto|Covid-19":{campos:["marcas","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas nas fontes cadastradas."},
+      "Idoso|Covid-19":{campos:["marcas","benefício"],motivo:"A entrada identifica a dose como exclusiva do SUS."},
+      "Gestante|Hepatite B":{campos:["marcas","benefício"],motivo:"A dose isolada é exclusiva do SUS; a opção privada A+B aparece em card próprio."},
+      "Gestante|Covid-19":{campos:["marcas","benefício"],motivo:"A entrada informa que a vacinação é exclusiva do SUS."},
+      "Criança|DTPa + VIP":{campos:["marcas"],motivo:"A marca da combinada infantil com Hib não foi confirmada; o campo mantém o aviso para conferir na tabela da rede."},
+    };
+    const vistos=new Set();
+    const conferir=(grupo,v)=>{
+      const produto=produtos.CN[v[0]],marca=v[4]?.marcas??produto?.marcas;
+      const beneficio=resolverBeneficio(grupo,v[4]?.beneficio,produto?.beneficio);
+      const campos=[];
+      if(!texto(marca)||/^confirmar\b/i.test(marca))campos.push("marcas");
+      if(!texto(beneficio))campos.push("benefício");
+      if(!campos.length)return;
+      const chave=`${grupo}|${v[0]}`,excecao=excecoes[chave];
+      expect(excecao,`${chave}: faltam ${campos.join(" e ")}`).toBeDefined();
+      expect(campos,`${chave}: atualize a exceção se mudar o que falta`).toEqual(excecao.campos);
+      expect(texto(excecao.motivo),`${chave}: justifique a exceção`).toBe(true);
+      vistos.add(chave);
+    };
+    cal.privada.crianca.forEach((faixa)=>faixa[1].forEach((v)=>conferir("Criança",v)));
+    Object.entries(cal.privada.grupos).forEach(([grupo,itens])=>itens.forEach((v)=>conferir(grupo,v)));
+    expect([...vistos].sort()).toEqual(Object.keys(excecoes).sort());
   });
   it("cada chave de CN e FI aponta para uma vacina do calendário da rede privada ou da lista EX (erro de digitação some silenciosamente na tela)",()=>{
     const nomes=nomesDoCalendario();produtos.EX.forEach(v=>nomes.add(v[0]));

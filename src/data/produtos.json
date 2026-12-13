@@ -61,14 +61,21 @@
   "beneficio": "Eficácia superior a 90% para evitar a reativação do vírus (cobreiro) e a neuralgia (dor crônica nos nervos), indicada a partir dos 50 anos."
  },
  "Influenza": {
-  "marcas": "Influvac® tetra (Abbott)",
+  "marcas": "Influvac Tetra® (Abbott), Fluarix Tetra® (GSK) e Vaxigrip Tetra® (Sanofi)",
   "diferencial_sus": "Tetravalente",
-  "beneficio": "Protege contra 4 cepas da gripe (SUS protege contra 3)."
+  "beneficio": "Protege contra 4 cepas da gripe, uma a mais que a do SUS. A vacina muda todo ano porque o vírus muda: quem tomou no ano passado precisa tomar de novo."
  },
  "Febre amarela": {
   "marcas": "Stamaril® (Sanofi)",
-  "diferencial_sus": "",
-  "beneficio": ""
+  "diferencial_sus": "Dose integral Stamaril®; SBIm recomenda 2ª dose após 10 anos",
+  "beneficio": {
+   "padrao": "A recomendação depende da idade, do histórico vacinal e do risco de exposição à febre amarela.",
+   "crianca": "Protege contra a febre amarela, doença grave transmitida por mosquito e presente em áreas de mata do Brasil. Esquema em duas doses: 9 meses e 4 anos.",
+   "adolescente": "Quem só tomou uma dose pode ter falha de proteção: a SBIm recomenda a segunda dose 10 anos depois. Também é a vacina exigida no certificado internacional para vários destinos, aplicada até 10 dias antes da viagem.",
+   "adulto": "Quem só tomou uma dose pode ter falha de proteção: a SBIm recomenda a segunda dose 10 anos depois. Também é a vacina exigida no certificado internacional para vários destinos, aplicada até 10 dias antes da viagem.",
+   "idoso": "Para quem nunca tomou e vive ou viaja para área de risco, a indicação é avaliada caso a caso, pesando o risco da doença e o de eventos adversos.",
+   "gestante": "Normalmente contraindicada; só se o risco da infecção superar o da vacina. Gestante que viaja a país que exige o CIVP deve ser isentada pelo médico, se não houver risco de infecção."
+  }
  },
  "Tríplice viral": {
   "marcas": "MMR II® (MSD)",
@@ -119,7 +126,17 @@
  "dTpa-VIP": {
   "marcas": "Refortrix IPV® (GSK)",
   "diferencial_sus": "4 em 1 (com pólio inativada)",
-  "beneficio": "Resolve em uma única picada o reforço de 4 a 6 anos contra difteria, tétano, coqueluche e poliomielite inativada. Também serve para quem precisa atualizar a proteção contra esses quatro agravos, como viajantes."
+  "beneficio": "Resolve em uma única picada o reforço de 4 a 6 anos contra difteria, tétano, coqueluche e poliomielite inativada. Também serve para quem precisa atualizar a proteção contra esses quatro agravos, como viajantes. É dose de reforço: não substitui o esquema primário de quem nunca vacinou."
+ },
+ "DTPa + VIP": {
+  "marcas": "confirmar na tabela da rede",
+  "diferencial_sus": "Reforço com Hib conforme o histórico",
+  "beneficio": "Primeiro reforço completo em uma picada: difteria, tétano, coqueluche, pólio e Hib. Usar a combinada com Hib evita deixar o reforço de Hib para trás."
+ },
+ "Tetraviral (SCRV)": {
+  "marcas": "Priorix Tetra® (GSK) e ProQuad® (MSD)",
+  "diferencial_sus": "Combinada SCRV em uma dose",
+  "beneficio": "Quatro proteções em uma picada só: sarampo, caxumba, rubéola e catapora. Fecha a 2ª dose dos dois esquemas aos 15 meses, sem precisar de duas aplicações separadas."
  },
  "VSR": {
   "marcas": "Arexvy® (GSK) e Abrysvo® (Pfizer)",
