@@ -31,10 +31,17 @@ describe("meses (idade em meses a partir da data de nascimento)",()=>{
   });
   it("data no futuro devolve número negativo (a tela precisa tratar isso)",()=>{expect(meses("2026-07-15")).toBeLessThan(0)});
   it("data inválida devolve NaN",()=>{expect(meses("abc")).toBeNaN()});
-  // Comportamento atual a ser decidido: quem nasceu no dia 31 só "fecha" o mês no dia 31 do mês seguinte.
-  it("nascido no dia 31 e hoje dia 28/02: ainda conta como 0 meses (regra do dia do mês)",()=>{
+  it("considera o último dia do mês como aniversário quando o dia não existe",()=>{
     vi.setSystemTime(new Date("2026-02-28T12:00:00"));
+    expect(meses("2026-01-31")).toBe(1);
+    vi.setSystemTime(new Date("2026-02-27T12:00:00"));
     expect(meses("2026-01-31")).toBe(0);
+  });
+  it("nascimento em 29/02 completa o mês em 28/02 nos anos não bissextos",()=>{
+    vi.setSystemTime(new Date("2025-02-28T12:00:00"));
+    expect(meses("2024-02-29")).toBe(12);
+    vi.setSystemTime(new Date("2025-02-27T12:00:00"));
+    expect(meses("2024-02-29")).toBe(11);
   });
 });
 
