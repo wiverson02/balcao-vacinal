@@ -116,7 +116,7 @@ describe("produtos.json: dados comerciais da rede",()=>{
       expect(texto(resolverBeneficio("padrao",p.beneficio)),`CN "${n}": benefício ausente no Guia`).toBe(true);
     });
   });
-  it("cards privados e do Guia têm marca, diferencial e benefício, salvo exceções justificadas",()=>{
+  it("cards privados e do Guia têm marca com fabricante, diferencial e benefício, salvo exceções justificadas",()=>{
     const excecoes={
       "Criança|BCG":{campos:["marcas","diferencial","benefício"],motivo:"A própria entrada informa que BCG é aplicada somente no SUS."},
       "Criança|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"A marca e os dados comerciais da vacina monovalente neonatal aguardam confirmação documental."},
@@ -126,7 +126,6 @@ describe("produtos.json: dados comerciais da rede",()=>{
       "Idoso|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada identifica a dose como exclusiva do SUS."},
       "Gestante|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"A dose isolada é exclusiva do SUS; a opção privada A+B aparece em card próprio."},
       "Gestante|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada informa que a vacinação é exclusiva do SUS."},
-      "Criança|DTPa + VIP":{campos:["marcas"],motivo:"A marca da combinada infantil com Hib não foi confirmada; o campo mantém o aviso para conferir na tabela da rede."},
       "Guia|BCG":{campos:["marcas","diferencial","benefício"],motivo:"O Guia reproduz a entrada SUS-only de BCG, não uma oferta privada."},
       "Guia|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"O Guia não deve afirmar marca ou benefício comercial neonatal sem confirmação documental."},
       "Guia|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas para este card no Guia."},

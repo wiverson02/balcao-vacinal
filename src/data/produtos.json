@@ -6,12 +6,12 @@
   "beneficio": "Reúne seis proteções em uma única vacina, com componente acelular contra a coqueluche, que a SBIm considera preferível por causar eventos adversos menos frequentes e menos intensos. Menos picadas para o bebê em cada visita."
  },
  "Rotavírus": {
-  "marcas": "Rotateq® (MSD), 3 doses",
+  "marcas": "RotaTeq® (MSD), 3 doses",
   "diferencial_sus": "Pentavalente (5 tipos)",
   "beneficio": "Protege contra 5 sorotipos causadores de diarreia grave e internação, enquanto a versão oferecida no SUS protege contra apenas 1."
  },
  "Pneumocócica conjugada": {
-  "marcas": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD, Pneumo 15)",
+  "marcas": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD)",
   "diferencial_sus": "Cobre 15 ou 20 tipos",
   "beneficio": {
    "padrao": "A indicação depende da idade, dos fatores de risco e do histórico vacinal.",
@@ -78,7 +78,7 @@
   }
  },
  "Tríplice viral": {
-  "marcas": "MMR II® (MSD)",
+  "marcas": "M-M-R II® (MSD)",
   "diferencial_sus": "Rede Privada",
   "beneficio": {
    "padrao": "Indicação e esquema variam conforme o histórico vacinal e a situação epidemiológica.",
@@ -95,7 +95,7 @@
   "beneficio": "Garante eficácia máxima com a aplicação de 2 doses específicas contra a catapora, minimizando casos de escape."
  },
  "Hepatite A": {
-  "marcas": "Vacqta® (MSD), apresentações infantil e adulta",
+  "marcas": "Vaqta® (MSD), apresentações infantil e adulta",
   "diferencial_sus": "Esquema completo de 2 doses",
   "beneficio": {
    "padrao": "A indicação depende do histórico vacinal e das situações previstas no calendário.",
@@ -129,7 +129,7 @@
   "beneficio": "Resolve em uma única picada o reforço de 4 a 6 anos contra difteria, tétano, coqueluche e poliomielite inativada. Também serve para quem precisa atualizar a proteção contra esses quatro agravos, como viajantes. É dose de reforço: não substitui o esquema primário de quem nunca vacinou."
  },
  "DTPa + VIP": {
-  "marcas": "confirmar na tabela da rede",
+  "marcas": "Infanrix Penta® (GSK) ou Pentaxim® (Sanofi)",
   "diferencial_sus": "Reforço com Hib conforme o histórico",
   "beneficio": "Primeiro reforço completo em uma picada: difteria, tétano, coqueluche, pólio e Hib. Usar a combinada com Hib evita deixar o reforço de Hib para trás."
  },
@@ -162,7 +162,7 @@
   "beneficio": "Anticorpo monoclonal preventivo contra VSR; elegibilidade, dose e momento variam conforme idade, vacinação materna, prematuridade e comorbidades."
  },
  "Febre tifoide": {
-  "marcas": "Typhim® (Sanofi)",
+  "marcas": "Typhim Vi® (Sanofi)",
   "diferencial_sus": "Exclusiva Rede Privada",
   "beneficio": "Proteção fundamental transmitida por água e alimentos para quem viaja para áreas endêmicas."
  }
