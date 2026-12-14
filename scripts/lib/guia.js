@@ -51,6 +51,7 @@ export function linhasDoGuia(produtos) {
   };
 
   for (const [nome, dados] of Object.entries(produtos.CN ?? {})) {
+    if (nome === "DTPa + VIP") continue; // Calendar-only entry; its slug collides with dTpa-VIP.
     const vacina = obter(nome);
     vacina.nome_comercial = textoOuNulo(dados.marcas);
     vacina.diferenciais_clinicos = lista(dados.diferencial_sus);

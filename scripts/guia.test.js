@@ -10,8 +10,10 @@ describe("linhasDoGuia", () => {
     const meningococicaB = linhas.find((linha) => linha.nome === "Meningocócica B");
     const febreTifoide = linhas.find((linha) => linha.nome === "Febre tifoide");
 
-    expect(linhas).toHaveLength(20);
+    expect(linhas).toHaveLength(21);
     expect(new Set(linhas.map((linha) => linha.slug)).size).toBe(linhas.length);
+    expect(nomes).toContain("Tetraviral (SCRV)");
+    expect(nomes).not.toContain("DTPa + VIP");
     expect(meningococicaB.nome_comercial).toContain("Bexsero");
     expect(meningococicaB.extras[0]).toMatchObject({
       tipo: "nota",
@@ -42,7 +44,7 @@ describe("semearGuiaVacinas", () => {
         expect.objectContaining({ status: "rascunho", fonte_id: null }),
       ]),
     });
-    expect(resultado).toEqual({ total: 20, inseridos: 17, existentes: 3 });
+    expect(resultado).toEqual({ total: 21, inseridos: 17, existentes: 4 });
   });
 
   it("explica quando a RPC da migration não está instalada", async () => {

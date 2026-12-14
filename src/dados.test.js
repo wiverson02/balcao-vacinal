@@ -6,11 +6,18 @@ import materiais from "./data/materiais.json";
 import fontes from "./data/fontes.json";
 import meta from "./data/meta.json";
 import guiaVacinas from "./data/guia_vacinas.json";
+import {resolverBeneficio} from "./lib";
+import {criarModeloCardGuia,indiceGuiaPublico} from "./lib/guiaCardModel";
 
 // Estes testes protegem os dados, não a tela. Rode `npm test` depois de editar qualquer JSON em src/data/.
 // Se um deles falhar, a mensagem diz qual vacina ou faixa está com problema.
 
 const texto=(x)=>typeof x==="string"&&x.trim()!==""&&x===x.trim();
+const marcaComFabricante=(x)=>{
+  if(!texto(x)||/^confirmar\b/i.test(x))return false;
+  const nomes=x.match(/®/g)??[],fabricantes=x.match(/®\s*\([^)]+\)/g)??[];
+  return nomes.length>0&&nomes.length===fabricantes.length;
+};
 const nomesDoCalendario=()=>new Set([
   ...cal.privada.crianca.flatMap(f=>f[1].map(v=>v[0])),
   ...Object.values(cal.privada.grupos).flatMap(l=>l.map(v=>v[0])),
@@ -65,10 +72,14 @@ describe("calendario.json: vacinas (nome, protege contra, esquema)",()=>{
       }
     });
   });
-  it("a rede privada e o SUS têm os mesmos grupos de adolescente, adulto, idoso e gestante",()=>{
-    const g=["Adolescente","Adulto","Idoso","Gestante"];
-    expect(Object.keys(cal.privada.grupos)).toEqual(g);
-    expect(Object.keys(cal.sus.grupos)).toEqual(g);
+  it("o SUS inclui o grupo Jovem sem adicionar ACWY ou dengue de rotina",()=>{
+    expect(Object.keys(cal.privada.grupos)).toEqual(["Adolescente","Adulto","Idoso","Gestante"]);
+    expect(Object.keys(cal.sus.grupos)).toEqual(["Adolescente","Jovem","Adulto","Idoso","Gestante"]);
+    expect(cal.sus.grupos.Jovem.map(v=>v[0])).toEqual([
+      "Hepatite B","dT (dupla adulto)","Febre amarela","Tríplice viral (SCR)","dTpa",
+      "Dengue (Butantan)","Varicela","Pneumocócica 23-valente","HPV quadrivalente",
+    ]);
+    expect(cal.sus.grupos.Jovem.some(v=>v[0]==="Meningocócica ACWY"||v[0]==="Dengue")).toBe(false);
   });
 });
 
@@ -88,12 +99,62 @@ describe("calendario.json: esquemas de resgate (atraso)",()=>{
   });
 });
 
-describe("produtos.json: nomes comerciais da rede",()=>{
-  it("cada produto (CN) tem marcas preenchidas; diferencial e benefício podem ficar vazios (ex.: Febre amarela), mas sem espaço sobrando",()=>{
+describe("produtos.json: dados comerciais da rede",()=>{
+  it("cada produto (CN) tem marca, diferencial e benefício preenchidos",()=>{
     Object.entries(produtos.CN).forEach(([n,p])=>{
       expect(texto(p.marcas),`CN "${n}": marcas vazio`).toBe(true);
-      ["diferencial_sus","beneficio"].forEach(c=>expect(typeof p[c]==="string"&&p[c]===p[c].trim(),`CN "${n}": campo ${c} ausente ou com espaço sobrando`).toBe(true));
+      expect(texto(p.diferencial_sus),`CN "${n}": diferencial_sus vazio ou com espaço sobrando`).toBe(true);
+      if(typeof p.beneficio==="string")expect(texto(p.beneficio),`CN "${n}": benefício vazio ou com espaço sobrando`).toBe(true);
+      else{
+        expect(p.beneficio&&typeof p.beneficio==="object"&&!Array.isArray(p.beneficio),`CN "${n}": benefício inválido`).toBe(true);
+        const chaves=["padrao","crianca","adolescente","adulto","idoso","gestante"];
+        Object.entries(p.beneficio).forEach(([grupo,valor])=>{
+          expect(chaves,`CN "${n}": grupo "${grupo}" desconhecido`).toContain(grupo);
+          expect(texto(valor),`CN "${n}": benefício de "${grupo}" vazio ou com espaço sobrando`).toBe(true);
+        });
+      }
+      expect(texto(resolverBeneficio("padrao",p.beneficio)),`CN "${n}": benefício ausente no Guia`).toBe(true);
     });
+  });
+  it("cards privados e do Guia têm marca com fabricante, diferencial e benefício, salvo exceções justificadas",()=>{
+    const excecoes={
+      "Criança|BCG":{campos:["marcas","diferencial","benefício"],motivo:"A própria entrada informa que BCG é aplicada somente no SUS."},
+      "Criança|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"A marca e os dados comerciais da vacina monovalente neonatal aguardam confirmação documental."},
+      "Criança|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada informa que a vacinação infantil é exclusiva do PNI."},
+      "Adolescente|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas nas fontes cadastradas."},
+      "Adulto|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas nas fontes cadastradas."},
+      "Idoso|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada identifica a dose como exclusiva do SUS."},
+      "Gestante|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"A dose isolada é exclusiva do SUS; a opção privada A+B aparece em card próprio."},
+      "Gestante|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada informa que a vacinação é exclusiva do SUS."},
+      "Guia|BCG":{campos:["marcas","diferencial","benefício"],motivo:"O Guia reproduz a entrada SUS-only de BCG, não uma oferta privada."},
+      "Guia|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"O Guia não deve afirmar marca ou benefício comercial neonatal sem confirmação documental."},
+      "Guia|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas para este card no Guia."},
+    };
+    const vistos=new Set();
+    const conferir=(grupo,nome,marca,diferencial,beneficio)=>{
+      const campos=[];
+      if(!marcaComFabricante(marca))campos.push("marcas");
+      if(!texto(diferencial))campos.push("diferencial");
+      if(!texto(beneficio))campos.push("benefício");
+      if(!campos.length)return;
+      const chave=`${grupo}|${nome}`,excecao=excecoes[chave];
+      expect(excecao,`${chave}: faltam ${campos.join(" e ")}`).toBeDefined();
+      expect(campos,`${chave}: atualize a exceção se mudar o que falta`).toEqual(excecao.campos);
+      expect(texto(excecao.motivo),`${chave}: justifique a exceção`).toBe(true);
+      vistos.add(chave);
+    };
+    const vacinasDaRedePrivada=[];
+    cal.privada.crianca.forEach((faixa)=>faixa[1].forEach((v)=>vacinasDaRedePrivada.push(["Criança",v])));
+    Object.entries(cal.privada.grupos).forEach(([grupo,itens])=>itens.forEach((v)=>vacinasDaRedePrivada.push([grupo,v])));
+    vacinasDaRedePrivada.forEach(([grupo,v])=>{
+      const produto=produtos.CN[v[0]];
+      conferir(grupo,v[0],v[4]?.marcas??produto?.marcas,v[4]?.diferencial_sus??produto?.diferencial_sus,resolverBeneficio(grupo,v[4]?.beneficio,produto?.beneficio));
+    });
+    Object.keys(indiceGuiaPublico.mapa).forEach((nome)=>{
+      const modelo=criarModeloCardGuia(nome);
+      conferir("Guia",nome,modelo.marcas,modelo.diferencial_sus,resolverBeneficio("padrao",modelo.beneficio));
+    });
+    expect([...vistos].sort()).toEqual(Object.keys(excecoes).sort());
   });
   it("cada chave de CN e FI aponta para uma vacina do calendário da rede privada ou da lista EX (erro de digitação some silenciosamente na tela)",()=>{
     const nomes=nomesDoCalendario();produtos.EX.forEach(v=>nomes.add(v[0]));
@@ -105,12 +166,13 @@ describe("produtos.json: nomes comerciais da rede",()=>{
 });
 
 describe("intervalos.json",()=>{
-  it("cada linha é [nome, dias inteiros maiores que 0, texto]",()=>{
+  it("cada linha define nome, quantidade, texto e unidade de calendário",()=>{
     intervalos.forEach(r=>{
-      expect(r.length,JSON.stringify(r)).toBe(3);
+      expect(r.length,JSON.stringify(r)).toBe(4);
       expect(texto(r[0]),JSON.stringify(r)).toBe(true);
-      expect(Number.isInteger(r[1])&&r[1]>0,`${r[0]}: dias inválidos`).toBe(true);
+      expect(Number.isInteger(r[1])&&r[1]>0,`${r[0]}: quantidade inválida`).toBe(true);
       expect(texto(r[2]),`${r[0]}: texto vazio`).toBe(true);
+      expect(["dias","meses"],`${r[0]}: unidade inválida`).toContain(r[3]);
     });
   });
   it("nomes não se repetem",()=>{const n=intervalos.map(r=>r[0]);expect(new Set(n).size).toBe(n.length)});
@@ -123,6 +185,39 @@ describe("materiais.json",()=>{
       expect(new URL(url).protocol,url).toBe("https:");
       expect(texto(titulo),url).toBe(true);expect(texto(desc),url).toBe(true);
     });
+  });
+  it("usa o calendário adulto SBIm atualizado",()=>{
+    const adulto=materiais.find(([url])=>url.includes("adulto-Calend-SBIm"));
+    expect(adulto?.[0]).toBe("https://sbim.org.br/images/adulto-Calend-SBIm-2026-27-260929.pdf_2026-10-02.pdf");
+  });
+  it("Materiais aponta para todas as versões SBIm registradas em fontes.json",()=>{
+    const documentos=fontes.filter(f=>f.instituicao==="SBIm"&&f.arquivo);
+    documentos.forEach(f=>{
+      const url=`https://sbim.org.br/images/${f.arquivo}`;
+      expect(materiais.some(([material])=>material===url),f.id).toBe(true);
+    });
+  });
+  it("inclui o livreto SBIm 2026/27 versão 29/09/2026",()=>{
+    expect(materiais.some(([url,titulo])=>
+      url==="https://sbim.org.br/images/livreto-Calend-SBIm-2026-27-260929.pdf_2026-10-02.pdf"&&
+      titulo==="Livreto dos calendários SBIm 2026/27",
+    )).toBe(true);
+  });
+});
+
+describe("regras vacinais integradas",()=>{
+  it("VSR gestante mantém a mesma indicação no calendário e no cadastro de produtos",()=>{
+    const cartao=cal.privada.grupos.Gestante.find(v=>v[0]==="VSR (materna)");
+    const beneficio=produtos.CN["VSR (materna)"].beneficio.gestante;
+    expect(cartao[2]).toContain("sem limite superior de idade gestacional");
+    expect(beneficio).toContain("sem limite superior de idade gestacional");
+    expect(cartao[2]).toContain("24 a 36 semanas");
+    expect(beneficio).toContain("24 a 36 semanas");
+  });
+  it("influenza do idoso prefere HD3V sem fixar marca",()=>{
+    const influenza=cal.privada.grupos.Idoso.find(v=>v[0]==="Influenza");
+    expect(influenza[2]).toContain("de preferência a HD3V");
+    expect(influenza[2]).not.toMatch(/Influvac|Abbott/);
   });
 });
 

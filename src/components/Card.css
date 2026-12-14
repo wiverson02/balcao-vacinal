@@ -4,43 +4,25 @@
   gap: 16px;
 }
 
-details.c {
+.c {
   min-width: 0;
   padding: 18px;
   border: 1px solid var(--bd);
-  border-top: 4px solid var(--pr);
+  border-top: 4px solid var(--ac);
   border-radius: 15px;
   background: var(--card);
   box-shadow: 0 3px 12px rgb(0 0 0 / 16%);
 }
 
-details.c[open] { border-top-color: var(--ac); }
-details.c summary {
-  position: relative;
+.card-heading {
   display: flex;
   min-height: 48px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
   gap: 2px;
-  padding-right: 88px;
-  cursor: pointer;
-  list-style: none;
 }
-details.c summary::-webkit-details-marker { display: none; }
-details.c summary::after {
-  position: absolute;
-  top: 50%;
-  right: 2px;
-  color: var(--tx);
-  content: "+ Detalhes";
-  font-size: 12px;
-  font-weight: 750;
-  line-height: 1.2;
-  transform: translateY(-50%);
-}
-details.c[open] summary::after { content: "− Ocultar"; }
-details.c summary b {
+.card-heading b {
   max-width: 100%;
   margin-bottom: 5px;
   padding: 4px 10px;
@@ -65,14 +47,14 @@ details.c summary b {
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-details.c summary small {
+.card-heading small {
   color: var(--tx);
   font-size: 18px;
   font-weight: 650;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-details.c p {
+.c p {
   margin: 13px 0 0;
   padding-top: 12px;
   border-top: 1px dashed var(--bd);
@@ -88,8 +70,8 @@ details.c p {
   font-size: 13px;
   font-weight: 700;
 }
-details.c p.fi { color: var(--mu); font-size: 15px; }
-details.c p.beneficio { border-top: 1px solid var(--bd); color: var(--tx); }
+.c p.fi { color: var(--mu); font-size: 15px; }
+.c p.beneficio { border-top: 1px solid var(--bd); color: var(--tx); }
 .guia-detalhe,
 .extra {
   margin: 8px 0 0;
@@ -98,11 +80,12 @@ details.c p.beneficio { border-top: 1px solid var(--bd); color: var(--tx); }
   background: var(--soft);
   overflow-wrap: anywhere;
 }
+.card-diferencial { margin-top: 12px; }
 .extra p { margin: 4px 0 0; }
 .extra-alerta,
 .extra-contraindicacao { border-left-color: #b3261e; }
 
 @media (max-width: 640px) {
   .grid { gap: 12px; }
-  details.c { padding: 16px; }
+  .c { padding: 16px; }
 }

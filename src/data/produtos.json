@@ -6,24 +6,44 @@
   "beneficio": "Reúne seis proteções em uma única vacina, com componente acelular contra a coqueluche, que a SBIm considera preferível por causar eventos adversos menos frequentes e menos intensos. Menos picadas para o bebê em cada visita."
  },
  "Rotavírus": {
-  "marcas": "Rotateq® (MSD), 3 doses",
+  "marcas": "RotaTeq® (MSD), 3 doses",
   "diferencial_sus": "Pentavalente (5 tipos)",
   "beneficio": "Protege contra 5 sorotipos causadores de diarreia grave e internação, enquanto a versão oferecida no SUS protege contra apenas 1."
  },
  "Pneumocócica conjugada": {
-  "marcas": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD, VPC15)",
+  "marcas": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD)",
   "diferencial_sus": "Cobre 15 ou 20 tipos",
-  "beneficio": "Maior e mais moderna cobertura contra pneumonias, meningites e otites do que a versão do SUS (que cobre apenas 10 tipos)."
+  "beneficio": {
+   "padrao": "A indicação depende da idade, dos fatores de risco e do histórico vacinal.",
+   "crianca": "A SBIm prefere Pneumo 20 ou Pneumo 15 no esquema 3+1; doses adicionais dependem da vacina já recebida e da idade de início.",
+   "adulto": "Pneumo 20 em dose única a partir dos 50 anos, ou em qualquer idade com comorbidade de risco.",
+   "idoso": "Pneumo 20 em dose única; esquemas prévios devem ser avaliados conforme o calendário.",
+   "gestante": "Só em gestantes de risco: Pneumo 20 em dose única."
+  }
  },
  "Meningocócica B": {
   "marcas": "Bexsero® (GSK)",
   "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Cobre a principal causa de meningite bacteriana grave e sepse em bebês, crianças e adolescentes, não disponível na rede pública."
+  "beneficio": {
+   "padrao": "Indicação conforme idade e risco epidemiológico.",
+   "crianca": "Proteção contra meningite e sepse por meningococo B. Esquema conforme idade.",
+   "adolescente": "2 doses com intervalo mínimo de 1 mês; não é oferecida no SUS.",
+   "adulto": "Até 50 anos, conforme risco epidemiológico; 2 doses com 1 mês de intervalo, quando indicada.",
+   "idoso": "O calendário consultado não traz orientação específica para este grupo.",
+   "gestante": "Considerar conforme risco; 2 doses com 1 mês de intervalo."
+  }
  },
  "Meningocócica ACWY": {
   "marcas": "Menveo® (GSK) e Nimenrix® (Pfizer)",
   "diferencial_sus": "Proteção ampliada",
-  "beneficio": "Amplia a proteção de 1 para 4 tipos de meningite (A, C, W e Y) logo nos primeiros meses de vida. No SUS, bebês recebem apenas proteção para o tipo C."
+  "beneficio": {
+   "padrao": "Indicação conforme idade, histórico vacinal e situação epidemiológica.",
+   "crianca": "Proteção contra meningococos A, C, W e Y, com doses e reforços conforme a idade.",
+   "adolescente": "Reforço conforme histórico vacinal; para não vacinados, o esquema depende da idade.",
+   "adulto": "1 dose conforme a situação epidemiológica.",
+   "idoso": "Em surtos e viagens para áreas de risco: 1 dose.",
+   "gestante": "Considerar conforme a situação epidemiológica ou comorbidades: 1 dose."
+  }
  },
  "Dengue": {
   "marcas": "Qdenga® (Takeda)",
@@ -41,19 +61,33 @@
   "beneficio": "Eficácia superior a 90% para evitar a reativação do vírus (cobreiro) e a neuralgia (dor crônica nos nervos), indicada a partir dos 50 anos."
  },
  "Influenza": {
-  "marcas": "Influvac® tetra (Abbott)",
+  "marcas": "Influvac Tetra® (Abbott), Fluarix Tetra® (GSK) e Vaxigrip Tetra® (Sanofi)",
   "diferencial_sus": "Tetravalente",
-  "beneficio": "Protege contra 4 cepas da gripe (SUS protege contra 3)."
+  "beneficio": "Protege contra 4 cepas da gripe, uma a mais que a do SUS. A vacina muda todo ano porque o vírus muda: quem tomou no ano passado precisa tomar de novo."
  },
  "Febre amarela": {
   "marcas": "Stamaril® (Sanofi)",
-  "diferencial_sus": "",
-  "beneficio": ""
+  "diferencial_sus": "Dose integral Stamaril®; SBIm recomenda 2ª dose após 10 anos",
+  "beneficio": {
+   "padrao": "A recomendação depende da idade, do histórico vacinal e do risco de exposição à febre amarela.",
+   "crianca": "Protege contra a febre amarela, doença grave transmitida por mosquito e presente em áreas de mata do Brasil. Esquema em duas doses: 9 meses e 4 anos.",
+   "adolescente": "Quem só tomou uma dose pode ter falha de proteção: a SBIm recomenda a segunda dose 10 anos depois. Também é a vacina exigida no certificado internacional para vários destinos, aplicada até 10 dias antes da viagem.",
+   "adulto": "Quem só tomou uma dose pode ter falha de proteção: a SBIm recomenda a segunda dose 10 anos depois. Também é a vacina exigida no certificado internacional para vários destinos, aplicada até 10 dias antes da viagem.",
+   "idoso": "Para quem nunca tomou e vive ou viaja para área de risco, a indicação é avaliada caso a caso, pesando o risco da doença e o de eventos adversos.",
+   "gestante": "Normalmente contraindicada; só se o risco da infecção superar o da vacina. Gestante que viaja a país que exige o CIVP deve ser isentada pelo médico, se não houver risco de infecção."
+  }
  },
  "Tríplice viral": {
-  "marcas": "MMR II® (MSD)",
+  "marcas": "M-M-R II® (MSD)",
   "diferencial_sus": "Rede Privada",
-  "beneficio": "Protege contra sarampo, caxumba e rubéola em duas doses: a 1ª aos 12 meses e a 2ª a partir dos 15 meses. Em surto ou exposição domiciliar, a 1ª dose pode ser antecipada para a partir dos 6 meses, e ainda são necessárias mais duas doses após 1 ano de idade."
+  "beneficio": {
+   "padrao": "Indicação e esquema variam conforme o histórico vacinal e a situação epidemiológica.",
+   "crianca": "Proteção contra sarampo, caxumba e rubéola. O esquema inclui doses aos 12 e 15 meses; em surto ou exposição domiciliar, seguir as orientações do calendário.",
+   "adolescente": "2 doses acima de 1 ano, com intervalo mínimo de 1 mês.",
+   "adulto": "2 doses após 1 ano de idade; em surto, pode ser indicada uma 3ª dose.",
+   "idoso": "Em situação de risco aumentado: 1 dose, a critério médico; contraindicada em imunodeprimidos.",
+   "gestante": "Contraindicada durante a gestação; pode ser feita no puerpério e na amamentação, conforme o calendário."
+  }
  },
  "Varicela": {
   "marcas": "Varivax® (MSD)",
@@ -61,9 +95,16 @@
   "beneficio": "Garante eficácia máxima com a aplicação de 2 doses específicas contra a catapora, minimizando casos de escape."
  },
  "Hepatite A": {
-  "marcas": "Vacqta® infantil e adulto (MSD)",
+  "marcas": "Vaqta® (MSD), apresentações infantil e adulta",
   "diferencial_sus": "Esquema completo de 2 doses",
-  "beneficio": "Assegura proteção duradoura ao fígado com o esquema de 2 doses (o SUS oferece apenas 1 dose aos 15 meses)."
+  "beneficio": {
+   "padrao": "A indicação depende do histórico vacinal e das situações previstas no calendário.",
+   "crianca": "2 doses; a 2ª é aplicada 6 meses após a 1ª.",
+   "adolescente": "Hepatite A: 2 doses (0-6 meses).",
+   "adulto": "Hepatite A: 2 doses (0-6 meses); a vacina combinada A+B segue o esquema do calendário.",
+   "idoso": "A vacina isolada é indicada após sorologia, exposição ou surto: 2 doses (0-6 meses).",
+   "gestante": "Em situações especiais: 2 doses (0-6 meses); é uma vacina inativada."
+  }
  },
  "Hepatites A e B": {
   "marcas": "Twinrix® (GSK) para hepatites A e B",
@@ -71,32 +112,57 @@
   "beneficio": "Garante a imunização contra os dois tipos de hepatite (A e B) com menor número de injeções no esquema adulto e adolescente."
  },
  "dTpa": {
-  "marcas": "Refortrix® (GSK) — Refortrix IPV® pode substituí-la se necessário",
+  "marcas": "Refortrix® (GSK) — Refortrix IPV® (GSK) pode substituí-la se necessário",
   "diferencial_sus": "Acelular + Coqueluche",
-  "beneficio": "Reforço acelular (menos dor e febre) que inclui proteção contra coqueluche — ausente na dupla adulto (dT) do SUS — essencial a cada 10 anos para adolescentes, adultos, idosos, gestantes e rede de apoio de bebês."
+  "beneficio": {
+   "padrao": "Reforço contra difteria, tétano e coqueluche, conforme o calendário.",
+   "crianca": "Reforço 5 anos após o anterior, de preferência entre 9 e 11 anos.",
+   "adolescente": "Reforço com dTpa a cada 10 anos; atualizar esquemas incompletos conforme o calendário.",
+   "adulto": "Reforço com dTpa a cada 10 anos; atualizar esquemas incompletos conforme o calendário.",
+   "idoso": "Atualizar com intervalo mínimo de 4 semanas da última dose de dT ou TT.",
+   "gestante": "1 dose a cada gestação, a partir da 20ª semana."
+  }
  },
  "dTpa-VIP": {
   "marcas": "Refortrix IPV® (GSK)",
   "diferencial_sus": "4 em 1 (com pólio inativada)",
-  "beneficio": "Resolve em uma única picada o reforço de 4 a 6 anos contra difteria, tétano, coqueluche e poliomielite inativada. Também serve para quem precisa atualizar a proteção contra esses quatro agravos, como viajantes."
+  "beneficio": "Resolve em uma única picada o reforço de 4 a 6 anos contra difteria, tétano, coqueluche e poliomielite inativada. Também serve para quem precisa atualizar a proteção contra esses quatro agravos, como viajantes. É dose de reforço: não substitui o esquema primário de quem nunca vacinou."
+ },
+ "DTPa + VIP": {
+  "marcas": "Infanrix Penta® (GSK) ou Pentaxim® (Sanofi)",
+  "diferencial_sus": "Reforço com Hib conforme o histórico",
+  "beneficio": "Primeiro reforço completo em uma picada: difteria, tétano, coqueluche, pólio e Hib. Usar a combinada com Hib evita deixar o reforço de Hib para trás."
+ },
+ "Tetraviral (SCRV)": {
+  "marcas": "Priorix Tetra® (GSK) e ProQuad® (MSD)",
+  "diferencial_sus": "Combinada SCRV em uma dose",
+  "beneficio": "Quatro proteções em uma picada só: sarampo, caxumba, rubéola e catapora. Fecha a 2ª dose dos dois esquemas aos 15 meses, sem precisar de duas aplicações separadas."
  },
  "VSR": {
   "marcas": "Arexvy® (GSK) e Abrysvo® (Pfizer)",
   "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Inovação para blindar adultos 60+ contra pneumonias graves causadas pelo Vírus Sincicial Respiratório."
+  "beneficio": {
+   "padrao": "A indicação depende do grupo e dos fatores de risco previstos no calendário.",
+   "adolescente": "Não é rotina. Indicada a partir dos 18 anos para doença cardiovascular ou respiratória crônica clinicamente relevante, com prioridade para insuficiência cardíaca, doença coronariana, DPOC, asma moderada/grave e imunodeficiência moderada/grave, especialmente em pessoas frágeis, acamadas ou institucionalizadas. Diabetes, doença hepática crônica, obesidade, condições neurológicas e outras comorbidades de risco: a critério médico. Dose única (Arexvy® ou Abrysvo®).",
+   "adulto": "Não é rotina. Indicada a partir dos 18 anos para doença cardiovascular ou respiratória crônica clinicamente relevante, com prioridade para insuficiência cardíaca, doença coronariana, DPOC, asma moderada/grave e imunodeficiência moderada/grave, especialmente em pessoas frágeis, acamadas ou institucionalizadas. Diabetes, doença hepática crônica, obesidade, condições neurológicas e outras comorbidades de risco: a critério médico. Dose única (Arexvy® ou Abrysvo®).",
+   "idoso": "A partir dos 60 anos para quem tem risco de forma grave; rotina a partir dos 70 anos."
+  }
  },
  "VSR (materna)": {
   "marcas": "Abrysvo® (Pfizer)",
   "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Aplicada na gestante para transferir anticorpos e proteger o recém-nascido contra a bronquiolite nos primeiros e mais críticos meses de vida."
+  "beneficio": {
+   "padrao": "Indicação durante a gestação conforme idade gestacional e calendário.",
+   "gestante": "1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico."
+  }
  },
  "Nirsevimabe (VSR)": {
   "marcas": "Beyfortus® (Sanofi)",
-  "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Anticorpo monoclonal inovador que blinda o bebê diretamente contra a bronquiolite e internações pelo vírus VSR em sua primeira temporada."
+  "diferencial_sus": "Rede privada e PNI para grupos elegíveis",
+  "beneficio": "Anticorpo monoclonal preventivo contra VSR; elegibilidade, dose e momento variam conforme idade, vacinação materna, prematuridade e comorbidades."
  },
  "Febre tifoide": {
-  "marcas": "Typhim® (Sanofi)",
+  "marcas": "Typhim Vi® (Sanofi)",
   "diferencial_sus": "Exclusiva Rede Privada",
   "beneficio": "Proteção fundamental transmitida por água e alimentos para quem viaja para áreas endêmicas."
  }
