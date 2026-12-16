@@ -44,6 +44,60 @@ const tetraviral = {
 };
 
 export const FICHAS_PILOTO = {
+  "Hepatite A": {
+    card: "Hepatite A", resumida: true,
+    marcas: [marcaResumida("Vaqta®", "MSD", "/bulas/vaqta-msd.pdf", {
+      esquema: ["2 doses, com 6 meses de intervalo; na criança, iniciar aos 12 meses."],
+      contraindicacoes: ["Na gestação, só se estritamente necessário, após avaliação de risco."],
+      via: "",
+      origem: { esquema: "Calendário privado e SBIm criança e adolescente 2026/27", contraindicacoes: "Calendário privado: bula Vaqta®" },
+    })],
+  },
+  "Hepatites A e B": {
+    card: "Hepatites A e B", resumida: true,
+    marcas: [marcaResumida("Twinrix®", "GSK", "/bulas/twinrix-gsk.pdf", {
+      esquema: ["Adolescente abaixo de 16 anos: 2 doses (0 e 6 meses). A partir de 16 anos: 3 doses (0, 1 e 6 meses).", "A partir de 12 meses, quem não tomou hepatite B no primeiro ano pode usar a formulação adulto em 2 doses (0 e 6 meses)."],
+      contraindicacoes: [],
+      via: "",
+      origem: { esquema: "Calendário privado e SBIm criança, adolescente e adulto 2026/27" },
+    })],
+  },
+  "Rotavírus": {
+    card: "Rotavírus", resumida: true,
+    marcas: [marcaResumida("RotaTeq®", "MSD", "/bulas/rotateq-msd.pdf", {
+      esquema: ["3 doses aos 2, 4 e 6 meses. Pela bula, de 6 a 32 semanas; primeira dose até 12 semanas."],
+      contraindicacoes: [],
+      via: "Via oral.",
+      origem: { esquema: "Calendário privado e intervalos: bula RotaTeq®", via: "Conteúdo fornecido para o lote 5" },
+    })],
+  },
+  "Tríplice viral": {
+    card: "Tríplice viral", resumida: true,
+    marcas: [marcaResumida("M-M-R II®", "MSD", "/bulas/mmr-ii-msd.pdf", {
+      esquema: ["Criança: 1ª dose aos 12 meses e 2ª aos 15 meses, preferencialmente com a tetraviral.", "Suscetíveis acima de 1 ano: 2 doses, com intervalo mínimo de 1 mês. A partir de 60 anos, não é de rotina; em situação de risco, avaliar com médico."],
+      contraindicacoes: ["Vacina viva: não aplicar em gestante ou imunodeprimido."],
+      via: "",
+      origem: { esquema: "Calendário privado e guia de vacinas", contraindicacoes: "Conteúdo fornecido para o lote 5" },
+    })],
+  },
+  Varicela: {
+    card: "Varicela", resumida: true,
+    marcas: [marcaResumida("Varivax®", "MSD", "/bulas/varivax-msd.pdf", {
+      esquema: ["A partir de 12 meses: 2 doses. Abaixo de 13 anos, intervalo de 3 meses; a partir de 13 anos, de 1 a 2 meses."],
+      contraindicacoes: ["Vacina viva: não aplicar em gestante ou imunodeprimido."],
+      via: "",
+      origem: { esquema: "Calendário privado e SBIm criança, adolescente e adulto 2026/27", contraindicacoes: "Conteúdo fornecido para o lote 5" },
+    })],
+  },
+  "Febre tifoide": {
+    card: "Febre tifoide", resumida: true,
+    marcas: [marcaResumida("Typhim Vi®", "Sanofi", "/bulas/typhim-vi-sanofi.pdf", {
+      esquema: ["Para viagem a área de risco: dose única a partir de 2 anos; revacinação em até 3 anos se o risco persistir."],
+      contraindicacoes: [],
+      via: "SC ou IM.",
+      origem: { esquema: "Cadastro de produtos e avisos do card: bula", via: "Avisos do card: bula" },
+    })],
+  },
   "DTPa + VIP": {
     card: "DTPa + VIP", resumida: true, selo: "⚠ muda por marca",
     marcas: [

@@ -406,4 +406,40 @@ describe("fichas piloto da Rodada G", () => {
     fireEvent.click(document.querySelector(".ficha-overlay"));
     expect(document.querySelector(".ficha-drawer")).toBeNull();
   });
+
+  it.each([
+    ["Hepatite A", "vaqta", "vaqta-msd.pdf", ["2 doses", "6 meses", "12 meses", "gestação", "avaliação de risco"]],
+    ["Hepatites A e B", "twinrix", "twinrix-gsk.pdf", ["abaixo de 16 anos", "0 e 6 meses", "a partir de 16 anos", "0, 1 e 6 meses", "12 meses", "não tomou hepatite B", "formulação adulto"]],
+    ["Rotavírus", "rotateq", "rotateq-msd.pdf", ["3 doses aos 2, 4 e 6 meses", "6 a 32 semanas", "primeira dose até 12 semanas", "via oral"]],
+    ["Tríplice viral", "m-m-r ii", "mmr-ii-msd.pdf", ["12 meses", "15 meses", "2 doses", "intervalo mínimo de 1 mês", "60 anos", "vacina viva", "gestante", "imunodeprimido"]],
+    ["Varicela", "varivax", "varivax-msd.pdf", ["12 meses", "2 doses", "abaixo de 13 anos", "3 meses", "a partir de 13 anos", "1 a 2 meses", "vacina viva", "gestante", "imunodeprimido"]],
+    ["Febre tifoide", "typhim", "typhim-vi-sanofi.pdf", ["viagem", "dose única", "2 anos", "até 3 anos", "risco persistir", "SC ou IM"]],
+  ])("busca e exibe esquema e PDF do lote 5 para %s", (nome, termo, arquivo, trechos) => {
+    render(<App />);
+    location.hash = "guia";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    fireEvent.change(screen.getByLabelText("Buscar vacina ou doença"), { target: { value: termo } });
+    const ficha = document.querySelector(".ficha-piloto");
+    expect(ficha).toBeTruthy();
+    expect(ficha.textContent).toContain("Esquema básico");
+    for (const trecho of trechos) expect(ficha.textContent.toLowerCase()).toContain(trecho.toLowerCase());
+    expect(document.body.textContent).not.toMatch(/CONFERIR|clesrovimabe|enflonsia/i);
+    const marca = FICHAS_PILOTO[nome].marcas[0];
+    const link = screen.queryByRole("link", { name: /Bula completa \(PDF\)/ });
+    if (marca.pdf_pendente || marca.fonte.pdf_pendente) {
+      expect(link).toBeNull();
+    } else {
+      expect(link.getAttribute("href")).toBe(`/bulas/${arquivo}`);
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(fs.statSync(path.resolve(process.cwd(), "public", "bulas", arquivo)).size).toBeGreaterThan(0);
+    }
+  });
+
+  it("não mostra seções vazias quando dados da ficha não estão confirmados", () => {
+    render(<FichaPiloto card="Hepatites A e B" />);
+    expect(screen.queryByText("Pode aplicar hoje?")).toBeNull();
+    expect(screen.queryByText("Aplicação")).toBeNull();
+    expect(screen.queryByText("Reações esperadas")).toBeNull();
+    expect(screen.getByText("Esquema básico")).toBeTruthy();
+  });
 });

@@ -88,12 +88,16 @@ export default function FichaPiloto({ card, marcaInicial, drawer = false, idadeT
       )}
       {!recolhida && (
         <>
-          <h3>Pode aplicar hoje?</h3>
-          <Linha titulo="Contraindicações" valor={marca.contraindicacoes} />
+          {marca.contraindicacoes?.length > 0 && <>
+            <h3>Pode aplicar hoje?</h3>
+            <Linha titulo="Contraindicações" valor={marca.contraindicacoes} />
+          </>}
           <h3>Esquema básico</h3>
           <Linha titulo="" valor={marca.esquema} />
-          <h3>Aplicação</h3>
-          <Linha titulo="Via e local" valor={marca.via} />
+          {marca.via && <>
+            <h3>Aplicação</h3>
+            <Linha titulo="Via e local" valor={marca.via} />
+          </>}
           {idadeTexto && <p className="idade-esquema"><b>Idade informada:</b> {idadeTexto}</p>}
           {marca.reacoes_conduta?.filter((item) => !/CONFERIR/i.test(item)).length > 0 && <>
             <h3>Reações esperadas</h3>
