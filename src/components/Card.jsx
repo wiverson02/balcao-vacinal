@@ -1,8 +1,11 @@
 import "./Card.css";
+import {useRef,useState} from "react";
 import produtos from "../data/produtos.json";
 import {rotularCard} from "../lib/rotulosCard";
 import {resolverBeneficio} from "../lib";
 import {avisosDoCard} from "../lib/avisosCard";
+import FichaPiloto from "./FichaPiloto";
+import {fichaPorCard} from "../data/fichas_piloto";
 const TIPOS_EXTRA=new Set(["alerta","nota","esquema","contraindicacao"]);
 function ConteudoGuia({dados}){
   if(!dados)return null;
@@ -21,13 +24,18 @@ function ConteudoGuia({dados}){
       </p>
     ))}</>;
 }
-export default function Card({v,privado,produtoKey,marcas,diferencial_sus,beneficio,extras,dadosGuia,grupo="padrao",diferencialNoCorpo=false,semAvisos=false}){
+export default function Card({v,privado,produtoKey,marcas,diferencial_sus,beneficio,extras,dadosGuia,grupo="padrao",diferencialNoCorpo=false,semAvisos=false,fichaGuia=false,idadeTexto="",marcaInicial=""}){
   const k=produtoKey||v[0],c=privado&&produtos.CN[k];
+  const [drawerAberta,setDrawerAberta]=useState(false);
+  const botaoFicha=useRef(null);
   const camposCard=v[4]??{};
   const textoMarcas=marcas??camposCard.marcas??dadosGuia?.nome_comercial??c?.marcas;
   const textoDiferencial=diferencial_sus??camposCard.diferencial_sus??dadosGuia?.diferenciais_clinicos?.join("; ")??c?.diferencial_sus;
   const textoBeneficio=resolverBeneficio(grupo,beneficio,camposCard.beneficio,dadosGuia?.beneficio,c?.beneficio);
   const blocos=[...(extras??dadosGuia?.extras??v[3]??[]),...(semAvisos?[]:avisosDoCard(k,{privado:Boolean(privado),grupo}))];
+  const ficha=fichaPorCard(k);
+  const fecharDrawer=()=>{setDrawerAberta(false);requestAnimationFrame(()=>botaoFicha.current?.focus())};
+  const abrirDrawer=()=>{sessionStorage.setItem("balcao-voltar-atendimento",location.hash||"#inicio");setDrawerAberta(true)};
   return(<article className="c"><div className="card-heading"><b>{v[0]}</b>{textoDiferencial&&!diferencialNoCorpo&&<span className="diferencial">{textoDiferencial}</span>}<small>{v[1]}</small></div>
     {textoDiferencial&&diferencialNoCorpo&&<div className="guia-detalhe card-diferencial">{textoDiferencial}</div>}
     <p>{v[2]}</p>
@@ -35,6 +43,9 @@ export default function Card({v,privado,produtoKey,marcas,diferencial_sus,benefi
     {textoBeneficio&&<p className="beneficio"><b>💡 Por que recomendar:</b> {textoBeneficio}</p>}
     <ConteudoGuia dados={dadosGuia}/>
     {blocos.filter(x=>x&&TIPOS_EXTRA.has(x.tipo)&&x.titulo&&x.conteudo).map((x,i)=><div className={`extra extra-${x.tipo}`} key={`${x.tipo}-${i}`}><b>{x.titulo}</b><p>{x.conteudo}</p></div>)}
+    {ficha && fichaGuia && <FichaPiloto card={k} marcaInicial={marcaInicial}/>}
+    {ficha && !fichaGuia && <button ref={botaoFicha} type="button" className="botao-ficha" onClick={abrirDrawer}>Bula resumida</button>}
+    {drawerAberta && ficha && <div className="ficha-overlay" role="dialog" aria-modal="true" aria-label={`Bula resumida de ${v[0]}`}><FichaPiloto card={k} marcaInicial={marcaInicial} drawer idadeTexto={idadeTexto} onClose={fecharDrawer}/></div>}
   </article>);
 }
-export const Lista=({itens,privado,grupo="padrao",rotular=false,diferencialNoCorpo=false,semMarcas=[]})=><div className="grid">{itens.map((v,i)=><Card key={i} v={rotular?rotularCard(v[0],v):v} produtoKey={v[0]} privado={privado} grupo={grupo} diferencialNoCorpo={diferencialNoCorpo} marcas={semMarcas.includes(v[0])?"":undefined}/>)}</div>;
+export const Lista=({itens,privado,grupo="padrao",rotular=false,diferencialNoCorpo=false,semMarcas=[],idadeTexto=""})=><div className="grid">{itens.map((v,i)=><Card key={i} v={rotular?rotularCard(v[0],v):v} produtoKey={v[0]} privado={privado} grupo={grupo} diferencialNoCorpo={diferencialNoCorpo} marcas={semMarcas.includes(v[0])?"":undefined} idadeTexto={idadeTexto}/>)}</div>;

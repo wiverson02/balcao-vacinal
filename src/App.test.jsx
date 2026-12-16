@@ -3,7 +3,7 @@ import {render,screen,fireEvent,cleanup,act} from "@testing-library/react";impor
 import Card from "./components/Card";
 import ResgateHPV from "./components/ResgateHPV";
 import calendario from "./data/calendario.json";import produtos from "./data/produtos.json";import {resolverBeneficio} from "./lib";
-afterEach(()=>{cleanup();location.hash=""});
+afterEach(()=>{cleanup();location.hash="";sessionStorage.clear()});
 const go=h=>{location.hash=h;fireEvent(window,new HashChangeEvent("hashchange"))};
 const idade=(a,m)=>{fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:String(a)}});fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:String(m)}})};
 const txt=()=>document.body.textContent;
