@@ -671,8 +671,8 @@
   "resgateCrianca": {
    "Hepatite B": "Esquema 0, 1 e 6 meses (4 doses se usar combinada com hepatite B). Mãe HBsAg positiva: aplicar também HBIG até 7 dias após o parto.",
    "Rotavírus": "Em atraso: 1ª dose até 11 meses e 29 dias e última até 23 meses e 29 dias (uso off label, SBIm; a bula do RotaTeq® licencia de 6 a 32 semanas, com a 1ª dose até 12 semanas). Intervalo mínimo de 30 dias entre doses. Se alguma dose for pentavalente ou desconhecida, aplicar 3 doses.",
-   "Pneumocócica conjugada": "Prevenar 20®, não vacinados: início de 7 a menos de 12 meses, 2 doses com intervalo mínimo de 4 semanas e reforço no 2º ano; de 12 a menos de 24 meses, 2 doses com intervalo mínimo de 8 semanas; de 2 a menos de 5 anos, dose única. De 15 meses a menos de 18 anos, previamente vacinados: 1 dose, com intervalo mínimo de 8 semanas da vacina pneumocócica conjugada anterior. Vaxneuvance®: CONFERIR na bula profissional; não usar automaticamente o esquema da Prevenar 20®. Quem iniciou até os 6 meses segue o esquema correspondente à vacina e ao histórico. Saudável com VPC13 completa não precisa revacinar, conforme SBIm.",
-   "Meningocócica ACWY": "Menveo®, início de 2 a 6 meses: 3 doses primárias com intervalo mínimo de 2 meses e uma 4ª no 2º ano; sem risco de sorogrupo A ou comorbidade, pode-se usar 2 doses primárias com intervalo mínimo de 2 meses e uma 3ª no 2º ano; com risco, 4 doses. Início de 7 a 23 meses, em não vacinados: 2 doses com intervalo mínimo de 2 meses, a 2ª no 2º ano de vida; a partir de 2 anos, dose única. Nimenrix®: CONFERIR NA BULA o esquema próprio. Quem tomou MenC: intervalo mínimo de 1 mês da última dose. A SBIm recomenda 2º reforço aos 5-6 anos ou 5 anos após a última dose.",
+   "Pneumocócica conjugada": "Prevenar 20®, não vacinados: início de 7 a menos de 12 meses, 2 doses com intervalo mínimo de 4 semanas e reforço no 2º ano; de 12 a menos de 24 meses, 2 doses com intervalo mínimo de 8 semanas; de 2 a menos de 5 anos, dose única. De 15 meses a menos de 18 anos, previamente vacinados: 1 dose, com intervalo mínimo de 8 semanas da vacina pneumocócica conjugada anterior. Vaxneuvance® (MSD), SBIm — NT de recuperação de esquemas em atraso, 11/03/2026: início de 7 a menos de 12 meses, 2 doses + reforço; de 12 a menos de 24 meses, 2 doses com intervalo mínimo de 8 semanas; de 2 a menos de 5 anos, dose única. VPC13/15/20 são intercambiáveis. Quem iniciou até os 6 meses segue o esquema correspondente à vacina e ao histórico. Saudável com VPC13 completa não precisa revacinar, conforme SBIm.",
+   "Meningocócica ACWY": "Menveo®, início de 2 a 6 meses: 3 doses primárias com intervalo mínimo de 2 meses e uma 4ª no 2º ano; sem risco de sorogrupo A ou comorbidade, pode-se usar 2 doses primárias com intervalo mínimo de 2 meses e uma 3ª no 2º ano; com risco, 4 doses. Início de 7 a 23 meses, em não vacinados: 2 doses com intervalo mínimo de 2 meses, a 2ª no 2º ano de vida; a partir de 2 anos, dose única. Nimenrix® (Pfizer), bula profissional, Tabela 18: de 6 semanas a menos de 6 meses, 2 doses com intervalo de 2 meses e reforço aos 12 meses; de 6 a menos de 12 meses, não vacinado, 1 dose + reforço aos 12 meses, pelo menos 2 meses após a primária; a partir de 12 meses, dose única. Quem tomou MenC: intervalo mínimo de 1 mês da última dose. A SBIm recomenda 2º reforço aos 5-6 anos ou 5 anos após a última dose.",
    "Meningocócica B": "Bexsero®: início de 2 a 5 meses, 3 doses primárias com mínimo de 1 mês entre elas ou 2 doses com mínimo de 2 meses; reforço entre 12 e 15 meses de idade, pelo menos 6 meses após a primária. Início de 6 a 11 meses: 2 doses com mínimo de 2 meses e reforço no 2º ano de vida, ao menos 2 meses após a primária. Início de 12 a 23 meses: 2 doses com mínimo de 2 meses e reforço 12 a 23 meses após o esquema primário. A partir de 24 meses: 2 doses com mínimo de 1 mês; necessidade de reforço não estabelecida.",
    "Influenza": "Primovacinação em menores de 9 anos: 2 doses com 30 dias de intervalo. Depois, dose única anual.",
    "Febre amarela": "Doses aos 9 meses e aos 4 anos. Se a 1ª foi a partir dos 5 anos, o PNI considera dose única e a SBIm recomenda nova dose 10 anos depois. Em menores de 2 anos, 30 dias de intervalo da tríplice viral.",
@@ -1233,6 +1233,11 @@
      "2 doses, somente indígenas e trabalhadores de saúde sem histórico da doença."
     ],
     [
+     "HPV quadrivalente",
+     "HPV",
+     "PVHA (antes 9–45 anos) e pessoas em PrEP (antes 15–45 anos) também recebem HPV4 do SUS acima de 45 anos, se nunca vacinadas ou com esquema incompleto: 3 doses (0–2–6 meses). Fonte: Nota Técnica Conjunta nº 10/2026-DATHI/DPNI/SVSA/MS."
+    ],
+    [
      "Covid-19",
      "Formas graves da covid-19",
      "PNI: grupos especiais, em geral dose anual; imunocomprometidos, a cada 6 meses. População de 5 a 59 anos sem nenhuma dose: vacinação recomendada. Fonte: Nota Técnica nº 120/2026, de 03/11/2026."
@@ -1278,6 +1283,11 @@
      "Varicela",
      "Catapora",
      "2 doses, somente indígenas e trabalhadores de saúde, após avaliação caso a caso."
+    ],
+    [
+     "HPV quadrivalente",
+     "HPV",
+     "PVHA (antes 9–45 anos) e pessoas em PrEP (antes 15–45 anos) também recebem HPV4 do SUS acima de 45 anos, se nunca vacinadas ou com esquema incompleto: 3 doses (0–2–6 meses). Fonte: Nota Técnica Conjunta nº 10/2026-DATHI/DPNI/SVSA/MS."
     ]
    ],
    "Gestante": [

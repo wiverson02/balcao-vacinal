@@ -1,5 +1,6 @@
 import {describe,it,expect} from "vitest";
-import {rotularCard} from "./rotulosCard";
+import {descricaoBusca,rotularCard} from "./rotulosCard";
+import {criarModeloCardGuia,indiceGuiaPublico} from "./guiaCardModel";
 
 const rotulos = [
   ["BCG", "BCG", "Tuberculose grave"],
@@ -38,5 +39,21 @@ describe("rótulos dos cards da rede privada e do Guia",()=>{
   it("preserva o conteúdo quando a vacina não tem rótulo personalizado",()=>{
     const vacina=["Vacina sem mapeamento","Proteção","Esquema"];
     expect(rotularCard(vacina[0],vacina)).toBe(vacina);
+  });
+
+  it("distingue as três opções de VSR na busca",()=>{
+    const vazia={v:["", "", ""]};
+    expect(descricaoBusca("Nirsevimabe (VSR)",{},vazia)).toBe("Anticorpo do bebê");
+    expect(descricaoBusca("VSR",{},vazia)).toBe("Adultos e idosos");
+    expect(descricaoBusca("VSR (materna)",{},vazia)).toBe("Gestantes");
+  });
+
+  it("não repete o título em nenhum subtítulo da busca",()=>{
+    const {mapa,guias}=indiceGuiaPublico;
+    for(const nome of Object.keys(mapa)){
+      const modelo=criarModeloCardGuia(nome,guias[nome]);
+      const descricao=descricaoBusca(nome,guias[nome],modelo);
+      expect(descricao.trim().toLowerCase(),nome).not.toBe(nome.trim().toLowerCase());
+    }
   });
 });

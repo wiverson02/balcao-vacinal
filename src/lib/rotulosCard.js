@@ -32,7 +32,26 @@ const ROTULOS_CARD = {
   "Febre tifoide": ["Febre tifoide", "Febre tifoide (viagem)"],
 };
 
+const DESCRICOES_BUSCA = {
+  "Covid-19": "Prevenção das formas graves",
+  "Nirsevimabe (VSR)": "Anticorpo do bebê",
+  VSR: "Adultos e idosos",
+  "VSR (materna)": "Gestantes",
+};
+
+const normalizarDescricao = (texto) =>
+  texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+
 export function rotularCard(nome, vacina) {
   const rotulos = ROTULOS_CARD[nome];
   return rotulos ? [rotulos[0], rotulos[1], ...vacina.slice(2)] : vacina;
+}
+
+export function descricaoBusca(nome, guia, modelo) {
+  if (DESCRICOES_BUSCA[nome]) return DESCRICOES_BUSCA[nome];
+  const indicacoes = Array.isArray(guia?.indicacoes) ? guia.indicacoes.join("; ") : "";
+  const descricao = indicacoes || modelo.v[1] || rotularCard(nome, modelo.v)[1] || `Proteção contra ${nome}`;
+  return normalizarDescricao(descricao) === normalizarDescricao(nome)
+    ? `Proteção contra ${nome}`
+    : descricao;
 }

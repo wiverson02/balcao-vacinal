@@ -1,5 +1,6 @@
 .botao-ficha,
 .link-ficha,
+.botao-recolher-ficha,
 .botao-bula,
 .ficha-abas button,
 .ficha-piloto summary,
@@ -107,9 +108,29 @@
   cursor: pointer;
 }
 
-.recolher {
+.botao-recolher-ficha {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
   margin: 10px 0;
-  padding: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 12%);
+  color: #ffffff;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao-recolher-ficha:hover {
+  background: rgb(255 255 255 / 20%);
+}
+
+.botao-recolher-ficha:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .ficha-rodape {

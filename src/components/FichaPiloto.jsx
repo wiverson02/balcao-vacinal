@@ -100,7 +100,7 @@ export default function FichaPiloto({ card, marcaInicial, drawer = false, idadeT
           </details>
         </>
       )}
-      <button type="button" className="link-ficha recolher" onClick={() => setRecolhida((valor) => !valor)}>
+      <button type="button" className="botao-recolher-ficha" onClick={() => setRecolhida((valor) => !valor)}>
         {recolhida ? "Mostrar ficha resumida" : "Recolher ficha"}
       </button>
       <RodapeFicha marca={marca} drawer={drawer} voltarAoGuia={drawer} />

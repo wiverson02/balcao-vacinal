@@ -5,6 +5,8 @@ import intervalos from "./data/intervalos.json";
 import materiais from "./data/materiais.json";
 import fontes from "./data/fontes.json";
 import meta from "./data/meta.json";
+import condicoesSaude from "./data/condicoes_saude.json";
+import {FICHAS_PILOTO} from "./data/fichas_piloto";
 import guiaVacinas from "./data/guia_vacinas.json";
 import {resolverBeneficio} from "./lib";
 import {criarModeloCardGuia,indiceGuiaPublico} from "./lib/guiaCardModel";
@@ -265,8 +267,61 @@ describe("meta.json: data dos dados e fonte de cada seção",()=>{
     Object.entries(meta.secoes).forEach(([k,l])=>l.forEach(id=>expect(ids.has(id),`${k}: fonte "${id}" não existe em fontes.json`).toBe(true)));
   });
   it("nenhuma seção de meta.json é inventada (erro de digitação na chave)",()=>{
-    const validas=new Set([...secoesDoCalendario(),"produtos.CN","produtos.FI","intervalos"]);
+    const validas=new Set([...secoesDoCalendario(),"produtos.CN","produtos.FI","intervalos","condicoesSaude"]);
     Object.keys(meta.secoes).forEach(k=>expect(validas.has(k),`seção desconhecida em meta.json: ${k}`).toBe(true));
+  });
+});
+
+describe("recomendações e correções desta rodada",()=>{
+  const fontesIds=new Set(fontes.map((fonte)=>fonte.id));
+  const encontrar=(grupo,nome)=>cal.sus.grupos[grupo].find((item)=>item[0]===nome);
+
+  it("registra fontes para todas as condições de saúde",()=>{
+    expect(meta.secoes.condicoesSaude.length).toBeGreaterThan(0);
+    condicoesSaude.condicoes.forEach((condicao)=>{
+      expect(condicao.fontes.length).toBeGreaterThan(0);
+      condicao.fontes.forEach((id)=>{
+        expect(fontesIds.has(id),id).toBe(true);
+        expect(meta.secoes.condicoesSaude).toContain(id);
+      });
+    });
+  });
+
+  it("inclui a ampliação da HPV4 acima de 45 anos apenas no SUS",()=>{
+    const nota="Nota Técnica Conjunta nº 10/2026-DATHI/DPNI/SVSA/MS";
+    for(const grupo of ["Adulto","Idoso"]){
+      expect(encontrar(grupo,"HPV quadrivalente")?.[2]).toContain("PVHA (antes 9–45 anos) e pessoas em PrEP (antes 15–45 anos)");
+      expect(encontrar(grupo,"HPV quadrivalente")?.[2]).toContain("HPV4 do SUS acima de 45 anos");
+      expect(encontrar(grupo,"HPV quadrivalente")?.[2]).toContain("3 doses (0–2–6 meses)");
+      expect(encontrar(grupo,"HPV quadrivalente")?.[2]).toContain(nota);
+    }
+    expect(JSON.stringify(cal.privada)).not.toContain(nota);
+  });
+
+  it("mantém os esquemas de Nimenrix separados dos de Menveo no resgate",()=>{
+    const texto=cal.privada.resgateCrianca["Meningocócica ACWY"];
+    expect(texto).toContain("Nimenrix® (Pfizer)");
+    expect(texto).toContain("de 6 semanas a menos de 6 meses, 2 doses com intervalo de 2 meses e reforço aos 12 meses");
+    expect(texto).toContain("de 6 a menos de 12 meses, não vacinado, 1 dose + reforço aos 12 meses");
+    expect(texto).toContain("a partir de 12 meses, dose única");
+    expect(texto).toContain("Menveo®, início de 2 a 6 meses: 3 doses primárias");
+    expect(FICHAS_PILOTO["Meningocócica ACWY"].selo).toContain("muda por marca");
+  });
+
+  it("informa o resgate da Vaxneuvance pela SBIm e mantém a pendência da bula",()=>{
+    const texto=cal.privada.resgateCrianca["Pneumocócica conjugada"];
+    expect(texto).toContain("Vaxneuvance® (MSD), SBIm — NT de recuperação de esquemas em atraso, 11/03/2026");
+    expect(texto).toContain("início de 7 a menos de 12 meses, 2 doses + reforço");
+    expect(texto).toContain("de 12 a menos de 24 meses, 2 doses com intervalo mínimo de 8 semanas");
+    expect(texto).toContain("de 2 a menos de 5 anos, dose única");
+    expect(texto).toContain("VPC13/15/20 são intercambiáveis");
+    expect(produtos.CN["Pneumocócica conjugada"].notaInterna).toContain("CONFERIR a bula profissional da MSD");
+  });
+
+  it("inclui a orientação de completar a segunda dose atrasada de herpes-zóster",()=>{
+    expect(produtos.CN["Herpes-zóster recombinante"].notaRecuperacao).toBe(
+      "Atrasou a 2ª dose além de 6 meses? Não reinicie: complete de onde parou (SBIm, NT de recuperação). A bula prevê a 2ª dose entre 2 e 6 meses (1–2 meses se imunocomprometido)."
+    );
   });
 });
 

@@ -13,6 +13,7 @@
  "Pneumocócica conjugada": {
   "marcas": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD)",
   "diferencial_sus": "Cobre 15 ou 20 tipos",
+  "notaInterna": "CONFERIR a bula profissional da MSD para o esquema de recuperação de Vaxneuvance®.",
   "beneficio": {
    "padrao": "A indicação depende da idade, dos fatores de risco e do histórico vacinal.",
    "crianca": "A SBIm prefere Pneumo 20 ou Pneumo 15 no esquema 3+1; doses adicionais dependem da vacina já recebida e da idade de início.",
@@ -58,7 +59,8 @@
  "Herpes-zóster recombinante": {
   "marcas": "Shingrix® (GSK)",
   "diferencial_sus": "Vacina recombinante",
-  "beneficio": "Proteção contra herpes-zóster e neuralgia pós-herpética; indicada na rotina a partir dos 50 anos e também a partir dos 18 anos para pessoas imunocomprometidas ou com risco aumentado."
+  "beneficio": "Proteção contra herpes-zóster e neuralgia pós-herpética; indicada na rotina a partir dos 50 anos e também a partir dos 18 anos para pessoas imunocomprometidas ou com risco aumentado.",
+  "notaRecuperacao": "Atrasou a 2ª dose além de 6 meses? Não reinicie: complete de onde parou (SBIm, NT de recuperação). A bula prevê a 2ª dose entre 2 e 6 meses (1–2 meses se imunocomprometido)."
  },
  "Influenza": {
   "marcas": "Influvac Tetra® (Abbott), Fluarix Tetra® (GSK) e Vaxigrip Tetra® (Sanofi)",

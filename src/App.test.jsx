@@ -46,6 +46,70 @@ describe("Balcão Vacinal - regressão da simplificação",()=>{
     expect(document.querySelectorAll("article.c")).toHaveLength(1);
   });
 
+  it("reordena recomendações de saúde sem remover cards e restaura a ordem ao desmarcar",()=>{
+    render(<App/>);
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"35"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    const ordemOriginal=[...document.querySelectorAll("article.c .card-heading b")].map((item)=>item.textContent);
+    const totalOriginal=document.querySelectorAll("article.c").length;
+    expect(document.querySelectorAll(".condicao-card")).toHaveLength(0);
+    const toggle=screen.getByRole("button",{name:"Tem alguma condição de saúde?"});
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByRole("group",{name:"Condições de saúde"})).toBeNull();
+    fireEvent.click(toggle);
+
+    const diabetes=screen.getByRole("button",{name:"Diabetes"});
+    const coracao=screen.getByRole("button",{name:"Coração/pulmão"});
+    fireEvent.click(diabetes);
+    const artigosDiabetes=[...document.querySelectorAll("article.c")];
+    expect(artigosDiabetes).toHaveLength(totalOriginal);
+    expect(artigosDiabetes[0].querySelector(".condicao-card")).toBeTruthy();
+    expect(artigosDiabetes.map((item)=>item.querySelector(".card-heading b").textContent)).not.toEqual(ordemOriginal);
+
+    fireEvent.click(coracao);
+    const gripeAmbas=[...document.querySelectorAll("article.c")].find((item)=>item.querySelector(".card-heading b")?.textContent==="Gripe (Influenza)");
+    expect(gripeAmbas.querySelectorAll(".condicao-card")).toHaveLength(2);
+    expect(gripeAmbas.textContent).toContain("Recomendada para diabetes");
+    expect(gripeAmbas.textContent).toContain("Recomendada para coração/pulmão");
+
+    fireEvent.click(diabetes);
+    const gripeCoracao=[...document.querySelectorAll("article.c")].find((item)=>item.querySelector(".card-heading b")?.textContent==="Gripe (Influenza)");
+    expect(gripeCoracao.querySelectorAll(".condicao-card")).toHaveLength(1);
+    expect(gripeCoracao.textContent).not.toContain("Recomendada para diabetes");
+    fireEvent.click(coracao);
+    expect([...document.querySelectorAll("article.c .card-heading b")].map((item)=>item.textContent)).toEqual(ordemOriginal);
+    expect(document.querySelectorAll(".condicao-card")).toHaveLength(0);
+  });
+
+  it("destaca VPC20 para adolescente com condição selecionada sem alterar a lista inicial",()=>{
+    render(<App/>);
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"17"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    expect([...document.querySelectorAll("article.c .card-heading b")].some((item)=>item.textContent==="Pneumocócica 20")).toBe(false);
+    fireEvent.click(screen.getByRole("button",{name:"Tem alguma condição de saúde?"}));
+    fireEvent.click(screen.getByRole("button",{name:"Diabetes"}));
+    const pneumo=[...document.querySelectorAll("article.c")].find((item)=>item.querySelector(".card-heading b")?.textContent==="Pneumocócica 20");
+    expect(pneumo).toBeTruthy();
+    expect(pneumo.textContent).toContain("VPC20, dose única se não recebeu vacina conjugada.");
+    expect(pneumo.textContent).toContain("Recomendada para diabetes");
+  });
+
+  it("mostra a orientação de recuperação da segunda dose no card de herpes-zóster",()=>{
+    render(<App/>);
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"55"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    const card=[...document.querySelectorAll("article.c")].find((item)=>item.querySelector(".card-heading b")?.textContent==="Herpes-zóster");
+    expect(card.textContent).toContain("Atrasou a 2ª dose além de 6 meses? Não reinicie");
+    expect(card.textContent).toContain("A bula prevê a 2ª dose entre 2 e 6 meses");
+  });
+
+  it("mantém o recolhimento da ficha como botão e o PDF como link",()=>{
+    render(<App/>);go("#guia");
+    fireEvent.change(screen.getByPlaceholderText(/Buscar vacina ou doença/),{target:{value:"nimenrix"}});
+    expect(screen.getByRole("button",{name:"Recolher ficha"}).className).toContain("botao-recolher-ficha");
+    expect(document.querySelector(".botao-bula")?.textContent).toBe("Bula completa (PDF)");
+  });
+
   it("usa o esquema Beyfortus® nas três telas privadas e não exibe referências removidas",()=>{
     const esquema="Esquema, dose única IM ao nascer:\n• Beyfortus®: menos de 5 kg, 50 mg · 5 kg ou mais, 100 mg\n• Se não tomou ao nascer, pode aplicar até antes de 1 ano\n• De 1 ano até quase 2 anos, maior risco: 200 mg";
     const referenciasRemovidas=["clesro"+"vimabe","En"+"flonsia"];

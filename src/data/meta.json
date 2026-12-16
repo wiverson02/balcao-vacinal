@@ -7,7 +7,7 @@
   "privada.grupos.Adulto": ["sbim-adulto-2026-27"],
   "privada.grupos.Idoso": ["sbim-idoso-2026-27"],
   "privada.grupos.Gestante": ["sbim-gestante-2026-27"],
-  "privada.resgateCrianca": ["sbim-crianca-2026-27","sbim-nota-recuperacao-2026","bula-prevenar20","bula-bexsero","bula-infanrix-penta","bula-infanrix-hexa","bula-menveo"],
+  "privada.resgateCrianca": ["sbim-crianca-2026-27","sbim-nota-recuperacao-2026","bula-prevenar20","bula-bexsero","bula-infanrix-penta","bula-infanrix-hexa","bula-menveo","bula-nimenrix-pfizer"],
   "privada.resgateGrupos.Adolescente": ["sbim-adolescente-2026-27"],
   "privada.resgateGrupos.Adulto": ["sbim-adulto-2026-27"],
   "privada.resgateGrupos.Idoso": ["sbim-idoso-2026-27"],
@@ -15,9 +15,10 @@
   "sus.crianca": ["pni-calendario-nacional-2026","pni-instrucao-normativa-2026","sbim-crianca-2026-27","pni-covid-nt120-2026"],
   "sus.grupos.Adolescente": ["pni-calendario-nacional-2026","pni-covid-nt120-2026","pni-hpv-resgate-2026","pni-butantan-2026"],
   "sus.grupos.Jovem": ["pni-calendario-nacional-2026","pni-covid-nt120-2026"],
-  "sus.grupos.Adulto": ["pni-calendario-nacional-2026","pni-covid-nt120-2026"],
-  "sus.grupos.Idoso": ["pni-calendario-nacional-2026","pni-covid-nt120-2026","pni-pneumo20-idoso-2026"],
+  "sus.grupos.Adulto": ["pni-calendario-nacional-2026","pni-covid-nt120-2026","pni-hpv-nt10-2026"],
+  "sus.grupos.Idoso": ["pni-calendario-nacional-2026","pni-covid-nt120-2026","pni-pneumo20-idoso-2026","pni-hpv-nt10-2026"],
   "sus.grupos.Gestante": ["pni-calendario-nacional-2026","pni-instrucao-normativa-2026"],
-  "produtos.CN": ["tabela-pague-menos-2026-05-07","sbim-pacientes-especiais-2026-27","bula-shingrix","pni-pneumo20-idoso-2026","pni-hpv-hiv-prep-2026"]
+  "produtos.CN": ["tabela-pague-menos-2026-05-07","sbim-pacientes-especiais-2026-27","sbim-nota-recuperacao-2026","bula-shingrix","pni-pneumo20-idoso-2026","pni-hpv-hiv-prep-2026"],
+  "condicoesSaude": ["sbim-pacientes-especiais-2026-27","sbim-livreto-2026-27"]
  }
 }

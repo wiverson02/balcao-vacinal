@@ -10,7 +10,7 @@ import {
   TERMOS_GUIA,
   TEXTOS_GUIA,
 } from "../lib/guiaCardModel";
-import {rotularCard} from "../lib/rotulosCard";
+import {descricaoBusca,rotularCard} from "../lib/rotulosCard";
 import {FICHAS_PILOTO} from "../data/fichas_piloto";
 
 const normalizarBusca = (texto) =>
@@ -94,7 +94,7 @@ export default function Guia() {
           ? nomes.map((nome) => {
             const modelo = criarModeloCardGuia(nome, guias[nome]);
             const estaAberta = aberta === nome;
-            const descricao = guias[nome]?.indicacoes?.join("; ") || modelo.v[1] || rotularCard(nome, modelo.v)[1];
+            const descricao = descricaoBusca(nome, guias[nome], modelo);
             return (
               <div className="item-vacina" key={nome}>
                 <button

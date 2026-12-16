@@ -1,0 +1,90 @@
+{
+  "condicoes": [
+    {
+      "id": "diabetes",
+      "rotulo": "Diabetes",
+      "fontes": ["sbim-pacientes-especiais-2026-27"],
+      "recomendacoes": [
+        {
+          "card": "Influenza",
+          "grupos": ["Criança", "Adolescente", "Adulto", "Idoso"],
+          "selo": "Recomendada para diabetes",
+          "linha": "Dose anual.",
+          "linha60": "A partir dos 60 anos, prefira alta concentração."
+        },
+        {
+          "card": "Pneumocócica conjugada",
+          "grupos": ["Adolescente", "Adulto", "Idoso"],
+          "selo": "Recomendada para diabetes",
+          "linha": "VPC20, dose única se não recebeu vacina conjugada."
+        },
+        {
+          "card": "Hepatites A e B",
+          "grupos": ["Adolescente", "Adulto"],
+          "idadeMinimaMeses": 192,
+          "selo": "Recomendada para diabetes",
+          "linha": "Hepatite B: 3 doses (0–1–6); sorologia 1–2 meses após."
+        },
+        {
+          "card": "Hepatite B",
+          "grupos": ["Criança"],
+          "selo": "Recomendada para diabetes",
+          "linha": "Hepatite B: 3 doses (0–1–6); sorologia 1–2 meses após."
+        },
+        {
+          "card": "Hepatite B",
+          "grupos": ["Idoso"],
+          "selo": "Recomendada para diabetes",
+          "linha": "Hepatite B: 3 doses (0–1–6); sorologia 1–2 meses após."
+        },
+        {
+          "card": "Herpes-zóster recombinante",
+          "grupos": ["Adolescente", "Adulto", "Idoso"],
+          "idadeMinimaMeses": 216,
+          "selo": "Recomendada para diabetes",
+          "linha": "2 doses (0–2). Rotina a partir dos 50 anos; considerar desde os 18."
+        },
+        {
+          "card": "VSR",
+          "grupos": ["Idoso"],
+          "idadeMinimaMeses": 720,
+          "selo": "Recomendada para diabetes",
+          "linha": "Dose única a partir dos 60 anos."
+        }
+      ]
+    },
+    {
+      "id": "coracao-pulmao",
+      "rotulo": "Coração/pulmão",
+      "fontes": ["sbim-pacientes-especiais-2026-27", "sbim-livreto-2026-27"],
+      "recomendacoes": [
+        {
+          "card": "Influenza",
+          "grupos": ["Criança", "Adolescente", "Adulto", "Idoso"],
+          "selo": "Recomendada para coração/pulmão",
+          "linha": "Dose anual."
+        },
+        {
+          "card": "Pneumocócica conjugada",
+          "grupos": ["Criança", "Adolescente", "Adulto", "Idoso"],
+          "selo": "Recomendada para coração/pulmão",
+          "linha": "VPC20 recomendada para essa condição."
+        },
+        {
+          "card": "Herpes-zóster recombinante",
+          "grupos": ["Adolescente", "Adulto", "Idoso"],
+          "idadeMinimaMeses": 216,
+          "selo": "Recomendada para coração/pulmão",
+          "linha": "2 doses (0–2). Rotina a partir dos 50 anos; considerar desde os 18."
+        },
+        {
+          "card": "VSR",
+          "grupos": ["Idoso"],
+          "idadeMinimaMeses": 720,
+          "selo": "Recomendada para coração/pulmão",
+          "linha": "A partir dos 60 anos: 1 dose, pelo risco de descompensação."
+        }
+      ]
+    }
+  ]
+}
