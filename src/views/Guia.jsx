@@ -70,7 +70,10 @@ export default function Guia() {
       setAberta("");
       return;
     }
-    setAberta((atual) => nomes.includes(atual) ? atual : nomes[0] || "");
+    const nomeDaMarca = termo.length >= 3 && nomes.find((nome) =>
+      fichaPorCard(nome)?.marcas.some((marca) => normalizarBusca(marca.produto) === termo)
+    );
+    setAberta((atual) => nomeDaMarca || (nomes.includes(atual) ? atual : nomes[0] || ""));
   }, [consulta, nomes.join("|")]);
 
   return (

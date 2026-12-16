@@ -7,14 +7,14 @@ export const produtosCatalogo = produtos;
 export const TEXTOS_GUIA = {
   Hexavalente: ["DTPa-VIP-Hib-HB", "Difteria, tétano, coqueluche, poliomielite, Haemophilus influenzae b e hepatite B", "Indicada para: Criança."],
   "dTpa-VIP": ["dTpa-VIP", "Difteria, tétano, coqueluche e poliomielite", "Indicada para: Criança (reforço) e também adolescentes e adultos, conforme bula."],
-  "Tetraviral (SCRV)": ["Tetraviral (SCRV)", "Sarampo, caxumba, rubéola e varicela", "Indicada para: Criança: 1ª dose aos 12 meses (opcional, no lugar de SCR + varicela separadas) e 2ª dose a partir dos 15 meses (preferencial)."],
+  "Tetraviral (SCRV)": ["Tetraviral (SCRV)", "Sarampo, caxumba, rubéola e varicela", "No app, aos 15 meses, conforme o histórico de tríplice viral e varicela."],
   "Pneumocócica conjugada": ["Pneumocócica conjugada", "Doenças pneumocócicas", "Indicada para: crianças conforme o calendário; adultos a partir dos 50 anos (rotina) e adultos menores de 50 com comorbidade de risco; gestantes com risco de doença pneumocócica invasiva."],
   Dengue: ["Dengue", "Dengue (4 sorotipos)", "Qdenga®: 2 doses (0-3 meses), licenciada dos 4 aos 60 anos. Contraindicada para imunodeprimidos, gestantes e lactantes."],
   "Tríplice viral": ["Tríplice viral", "Sarampo, caxumba e rubéola", "Para suscetíveis acima de 1 ano: 2 doses, com intervalo mínimo de 1 mês, conforme histórico. A partir dos 60 anos, não é de rotina; pode ser considerada em situações de risco, a critério médico. Contraindicada durante a gestação e em imunodeprimidos."],
   "Nirsevimabe (VSR)": calendario.privada.crianca[0][1].find((item)=>item[0]==="Nirsevimabe (VSR)"),
   VSR: ["VSR", "Vírus sincicial respiratório", "Indicada para: adultos a partir dos 18 anos com fatores de risco e idosos (a partir dos 60 anos com risco de forma grave; rotina a partir dos 70 anos). Não é indicada abaixo de 18 anos."],
 };
-export const TERMOS_GUIA = { "Tríplice viral": ["SCR"] };
+export const TERMOS_GUIA = { "Tríplice viral": ["SCR"], "DTPa + VIP": ["pentavalente"] };
 export const MARCAS_GUIA = { "Pneumocócica conjugada": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD)" };
 export const DIFERENCIAIS_GUIA = { "Pneumocócica conjugada": "Cobre 15 ou 20 tipos" };
 export const BENEFICIOS_GUIA = {
@@ -25,7 +25,6 @@ function criarIndice() {
   const mapa = {};
   const guias = Object.fromEntries(guiaVacinas.map((vacina) => [vacina.nome, vacina]));
   const adicionar = (vacina, grupo) => {
-    if (vacina[0] === "DTPa + VIP") return;
     const item = mapa[vacina[0]] ??= { p: vacina[1], d: new Set(), g: new Set() };
     item.d.add(vacina[1]);
     if(!(grupo==="Gestante"&&/^(Normalmente contraindicada|Contraindicada)/.test(vacina[2])))item.g.add(grupo);

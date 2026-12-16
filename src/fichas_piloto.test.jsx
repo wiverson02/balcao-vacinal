@@ -318,4 +318,92 @@ describe("fichas piloto da Rodada G", () => {
     fireEvent(window, new HashChangeEvent("hashchange"));
     expect(document.querySelector(".ficha-piloto").textContent).toContain("28 semanas");
   });
+
+  it.each([
+    ["DTPa + VIP", "Infanrix Penta®", "infanrix-penta-gsk.pdf", ["15 meses", "Hib conforme o histórico", "3 doses a partir de 2 meses", "pelo menos 1 mês", "segundo ano de vida", "até 5 anos", "Alergia grave", "encefalopatia de causa desconhecida", "7 dias", "coqueluche", "IM profunda", "coxa", "não congelar", "sonolência"]],
+    ["DTPa + VIP", "Pentaxim®", "pentaxim-sanofi.pdf", ["15 meses", "Hib conforme o histórico", "3 doses a partir de 2 meses", "segundo ano de vida", "contraindicada acima de 7 anos", "Alergia grave", "encefalopatia", "IM profunda", "coxa", "não congelar", "sonolência"]],
+    ["dTpa", "Refortrix®", "refortrix-gsk.pdf", ["a partir de 4 anos", "10 anos", "cada gestação", "20 semanas", "2 semanas", "Abrysvo®", "mais 2 doses", "1 a 6 meses", "encefalopatia", "trombocitopenia transitória", "complicação neurológica", "IM profunda", "deltoide", "não congelar", "dor de cabeça", "mal-estar"]],
+    ["dTpa-VIP", "Refortrix IPV®", "refortrix-ipv-gsk.pdf", ["só como reforço", "a partir de 3 anos", "4 a 6 anos", "10 anos", "não substitui a combinada infantil dos 15 meses", "pólio", "encefalopatia", "complicação neurológica", "IM profunda", "deltoide", "não congelar", "primeiro dia"]],
+    ["Tetraviral (SCRV)", "Priorix Tetra®", "priorix-tetra-gsk.pdf", ["15 meses", "vacina viva atenuada", "12 meses", "9 meses só em surto", "3 meses depois", "6 semanas, nunca menos de 4", "gestante", "neomicina", "anafilaxia", "imunoglobulina", "VZIG", "salicilatos", "febre amarela", "30 dias", "1 mês após a dose", "SC ou IM", "coagulação", "não congelar", "manchinhas"]],
+    ["Tetraviral (SCRV)", "ProQuad®", "proquad-msd.pdf", ["15 meses", "vacina viva atenuada", "1 a 12 anos, dose única", "pelo menos 1 mês", "gestante", "neomicina", "anafilaxia", "imunoglobulina", "VZIG", "salicilatos", "febre amarela", "30 dias", "3 meses após a dose", "SC ou IM", "coagulação", "não congelar", "até 30 minutos", "manchinhas"]],
+  ])("exibe conteúdo e PDF do lote 4 para %s, %s", (nome, produto, arquivo, trechos) => {
+    render(<FichaPiloto card={nome} />);
+    const marca = FICHAS_PILOTO[nome].marcas.find((item) => item.produto === produto);
+    if (FICHAS_PILOTO[nome].marcas.length > 1) {
+      expect(document.querySelector(".ficha-selo").textContent).toContain("muda por marca");
+      fireEvent.click(screen.getByRole("tab", { name: produto }));
+    }
+    const texto = document.querySelector(".ficha-piloto").textContent;
+    for (const trecho of trechos) expect(texto.toLowerCase()).toContain(trecho.toLowerCase());
+    expect(texto).not.toMatch(/CONFERIR|clesrovimabe|enflonsia|além da bula/i);
+    const link = screen.queryByRole("link", { name: /Bula completa \(PDF\)/ });
+    if (marca.pdf_pendente || marca.fonte.pdf_pendente) {
+      expect(link).toBeNull();
+    } else {
+      expect(link.getAttribute("href")).toBe(`/bulas/${arquivo}`);
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(fs.statSync(path.resolve(process.cwd(), "public", "bulas", arquivo)).size).toBeGreaterThan(0);
+    }
+  });
+
+  it.each([
+    ["DTPa + VIP", "Infanrix Penta®", "Pentaxim®", "até 5 anos", "acima de 7 anos", "/bulas/pentaxim-sanofi.pdf"],
+    ["Tetraviral (SCRV)", "Priorix Tetra®", "ProQuad®", "6 semanas, nunca menos de 4", "até 30 minutos", "/bulas/proquad-msd.pdf"],
+  ])("troca ficha e PDF entre marcas de %s", (nome, primeira, segunda, textoPrimeira, textoSegunda, pdf) => {
+    render(<FichaPiloto card={nome} />);
+    expect(document.querySelector(".ficha-piloto").textContent).toContain(textoPrimeira);
+    fireEvent.click(screen.getByRole("tab", { name: segunda }));
+    expect(screen.getByRole("tab", { name: segunda }).getAttribute("aria-selected")).toBe("true");
+    expect(document.querySelector(".ficha-piloto").textContent).not.toContain(textoPrimeira);
+    expect(document.querySelector(".ficha-piloto").textContent).toContain(textoSegunda);
+    expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ }).getAttribute("href")).toBe(pdf);
+    fireEvent.click(screen.getByRole("tab", { name: primeira }));
+    expect(document.querySelector(".ficha-piloto").textContent).toContain(textoPrimeira);
+  });
+
+  it.each([
+    ["pentavalente", "DTPa + VIP", "infanrix-penta-gsk.pdf"],
+    ["infanrix penta", "DTPa + VIP", "infanrix-penta-gsk.pdf"],
+    ["pentaxim", "DTPa + VIP", "pentaxim-sanofi.pdf"],
+    ["dtpa", "DTPa + VIP", "infanrix-penta-gsk.pdf"],
+    ["refortrix", "dTpa", "refortrix-gsk.pdf"],
+    ["refortrix ipv", "dTpa-VIP", "refortrix-ipv-gsk.pdf"],
+    ["tetraviral", "Tetraviral (SCRV)", "priorix-tetra-gsk.pdf"],
+    ["priorix tetra", "Tetraviral (SCRV)", "priorix-tetra-gsk.pdf"],
+    ["proquad", "Tetraviral (SCRV)", "proquad-msd.pdf"],
+  ])("busca %s abre a ficha de %s", (termo, nome, arquivo) => {
+    render(<App />);
+    location.hash = "guia";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    fireEvent.change(screen.getByLabelText("Buscar vacina ou doença"), { target: { value: termo } });
+    expect(document.body.textContent).toContain(nome);
+    expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ }).getAttribute("href")).toBe(`/bulas/${arquivo}`);
+  });
+
+  it("ao especificar Refortrix IPV, troca da ficha de dTpa para a de dTpa-VIP", () => {
+    render(<App />);
+    location.hash = "guia";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    const busca = screen.getByLabelText("Buscar vacina ou doença");
+    fireEvent.change(busca, { target: { value: "refortrix" } });
+    expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ }).getAttribute("href")).toBe("/bulas/refortrix-gsk.pdf");
+    fireEvent.change(busca, { target: { value: "refortrix ipv" } });
+    expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ }).getAttribute("href")).toBe("/bulas/refortrix-ipv-gsk.pdf");
+  });
+
+  it("abre a ficha infantil no card dos 15 meses sem oferecer Refortrix IPV", () => {
+    render(<App />);
+    location.hash = "privada";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    fireEvent.click(screen.getByRole("button", { name: "15 meses" }));
+    const card = [...document.querySelectorAll("article.c")].find((item) => item.querySelector(".card-heading b")?.textContent === "DTPa + VIP");
+    expect(card.textContent).toContain("Infanrix Penta®");
+    expect(card.textContent).toContain("Pentaxim®");
+    expect(card.textContent).not.toContain("Refortrix IPV");
+    fireEvent.click([...card.querySelectorAll("button")].find((button) => button.textContent === "Bula resumida"));
+    expect(document.querySelector(".ficha-drawer").textContent).toContain("Infanrix Penta®");
+    expect(document.querySelector(".ficha-drawer").textContent).not.toContain("Refortrix IPV");
+    fireEvent.click(document.querySelector(".ficha-overlay"));
+    expect(document.querySelector(".ficha-drawer")).toBeNull();
+  });
 });

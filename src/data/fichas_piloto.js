@@ -29,7 +29,74 @@ const vsrAdulto = {
   esquema: ["Dose única IM no braço; observar 15 minutos."],
 };
 
+const pentavalente = {
+  esquema: ["DTPa-VIP-Hib: no app, reforço aos 15 meses conforme o histórico, incluindo Hib conforme o histórico.", "Pela bula: esquema primário de 3 doses a partir de 2 meses, com pelo menos 1 mês entre as doses, e reforço no segundo ano de vida."],
+  contraindicacoes: ["Alergia grave a componente ou a dose anterior dessas vacinas; encefalopatia de causa desconhecida até 7 dias após vacina com componente pertussis (coqueluche)."],
+  via: "IM profunda na parte ântero-lateral da coxa; após preparar, aplicar logo. Conservar de 2 a 8 °C, não congelar.",
+  reacoes_conduta: ["Dor, vermelhidão e inchaço no local, febre, irritabilidade e sonolência são comuns nos primeiros dias."],
+};
+
+const tetraviral = {
+  esquema: ["No app, aos 15 meses, conforme o histórico de tríplice viral e varicela. Vacina viva atenuada."],
+  contraindicacoes: ["Imunidade muito baixa (imunodeficiência grave ou tratamento imunossupressor), gestante, alergia grave a neomicina ou a componente.", "Perguntar sobre alergia grave a ovo (anafilaxia): precaução, avaliar antes; imunoglobulina recente: adiar pelo menos 3 meses, ou 5 meses para VZIG.", "Evitar salicilatos, como AAS, por 6 semanas após a dose. Menor de 2 anos: não aplicar no mesmo dia da febre amarela; intervalo de 30 dias (SBIm)."],
+  via: "SC ou IM no deltoide ou na parte ântero-lateral da coxa; com problema de coagulação, usar SC. Conservar de 2 a 8 °C, não congelar; após preparar, usar logo.",
+  reacoes_conduta: ["Febre e dor ou vermelhidão no local são muito comuns; podem aparecer manchinhas na pele dias depois."],
+};
+
 export const FICHAS_PILOTO = {
+  "DTPa + VIP": {
+    card: "DTPa + VIP", resumida: true, selo: "⚠ muda por marca",
+    marcas: [
+      marcaResumida("Infanrix Penta®", "GSK", "/bulas/infanrix-penta-gsk.pdf", {
+        ...pentavalente,
+        esquema: [...pentavalente.esquema, "De 2 meses até 5 anos."],
+        fonte: { tipo: origemBula, arquivo: "/bulas/infanrix-penta-gsk.pdf", data_aprovacao: "31/07/2023", data_revisao: revisao },
+      }),
+      marcaResumida("Pentaxim®", "Sanofi", "/bulas/pentaxim-sanofi.pdf", {
+        ...pentavalente,
+        esquema: [...pentavalente.esquema, "A partir de 2 meses; contraindicada acima de 7 anos."],
+        fonte: { tipo: origemBula, arquivo: "/bulas/pentaxim-sanofi.pdf", data_aprovacao: "16/06/2025", data_revisao: revisao },
+      }),
+    ],
+  },
+  dTpa: {
+    card: "dTpa", resumida: true,
+    marcas: [marcaResumida("Refortrix®", "GSK", "/bulas/refortrix-gsk.pdf", {
+      esquema: ["Dose única IM de reforço a partir de 4 anos; repetir sem passar de 10 anos do último reforço de difteria/tétano.", "Gestante: 1 dose a cada gestação a partir de 20 semanas (SBIm), respeitando 2 semanas de intervalo da Abrysvo®.", "Sem histórico completo: completar o esquema com mais 2 doses de vacina com difteria/tétano, de 1 a 6 meses após a primeira (bula)."],
+      contraindicacoes: ["Alergia grave a componente ou a dose anterior de difteria, tétano ou coqueluche; encefalopatia de causa desconhecida até 7 dias após vacina com pertussis; trombocitopenia transitória ou complicação neurológica após vacina de difteria/tétano."],
+      via: "IM profunda, de preferência no deltoide. Conservar de 2 a 8 °C, não congelar; fora da geladeira, usar logo.",
+      reacoes_conduta: ["Dor, vermelhidão e inchaço no local são muito comuns; dor de cabeça, cansaço e mal-estar também."],
+      fonte: { tipo: origemBula, arquivo: "/bulas/refortrix-gsk.pdf", data_aprovacao: "31/07/2023", data_revisao: revisao },
+    })],
+  },
+  "dTpa-VIP": {
+    card: "dTpa-VIP", resumida: true,
+    marcas: [marcaResumida("Refortrix IPV®", "GSK", "/bulas/refortrix-ipv-gsk.pdf", {
+      esquema: ["Dose única IM, só como reforço, a partir de 3 anos, depois do esquema primário; no app, o reforço de 4 a 6 anos. Repetir conforme recomendação oficial, geralmente a cada 10 anos.", "Não é vacina primária de criança com menos de 3 anos e não substitui a combinada infantil dos 15 meses."],
+      contraindicacoes: ["Alergia grave a componente ou a dose anterior de difteria, tétano, coqueluche ou pólio; encefalopatia de causa desconhecida até 7 dias após vacina com pertussis; complicação neurológica após vacina de difteria/tétano."],
+      via: "IM profunda, de preferência no deltoide. Conservar de 2 a 8 °C, não congelar; fora da geladeira, usar logo.",
+      reacoes_conduta: ["Dor, vermelhidão e inchaço no local são as reações mais comuns, no primeiro dia."],
+      fonte: { tipo: origemBula, arquivo: "/bulas/refortrix-ipv-gsk.pdf", data_aprovacao: "31/07/2023", data_revisao: revisao },
+    })],
+  },
+  "Tetraviral (SCRV)": {
+    card: "Tetraviral (SCRV)", resumida: true, selo: "⚠ muda por marca",
+    marcas: [
+      marcaResumida("Priorix Tetra®", "GSK", "/bulas/priorix-tetra-gsk.pdf", {
+        ...tetraviral,
+        esquema: [...tetraviral.esquema, "A partir de 12 meses; aos 9 meses só em surto, com segunda dose 3 meses depois. 2 doses com intervalo de pelo menos 6 semanas, nunca menos de 4."],
+        contraindicacoes: [...tetraviral.contraindicacoes, "Evitar gravidez por 1 mês após a dose."],
+        fonte: { tipo: origemBula, arquivo: "/bulas/priorix-tetra-gsk.pdf", data_aprovacao: "09/03/2026", data_revisao: revisao },
+      }),
+      marcaResumida("ProQuad®", "MSD", "/bulas/proquad-msd.pdf", {
+        ...tetraviral,
+        esquema: [...tetraviral.esquema, "De 1 a 12 anos, dose única; segunda dose conforme recomendação oficial, com pelo menos 1 mês de intervalo."],
+        contraindicacoes: [...tetraviral.contraindicacoes, "Evitar gravidez por 3 meses após a dose."],
+        via: "SC ou IM no deltoide ou na parte ântero-lateral da coxa; com problema de coagulação, usar SC. Conservar de 2 a 8 °C, não congelar; após preparar, usar logo, em até 30 minutos.",
+        fonte: { tipo: origemBula, arquivo: "/bulas/proquad-msd.pdf", data_aprovacao: "27/10/2025", data_revisao: revisao },
+      }),
+    ],
+  },
   "Febre amarela": {
     card: "Febre amarela", resumida: true,
     marcas: [marcaResumida("Stamaril®", "Sanofi", "/bulas/stamaril-sanofi.pdf", {
