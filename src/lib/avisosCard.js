@@ -31,7 +31,7 @@ export function avisoDeContraindicacao(nome,{privado=false,grupo="padrao"}={}){
   return conteudo?{tipo:"contraindicacao",titulo:"Contraindicações",conteudo}:null;
 }
 
-// Gardasil 9: o esquema do app segue a SBIm, que vai além do licenciamento em bula.
+// Conteúdo arquivado para referência; não incluído na renderização dos cards.
 export function avisoDeLicenciamento(nome,{privado=false,grupo="padrao"}={}){
   if(nome!=="HPV"||!privado||grupo==="Gestante")return null;
   return {
@@ -41,4 +41,4 @@ export function avisoDeLicenciamento(nome,{privado=false,grupo="padrao"}={}){
   };
 }
 
-export const avisosDoCard=(nome,opcoes)=>[avisoDeContraindicacao(nome,opcoes),avisoDeLicenciamento(nome,opcoes)].filter(Boolean);
+export const avisosDoCard=(nome,opcoes)=>[avisoDeContraindicacao(nome,opcoes)].filter(Boolean);

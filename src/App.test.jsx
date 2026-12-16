@@ -2,6 +2,7 @@ import {afterEach,describe,it,expect} from "vitest";
 import {cleanup,fireEvent,render,screen} from "@testing-library/react";
 import App from "./App";
 import Intervalos from "./views/Intervalos";
+import {avisoDeLicenciamento} from "./lib/avisosCard";
 
 afterEach(()=>{cleanup();location.hash="";sessionStorage.clear()});
 const go=h=>{location.hash=h;fireEvent(window,new HashChangeEvent("hashchange"))};
@@ -163,6 +164,46 @@ describe("Balcão Vacinal - regressão da simplificação",()=>{
     expect(card).toBeTruthy();
     expect(card.textContent).toContain("Rotina a partir de 50 anos: 2 doses com 2 meses de intervalo.");
     expect(card.textContent).not.toContain("Atrasou a 2ª dose além de 6 meses?");
+  });
+
+  it("mantém o esquema HPV e arquiva a nota de licenciamento do Gardasil 9 sem exibi-la",()=>{
+    const notaArquivada=avisoDeLicenciamento("HPV",{privado:true,grupo:"Adulto"});
+    expect(notaArquivada.titulo).toBe("Gardasil 9®: esquema SBIm além da bula");
+    expect(notaArquivada.conteudo).toContain("A bula licencia a vacina de 9 a 45 anos");
+
+    const conferirSemNotaLicenciamento=()=>{
+      const texto=document.body.textContent;
+      for(const trecho of [
+        "Gardasil 9®: esquema SBIm além da bula",
+        "O esquema do app segue a SBIm, além da bula.",
+        "A bula licencia a vacina de 9 a 45 anos",
+        "fora do licenciamento, decisão compartilhada.",
+      ]) expect(texto).not.toContain(trecho);
+    };
+    const conferirCardHPV=()=>{
+      const card=[...document.querySelectorAll("article.c")].find((item)=>item.querySelector(".card-heading b")?.textContent==="HPV 9");
+      expect(card).toBeTruthy();
+      expect(card.textContent).toContain("HPV9, 3 doses (0, 1 a 2 e 6 meses)");
+      conferirSemNotaLicenciamento();
+    };
+
+    render(<App/>);
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"21"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    conferirCardHPV();
+
+    go("#privada");
+    fireEvent.click(screen.getByRole("button",{name:"Adulto"}));
+    conferirCardHPV();
+
+    go("#sus");
+    fireEvent.click(screen.getByRole("button",{name:"Adulto"}));
+    conferirSemNotaLicenciamento();
+
+    go("#guia");
+    fireEvent.change(screen.getByPlaceholderText(/Buscar vacina ou doença/),{target:{value:"Gardasil 9"}});
+    expect(document.querySelectorAll("article.c")).toHaveLength(1);
+    conferirSemNotaLicenciamento();
   });
 
   it("mantém o recolhimento da ficha como botão e o PDF como link",()=>{
