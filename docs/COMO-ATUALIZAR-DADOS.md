@@ -15,7 +15,7 @@ Todos os dados ficam em `src/data/`. Não é preciso mexer em código para atual
 | Vacina, esquema, faixa de idade ou bloco adicional | Painel | O bloco extra tem tipo, título e conteúdo; o calendário público o recebe no quarto elemento opcional da tupla |
 | Ficha clínica/comercial do Guia | Painel | Aprove apenas após revisão e vínculo de uma fonte; `npm run publicar` gera `guia_vacinas.json` |
 | Nome comercial legado ou fallback | `produtos.json` | a chave é o nome da vacina exatamente como está no calendário |
-| Intervalo mínimo entre doses | `intervalos.json` | `["Nome", dias, "texto"]` |
+| Intervalo mínimo entre doses | `intervalos.json` | `["Nome (rotina)", quantidade, "texto", "dias" ou "meses"]`; separe intervalo de rotina de intervalo mínimo/atraso no nome; o 5º item, opcional, é um alerta (ex.: idade-limite) |
 | Links dos PDFs oficiais | `materiais.json` | `["url", "título", "descrição"]` |
 | Um documento novo ou nova versão | `fontes.json` | ver abaixo |
 

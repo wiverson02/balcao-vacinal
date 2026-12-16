@@ -1,48 +1,55 @@
 [
  [
-  "Hexavalente",
+  "Hexavalente (rotina)",
   2,
   "2 meses",
   "meses"
  ],
  [
-  "Pneumocócica conjugada",
+  "Pneumocócica conjugada (rotina)",
   2,
   "2 meses",
   "meses"
  ],
  [
-  "Rotavírus",
+  "Rotavírus (rotina)",
   2,
   "2 meses, respeitando a idade máxima",
   "meses"
  ],
  [
-  "Meningocócica B",
+  "Rotavírus (mínimo/atraso)",
+  30,
+  "mínimo de 30 dias entre doses",
+  "dias",
+  "Idade-limite: em recuperação, 1ª dose no máximo até 11 meses e 29 dias e última dose até 23 meses e 29 dias (uso off label, SBIm). Bula do RotaTeq®: 6 a 32 semanas, com a 1ª dose até 12 semanas."
+ ],
+ [
+  "Meningocócica B (rotina)",
   2,
   "2 meses",
   "meses"
  ],
  [
-  "Meningocócica ACWY",
+  "Meningocócica ACWY (rotina)",
   2,
   "2 meses",
   "meses"
  ],
  [
-  "Hepatite B (1ª para 2ª dose)",
+  "Hepatite B (1ª para 2ª dose, rotina)",
   1,
   "1 mês",
   "meses"
  ],
  [
-  "Hepatite A",
+  "Hepatite A (rotina)",
   6,
   "6 meses",
   "meses"
  ],
  [
-  "HPV9 (<20 anos, 2 doses)",
+  "HPV9 (<20 anos, 2 doses, rotina)",
   6,
   "6 meses",
   "meses"
@@ -66,27 +73,57 @@
   "meses"
  ],
  [
-  "Influenza (1ª temporada)",
+  "Influenza (1ª temporada, rotina)",
   30,
   "30 dias",
   "dias"
  ],
  [
-  "Dengue",
+  "Dengue (rotina)",
   3,
   "3 meses",
   "meses"
  ],
  [
-  "Herpes-zóster recombinante",
+  "Herpes-zóster recombinante (rotina)",
   2,
   "2 a 6 meses (mínimo de 2)",
   "meses"
  ],
  [
-  "Tríplice viral",
+  "Tríplice viral, criança (rotina)",
+  3,
+  "2ª dose preferencialmente tetraviral a partir dos 15 meses, mantendo 3 meses da dose anterior",
+  "meses"
+ ],
+ [
+  "Tríplice viral, resgate (mínimo/atraso)",
   30,
-  "mínimo de 30 dias",
+  "mínimo de 30 dias, para resgate de quem tem mais de 1 ano sem esquema completo",
   "dias"
+ ],
+ [
+  "Tetraviral, 2ª dose (rotina)",
+  3,
+  "a partir dos 15 meses, com 3 meses da dose anterior",
+  "meses"
+ ],
+ [
+  "Varicela, abaixo de 13 anos (rotina)",
+  3,
+  "3 meses entre as doses",
+  "meses"
+ ],
+ [
+  "Varicela, a partir de 13 anos (rotina, 1 mês)",
+  1,
+  "1 mês; intervalo recomendado de 1 a 2 meses após a 1ª dose",
+  "meses"
+ ],
+ [
+  "Varicela, a partir de 13 anos (rotina, 2 meses)",
+  2,
+  "2 meses; intervalo recomendado de 1 a 2 meses após a 1ª dose",
+  "meses"
  ]
 ]

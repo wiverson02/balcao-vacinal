@@ -126,7 +126,7 @@ describe("semear e publicar (ida e volta)", () => {
   it("semear copia tudo para o banco e publicar devolve exatamente os mesmos arquivos", async () => {
     const banco = bancoFalso();
     const r = await semearBanco(banco, dir);
-    expect(r.blocos).toBe(13 + 12 + 4 + 5);
+    expect(r.blocos).toBe(15 + 12 + 4 + 5);
     expect(banco.tabelas.itens.every((i) => i.status === "aprovado" && i.fonte_id)).toBe(true);
 
     const antes = ["calendario.json", "fontes.json", "guia_vacinas.json", "meta.json"].map((n) => ler(dir, n));

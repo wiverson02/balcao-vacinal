@@ -126,6 +126,10 @@ describe("produtos.json: dados comerciais da rede",()=>{
       "Idoso|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada identifica a dose como exclusiva do SUS."},
       "Gestante|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"A dose isolada é exclusiva do SUS; a opção privada A+B aparece em card próprio."},
       "Gestante|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada informa que a vacinação é exclusiva do SUS."},
+      "Gestante|Tríplice viral":{campos:["marcas","diferencial","benefício"],motivo:"Card de vacina contraindicada na gestação: sem oferta comercial a destacar."},
+      "Gestante|Varicela":{campos:["marcas","diferencial","benefício"],motivo:"Card de vacina contraindicada na gestação: sem oferta comercial a destacar."},
+      "Gestante|HPV":{campos:["marcas","diferencial","benefício"],motivo:"Card de vacina contraindicada na gestação: sem oferta comercial a destacar."},
+      "Gestante|Dengue":{campos:["marcas","diferencial","benefício"],motivo:"Card de vacina contraindicada na gestação: sem oferta comercial a destacar."},
       "Guia|BCG":{campos:["marcas","diferencial","benefício"],motivo:"O Guia reproduz a entrada SUS-only de BCG, não uma oferta privada."},
       "Guia|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"O Guia não deve afirmar marca ou benefício comercial neonatal sem confirmação documental."},
       "Guia|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas para este card no Guia."},
@@ -166,9 +170,10 @@ describe("produtos.json: dados comerciais da rede",()=>{
 });
 
 describe("intervalos.json",()=>{
-  it("cada linha define nome, quantidade, texto e unidade de calendário",()=>{
+  it("cada linha define nome, quantidade, texto e unidade de calendário, com alerta opcional",()=>{
     intervalos.forEach(r=>{
-      expect(r.length,JSON.stringify(r)).toBe(4);
+      expect([4,5],JSON.stringify(r)).toContain(r.length);
+      if(r.length===5)expect(texto(r[4]),`${r[0]}: alerta vazio`).toBe(true);
       expect(texto(r[0]),JSON.stringify(r)).toBe(true);
       expect(Number.isInteger(r[1])&&r[1]>0,`${r[0]}: quantidade inválida`).toBe(true);
       expect(texto(r[2]),`${r[0]}: texto vazio`).toBe(true);

@@ -240,6 +240,17 @@
     18
    ],
    [
+    "19 meses-3 anos",
+    [
+     [
+      "Influenza",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
+     ]
+    ],
+    19
+   ],
+   [
     "4-6 anos",
     [
      [
@@ -269,6 +280,22 @@
      ]
     ],
     48
+   ],
+   [
+    "7-8 anos",
+    [
+     [
+      "Dengue",
+      "Dengue (4 sorotipos)",
+      "A partir dos 4 anos: 2 doses (0-3 meses). Contraindicada para imunodeprimidos, gestantes e lactantes."
+     ],
+     [
+      "Influenza",
+      "Gripe",
+      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
+     ]
+    ],
+    84
    ],
    [
     "9-10 anos",
@@ -332,7 +359,7 @@
     [
      "Varicela",
      "Catapora",
-     "Suscetíveis: 2 doses. Abaixo de 13 anos, intervalo de 3 meses; a partir de 13, de 1 a 2 meses. Pode usar a tetraviral."
+     "Suscetíveis: 2 doses. Abaixo de 13 anos, intervalo de 3 meses; a partir de 13, de 1 a 2 meses. Pode usar a tetraviral (nessa idade, só Priorix Tetra®; ProQuad® é licenciada de 1 a 12 anos)."
     ],
     [
      "Influenza",
@@ -342,7 +369,19 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos."
+     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos.",
+     [
+      {
+       "tipo": "contraindicacao",
+       "titulo": "Arexvy®: licenciamento e gestação",
+       "conteudo": "Arexvy® é licenciada a partir de 18 anos e não é recomendada em gestantes ou lactantes."
+      },
+      {
+       "tipo": "nota",
+       "titulo": "Fonte",
+       "conteudo": "Recomendação do calendário do adulto SBIm 2026/27 (29/09/2026). O livreto SBIm de 29/09/2026 diverge neste ponto; divergência em conferência."
+      }
+     ]
     ],
     [
      "Dengue",
@@ -379,7 +418,7 @@
     [
      "Varicela",
      "Catapora",
-     "Suscetíveis: 2 doses com intervalo de 1 a 2 meses. Pode usar a tetraviral."
+     "Suscetíveis: 2 doses com intervalo de 1 a 2 meses. Pode usar a tetraviral (nessa idade, só Priorix Tetra®; ProQuad® é licenciada de 1 a 12 anos)."
     ],
     [
      "HPV",
@@ -429,7 +468,19 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos."
+     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos.",
+     [
+      {
+       "tipo": "contraindicacao",
+       "titulo": "Arexvy®: licenciamento e gestação",
+       "conteudo": "Arexvy® é licenciada a partir de 18 anos e não é recomendada em gestantes ou lactantes."
+      },
+      {
+       "tipo": "nota",
+       "titulo": "Fonte",
+       "conteudo": "Recomendação do calendário do adulto SBIm 2026/27 (29/09/2026). O livreto SBIm de 29/09/2026 diverge neste ponto; divergência em conferência."
+      }
+     ]
     ]
    ],
    "Idoso": [
@@ -518,7 +569,7 @@
     [
      "Hepatite A",
      "Hepatite A",
-     "Em situações especiais: 2 doses (0-6 meses). É inativada, sem risco para a gestante."
+     "Em situações especiais: 2 doses (0-6 meses). Na gestação, só se estritamente necessário, após avaliação de risco (bula Vaqta®)."
     ],
     [
      "Pneumocócica conjugada",
@@ -534,22 +585,75 @@
      "Meningocócica B",
      "Meningite e sepse por meningococo B",
      "Considerar conforme o risco: 2 doses com 1 mês de intervalo."
+    ],
+    [
+     "Tríplice viral",
+     "Sarampo, caxumba e rubéola",
+     "Contraindicada na gestação. Pode ser aplicada no puerpério e durante a amamentação.",
+     [],
+     {
+      "marcas": "",
+      "diferencial_sus": "",
+      "beneficio": "",
+      "ficha_imunizacao": ""
+     }
+    ],
+    [
+     "Varicela",
+     "Catapora",
+     "Contraindicada na gestação. Pode ser aplicada no puerpério e durante a amamentação.",
+     [],
+     {
+      "marcas": "",
+      "diferencial_sus": "",
+      "beneficio": "",
+      "ficha_imunizacao": ""
+     }
+    ],
+    [
+     "HPV",
+     "Papilomavírus humano",
+     "Contraindicada na gestação. Pode ser aplicada no puerpério e durante a amamentação; esquema já iniciado: suspender e retomar no puerpério.",
+     [],
+     {
+      "marcas": "",
+      "diferencial_sus": "",
+      "beneficio": "",
+      "ficha_imunizacao": ""
+     }
+    ],
+    [
+     "Dengue",
+     "Dengue (4 sorotipos)",
+     "Contraindicada na gestação e em lactantes, sem recorte de idade do bebê (bula Qdenga®).",
+     [],
+     {
+      "marcas": "",
+      "diferencial_sus": "",
+      "beneficio": "",
+      "ficha_imunizacao": ""
+     }
+    ],
+    [
+     "Febre amarela",
+     "Febre amarela",
+     "Normalmente contraindicada na gestação: só com avaliação de risco."
     ]
    ]
   },
   "resgateCrianca": {
    "Hepatite B": "Esquema 0, 1 e 6 meses (4 doses se usar combinada com hepatite B). Mãe HBsAg positiva: aplicar também HBIG até 7 dias após o parto.",
-   "Rotavírus": "Em atraso: 1ª dose até 11 meses e 29 dias e última até 23 meses e 29 dias (uso off label). Intervalo mínimo de 30 dias. Se alguma dose for pentavalente ou desconhecida, aplicar 3 doses.",
+   "Rotavírus": "Em atraso: 1ª dose até 11 meses e 29 dias e última até 23 meses e 29 dias (uso off label, SBIm; a bula do RotaTeq® licencia de 6 a 32 semanas, com a 1ª dose até 12 semanas). Intervalo mínimo de 30 dias entre doses. Se alguma dose for pentavalente ou desconhecida, aplicar 3 doses.",
    "Pneumocócica conjugada": "Esquema 3+1 para quem inicia até os 6 meses, respeitando a bula para a idade de início. Quem tomou Pneumo 10 se beneficia de doses adicionais de Pneumo 20 ou Pneumo 15. Saudável com VPC13 completa não precisa revacinar.",
    "Meningocócica ACWY": "Quem tomou MenC: intervalo mínimo de 1 mês da última dose. Seguir o esquema do fabricante para a idade de início. 2º reforço aos 5-6 anos ou 5 anos após a última dose.",
    "Meningocócica B": "A partir de 2 meses. De 12 a 23 meses: 2 doses com 2 meses de intervalo e reforço (ver comentário 9 do PDF). A partir de 24 meses: 2 doses com intervalo mínimo de 1 a 2 meses.",
    "Influenza": "Primovacinação em menores de 9 anos: 2 doses com 30 dias de intervalo. Depois, dose única anual.",
    "Febre amarela": "Doses aos 9 meses e aos 4 anos. Se a 1ª foi a partir dos 5 anos, o PNI considera dose única e a SBIm recomenda nova dose 10 anos depois. Em menores de 2 anos, 30 dias de intervalo da tríplice viral.",
    "Hepatite A": "2 doses (0-6 meses). A partir de 12 meses, quem não tomou hepatite B no 1º ano pode usar a combinada A+B formulação adulto, em 2 doses (0-6 meses).",
-   "Tríplice viral": "2ª dose a partir de 15 meses, preferencialmente com a tetraviral (SCRV), com 3 meses de intervalo da dose anterior. Em surto ou exposição domiciliar: 1ª dose a partir de 6 meses e mais 2 doses após 1 ano. 3ª dose só em risco epidemiológico.",
+   "Tríplice viral": "2ª dose a partir de 15 meses, preferencialmente com a tetraviral (SCRV), com 3 meses de intervalo da dose anterior. O intervalo mínimo de 30 dias vale para resgate de quem tem mais de 1 ano sem esquema completo. Em surto ou exposição domiciliar: 1ª dose a partir de 6 meses e mais 2 doses após 1 ano. 3ª dose só em risco epidemiológico.",
    "Varicela": "Vacinada é quem recebeu 2 doses após 1 ano de idade, com 3 meses de intervalo. Em surto ou exposição domiciliar: 1ª dose a partir de 9 meses e mais 2 doses após 1 ano.",
    "Tetraviral (SCRV)": "A SBIm prefere a tetraviral (SCRV) para a 2ª dose de tríplice viral e varicela, a partir de 15 meses, com 3 meses de intervalo da dose anterior.",
-   "HPV": "Não vacinados: 2 doses de HPV9 (0-6 meses). 1 dose de HPV4: completar com HPV9 após 6 meses. HPV2 ou HPV4 completo: 2 doses de HPV9 após 1 ano da última dose.",
+   "HPV": "Não vacinados: 2 doses de HPV9 (0-6 meses). 1 dose de HPV4: 2 doses de HPV9 (0–6 meses), respeitando 6 meses da 1ª dose de HPV4 (SBIm). HPV2 ou HPV4 completo: 2 doses de HPV9 após 1 ano da última dose.",
    "DTPa + VIP": "Inclua o reforço de Hib aos 15–18 meses, conforme o histórico: vacina combinada DTPa-VIP-Hib ou DTPa-VIP + Hib. Não há Hib de rotina em crianças saudáveis a partir dos 5 anos.",
    "dTpa-VIP": "Reforço indicado entre 4 e 6 anos (Refortrix IPV®). O reforço seguinte será com dTpa (Refortrix®) 5 anos depois, entre 9 e 11 anos.",
    "Dengue": "A partir de 4 anos, 2 doses (0-3 meses), sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes.",
@@ -579,7 +683,7 @@
     ],
     [
      "Tríplice viral e varicela",
-     "SCR: 2 doses após 1 ano, intervalo mínimo de 1 mês. Varicela: 3 meses entre as doses abaixo de 13 anos; 1 a 2 meses a partir de 13. Para suscetíveis, pode-se usar a tetraviral. Contraindicadas na gestação."
+     "SCR: 2 doses após 1 ano, intervalo mínimo de 1 mês. Varicela: 3 meses entre as doses abaixo de 13 anos; 1 a 2 meses a partir de 13. Para suscetíveis, pode-se usar a tetraviral (nessa idade, só Priorix Tetra®; ProQuad® é licenciada de 1 a 12 anos). Contraindicadas na gestação."
     ],
     [
      "Febre amarela",
@@ -621,7 +725,7 @@
     ],
     [
      "Tríplice viral e varicela",
-     "SCR: 2 doses após 1 ano, intervalo mínimo de 1 mês; 3ª dose só em surto. Varicela: 2 doses com 1 a 2 meses de intervalo. Para suscetíveis, pode-se usar a tetraviral."
+     "SCR: 2 doses após 1 ano, intervalo mínimo de 1 mês; 3ª dose só em surto. Varicela: 2 doses com 1 a 2 meses de intervalo. Para suscetíveis, pode-se usar a tetraviral (nessa idade, só Priorix Tetra®; ProQuad® é licenciada de 1 a 12 anos)."
     ],
     [
      "Febre amarela",
@@ -705,11 +809,11 @@
     ],
     [
      "Contraindicadas",
-     "Tríplice viral, HPV e varicela: não vacinar na gestação; podem ser feitas no puerpério e na amamentação (HPV já iniciado: suspender e retomar no puerpério). Dengue: contraindicada em gestantes e nutrizes; se aplicada sem querer em lactante de bebê de até 6 meses, suspender a amamentação por 15 dias."
+     "Tríplice viral, HPV e varicela: não vacinar na gestação; podem ser feitas no puerpério e na amamentação (HPV já iniciado: suspender e retomar no puerpério). Dengue: contraindicada em imunodeprimidos, gestantes e lactantes, sem recorte de idade do bebê (bula Qdenga®)."
     ],
     [
      "Hepatites, pneumocócica e meningocócicas",
-     "Hepatite B (só SUS): 3 doses (0-1-6) em não vacinadas. Hepatite A: 2 doses (0-6), vacina inativada. A+B: abaixo de 16 anos 0-6; a partir de 16, 0-1-6. Pneumo 20 em dose única só em gestantes de risco. Meningo ACWY e B: considerar pela situação epidemiológica ou comorbidade; MenB em 2 doses com 1 mês (Bexsero®, até 50 anos)."
+     "Hepatite B (só SUS): 3 doses (0-1-6) em não vacinadas. Hepatite A: 2 doses (0-6); na gestação, só se estritamente necessário, após avaliação de risco (bula Vaqta®). A+B: abaixo de 16 anos 0-6; a partir de 16, 0-1-6. Pneumo 20 em dose única só em gestantes de risco. Meningo ACWY e B: considerar pela situação epidemiológica ou comorbidade; MenB em 2 doses com 1 mês (Bexsero®, até 50 anos)."
     ]
    ]
   }
@@ -827,7 +931,7 @@
      [
       "Influenza trivalente",
       "Gripe",
-      "1ª dose. Quem já recebeu ao menos uma dose em anos anteriores toma uma dose por temporada."
+      "1ª dose. Rotina do SUS: crianças de 6 meses a menores de 6 anos (vacina trivalente). Quem já recebeu ao menos uma dose em anos anteriores toma uma dose por temporada."
      ]
     ],
     6
@@ -864,7 +968,7 @@
      [
       "Influenza trivalente",
       "Gripe",
-      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
+      "Rotina do SUS: crianças de 6 meses a menores de 6 anos (vacina trivalente). Dose anual; na primeira vacinação, 2 doses com 30 dias de intervalo."
      ]
     ],
     9
@@ -890,7 +994,7 @@
      [
       "Influenza trivalente",
       "Gripe",
-      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
+      "Rotina do SUS: crianças de 6 meses a menores de 6 anos (vacina trivalente). Dose anual; na primeira vacinação, 2 doses com 30 dias de intervalo."
      ]
     ],
     12
@@ -901,7 +1005,7 @@
      [
       "VIP",
       "Poliomielite (paralisia infantil)",
-      "Reforço."
+      "1º reforço."
      ],
      [
       "Hepatite A",
@@ -914,14 +1018,19 @@
       "1º reforço."
      ],
      [
-      "Tetraviral (SCRV)",
-      "Sarampo, caxumba, rubéola e varicela",
-      "Dose única."
+      "Tríplice viral (SCR)",
+      "Sarampo, caxumba e rubéola",
+      "2ª dose."
+     ],
+     [
+      "Varicela",
+      "Catapora",
+      "Vacina monovalente, junto com a 2ª dose de tríplice viral. A tetraviral (SCRV) só é usada na falta da varicela monovalente."
      ],
      [
       "Influenza trivalente",
       "Gripe",
-      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
+      "Rotina do SUS: crianças de 6 meses a menores de 6 anos (vacina trivalente). Dose anual; na primeira vacinação, 2 doses com 30 dias de intervalo."
      ]
     ],
     15
@@ -932,6 +1041,11 @@
      [
       "DTP (tríplice bacteriana)",
       "Difteria, tétano e coqueluche",
+      "2º reforço."
+     ],
+     [
+      "VIP",
+      "Poliomielite (paralisia infantil)",
       "2º reforço."
      ],
      [
@@ -947,7 +1061,7 @@
      [
       "Influenza trivalente",
       "Gripe",
-      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
+      "Rotina do SUS: crianças de 6 meses a menores de 6 anos (vacina trivalente). Dose anual; na primeira vacinação, 2 doses com 30 dias de intervalo."
      ]
     ],
     48
@@ -959,11 +1073,6 @@
       "HPV quadrivalente",
       "Papilomavírus humano 6, 11, 16 e 18",
       "Dose única, dos 9 aos 14 anos."
-     ],
-     [
-      "Influenza trivalente",
-      "Gripe",
-      "Dose anual. Na primeira vacinação antes dos 9 anos, são 2 doses com 30 dias de intervalo."
      ]
     ],
     108
@@ -1162,7 +1271,27 @@
     [
      "Febre amarela",
      "Febre amarela",
-     "Só em casos excepcionais, com avaliação de risco e benefício."
+     "Normalmente contraindicada na gestação: só em casos excepcionais, com avaliação de risco e benefício."
+    ],
+    [
+     "Tríplice viral (SCR)",
+     "Sarampo, caxumba e rubéola",
+     "Contraindicada na gestação."
+    ],
+    [
+     "Varicela",
+     "Catapora",
+     "Contraindicada na gestação."
+    ],
+    [
+     "HPV quadrivalente",
+     "Papilomavírus humano 6, 11, 16 e 18",
+     "Contraindicada na gestação."
+    ],
+    [
+     "Dengue",
+     "Dengue (sorotipos 1, 2, 3 e 4)",
+     "Contraindicada na gestação e em lactantes, sem recorte de idade do bebê."
     ]
    ]
   }

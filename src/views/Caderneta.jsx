@@ -10,10 +10,11 @@ export default function Caderneta(){
   const soSus=v=>!sus&&/^Só no SUS/.test(v[2]),rs=nm=>!sus&&RES[nm]?<small> — {RES[nm]}</small>:null;
   const key=(i,j)=>`${sus}${track}${i}_${j}`,isNirsevimabe=v=>v[0]==="Nirsevimabe (VSR)";
   const influenzaAnual=(v,i)=>T[i]>=9&&/^Influenza/.test(v[0]);
+  const repetida=(v,i)=>F.slice(0,i).some(b=>b[1].some(x=>x[0]===v[0]&&x[2]===v[2])),oculto=(v,i)=>isNirsevimabe(v)||influenzaAnual(v,i)||repetida(v,i);
   const pend=[],enc=[];let prox="";
   const ok=m!==null&&m>=0&&m<=maxMeses;
   if(ok)F.forEach((b,i)=>{if(m<T[i]){if(!prox)prox=`${b[0]}, em ${T[i]-m} ${T[i]-m===1?"mês":"meses"}`;return}
-    b[1].forEach((v,j)=>{if(isNirsevimabe(v)||influenzaAnual(v,i)||ck[key(i,j)])return;soSus(v)?enc.push(v[0]):pend.push([b[0],v])})});
+    b[1].forEach((v,j)=>{if(oculto(v,i)||ck[key(i,j)])return;soSus(v)?enc.push(v[0]):pend.push([b[0],v])})});
   const mensagemLimite=sus
     ?"Esta tela cobre crianças até 9 anos, 11 meses e 29 dias e adolescentes dos 10 aos 19 anos, 11 meses e 29 dias."
     :"Esta tela cobre crianças até 10 anos e 11 meses.";
@@ -27,5 +28,5 @@ export default function Caderneta(){
       <ul className="pd">{pend.map(([b,v],i)=><li key={i}><b>{v[0]}</b> ({b}){rs(v[0])}</li>)}</ul>
       {enc.length>0&&<p className="muted">Só no SUS, encaminhar à UBS: {enc.join(", ")}.</p>}{prox&&<p className="muted">Próxima faixa: {prox}.</p>}
       <div className="warn">Esquema atrasado não se reinicia: continue de onde parou, respeitando os intervalos mínimos (tela Quando voltar?). A influenza é anual e deve ser conferida pela data da última dose.</div></div>
-      {F.map((b,i)=>m>=T[i]&&<div key={i}><h3>{b[0]}</h3>{b[1].map((v,j)=>isNirsevimabe(v)||influenzaAnual(v,i)?null:<label className="ck" key={j}><input type="checkbox" checked={!!ck[key(i,j)]} disabled={soSus(v)} onChange={x=>setCk({...ck,[key(i,j)]:x.target.checked})}/><span><b>{v[0]}</b><small>{v[2]}</small>{rs(v[0])}</span></label>)}</div>)}</>}</>);
+      {F.map((b,i)=>m>=T[i]&&b[1].some(v=>!oculto(v,i))&&<div key={i}><h3>{b[0]}</h3>{b[1].map((v,j)=>oculto(v,i)?null:<label className="ck" key={j}><input type="checkbox" checked={!!ck[key(i,j)]} disabled={soSus(v)} onChange={x=>setCk({...ck,[key(i,j)]:x.target.checked})}/><span><b>{v[0]}</b><small>{v[2]}</small>{rs(v[0])}</span></label>)}</div>)}</>}</>);
 }

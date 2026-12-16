@@ -6,6 +6,10 @@ afterEach(()=>{cleanup();location.hash=""});
 const go=h=>{location.hash=h;fireEvent(window,new HashChangeEvent("hashchange"))};
 const idade=(a,m)=>{fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:String(a)}});fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:String(m)}})};
 const txt=()=>document.body.textContent;
+const cartoes=()=>[...document.querySelectorAll("article.c")];
+const cartao=(titulo)=>cartoes().find(x=>x.querySelector(".card-heading b")?.textContent===titulo);
+const opcaoDe=(inicio)=>[...document.querySelector("select").options].findIndex(o=>o.textContent.startsWith(inicio));
+const calcular=(inicio,data)=>{const select=document.querySelector("select");fireEvent.change(select,{target:{value:String(opcaoDe(inicio))}});fireEvent.change(document.querySelector("input[type=date]"),{target:{value:data}});return document.querySelector(".res").textContent};
 describe("Balcão Vacinal",()=>{
   it("a tela inicial não exibe a seção de atalhos",()=>{render(<App/>);expect(txt()).not.toContain("Atalhos");expect(document.querySelectorAll(".card2")).toHaveLength(0)});
   it("idade de 2 meses mostra a faixa e o nome comercial da rede",()=>{render(<App/>);idade(0,2);expect(txt()).toContain("2 meses · Criança");expect(txt()).toContain("Hexaxim");expect(txt()).toContain("RotaTeq")});
@@ -65,11 +69,179 @@ describe("Balcão Vacinal",()=>{
   it("intervalos calcula 6 meses de calendário sem converter para dias",()=>{render(<App/>);go("#intervalos");const select=document.querySelector("select"),i=[...select.options].findIndex(o=>o.textContent.startsWith("Hepatite A"));fireEvent.change(select,{target:{value:String(i)}});fireEvent.change(document.querySelector("input[type=date]"),{target:{value:"2026-01-31"}});expect(document.querySelector(".res").textContent).toContain("31 de julho de 2026")});
   it("calculadora HPV9 20+ oferece as doses 0, 1-2 e 6 meses usando meses de calendário",()=>{render(<App/>);go("#intervalos");const select=document.querySelector("select"),dose2=[...select.options].findIndex(o=>o.textContent.startsWith("HPV9 20+: 2ª dose (1 mês")),dose3=[...select.options].findIndex(o=>o.textContent.startsWith("HPV9 20+: 3ª dose"));expect(dose2).toBeGreaterThan(-1);expect(dose3).toBeGreaterThan(-1);fireEvent.change(select,{target:{value:String(dose3)}});expect(txt()).toContain("0, 1–2 e 6 meses");fireEvent.change(document.querySelector("input[type=date]"),{target:{value:"2026-01-31"}});expect(document.querySelector(".res").textContent).toContain("31 de julho de 2026");fireEvent.change(select,{target:{value:String(dose2)}});fireEvent.change(document.querySelector("input[type=date]"),{target:{value:"2026-01-31"}});expect(document.querySelector(".res").textContent).toContain("28 de fevereiro de 2026")});
   it("reforço de Hib aparece no card particular de 15 meses com marcas infantis confirmadas",()=>{render(<App/>);go("#privada");fireEvent.click(screen.getByRole("button",{name:"15 meses"}));const reforco=[...document.querySelectorAll("article.c")].find(x=>x.querySelector(".card-heading b")?.textContent==="DTPa + VIP");expect(reforco.textContent).toContain("DTPa-VIP-Hib ou DTPa-VIP + Hib");expect(reforco.textContent).toContain("conforme o histórico");expect(reforco.querySelector(".cm").textContent).toBe("Nomes comerciaisInfanrix Penta® (GSK) ou Pentaxim® (Sanofi)");expect(reforco.querySelector(".beneficio").textContent).toBe("💡 Por que recomendar: Primeiro reforço completo em uma picada: difteria, tétano, coqueluche, pólio e Hib. Usar a combinada com Hib evita deixar o reforço de Hib para trás.");expect(reforco.textContent).not.toContain("Refortrix IPV®")});
-  it("influenza anual reaparece nas faixas infantis a partir de 9 meses",()=>{for(const [hash,faixas] of [["#privada",["9 meses","12 meses","15 meses","18 meses","4-6 anos","9-10 anos"]],["#sus",["9 meses","12 meses","15 meses","4 anos","9 anos"]]]){render(<App/>);go(hash);for(const faixa of faixas){fireEvent.click(screen.getByRole("button",{name:faixa}));expect(txt(),`${hash} / ${faixa}`).toContain("Influenza")}cleanup()}});
+  it("influenza anual reaparece nas faixas infantis a partir de 9 meses",()=>{for(const [hash,faixas] of [["#privada",["9 meses","12 meses","15 meses","18 meses","19 meses-3 anos","4-6 anos","7-8 anos","9-10 anos"]],["#sus",["9 meses","12 meses","15 meses","4 anos"]]]){render(<App/>);go(hash);for(const faixa of faixas){fireEvent.click(screen.getByRole("button",{name:faixa}));expect(txt(),`${hash} / ${faixa}`).toContain("Influenza")}cleanup()}});
   it("influenza privada mostra as marcas tetravalentes e no idoso mantém HD3V sem marca fixa",()=>{render(<App/>);go("#privada");fireEvent.click(screen.getByRole("button",{name:"Adulto"}));let vacina=[...document.querySelectorAll("article.c")].find(x=>x.querySelector(".card-heading b")?.textContent==="Gripe (Influenza)");expect(vacina.querySelector(".cm").textContent).toContain("Influvac Tetra® (Abbott)");expect(vacina.querySelector(".cm").textContent).toContain("Fluarix Tetra® (GSK)");expect(vacina.querySelector(".cm").textContent).toContain("Vaxigrip Tetra® (Sanofi)");expect(vacina.querySelector(".beneficio").textContent).toContain("quem tomou no ano passado precisa tomar de novo");fireEvent.click(screen.getByRole("button",{name:"Idoso"}));vacina=[...document.querySelectorAll("article.c")].find(x=>x.querySelector(".card-heading b")?.textContent==="Gripe (Influenza)");expect(vacina.textContent).toContain("HD3V");expect(vacina.querySelector(".cm")).toBeNull();expect(vacina.querySelector(".beneficio").textContent).toContain("quem tomou no ano passado precisa tomar de novo")});
-  it("cards especiais da gestante reutilizam somente os textos do resgate",()=>{render(<App/>);go("#privada");fireEvent.click(screen.getByRole("button",{name:"Gestante"}));expect(txt()).toContain("Orientações especiais e esquemas de resgate");for(const [titulo,texto] of calendario.privada.resgateGrupos.Gestante){const card=[...document.querySelectorAll("article.c")].find(x=>x.querySelector(".card-heading b")?.textContent===titulo);expect(card, titulo).toBeTruthy();expect(card.textContent).toContain(texto)}});
+  it("cards especiais da gestante reutilizam somente os textos do resgate",()=>{render(<App/>);go("#privada");fireEvent.click(screen.getByRole("button",{name:"Gestante"}));expect(txt()).toContain("Orientações especiais e esquemas de resgate");for(const [titulo,texto] of calendario.privada.resgateGrupos.Gestante){const card=[...document.querySelectorAll("h3 + .grid article.c")].find(x=>x.querySelector(".card-heading b")?.textContent===titulo);expect(card, titulo).toBeTruthy();expect(card.textContent).toContain(texto)}});
   it("Caderneta SUS muda de Criança para Adolescente aos 10 anos sem alterar o limite particular",()=>{render(<App/>);go("#caderneta");idade(9,11);fireEvent.click(screen.getByRole("button",{name:"SUS"}));expect(screen.queryByRole("heading",{name:"Adolescente"})).toBeNull();idade(10,0);expect(screen.getByRole("heading",{name:"Adolescente"})).toBeTruthy();expect(txt()).toContain("HPV quadrivalente");fireEvent.click(screen.getByRole("button",{name:"Particular"}));idade(10,11);expect(screen.queryByRole("alert")).toBeNull();expect(screen.getByRole("heading",{name:"9-10 anos"})).toBeTruthy();idade(11,0);expect(screen.getByRole("alert").textContent).toContain("crianças até 10 anos e 11 meses")});
   it("caderneta lista pendentes e marcar reduz a contagem",()=>{render(<App/>);go("#caderneta");idade(2,0);const n=Number(txt().match(/Pendentes: (\d+)/)[1]);expect(n).toBeGreaterThan(0);fireEvent.click(document.querySelector(".ck input:not(:disabled)"));expect(Number(txt().match(/Pendentes: (\d+)/)[1])).toBe(n-1);expect(txt()).toContain("Só no SUS, encaminhar")});
   it("caderneta separa o público da orientação de resgate",()=>{render(<App/>);go("#caderneta");idade(0,0);const hepatite=[...document.querySelectorAll("ul.pd li")].find(x=>x.textContent.includes("Hepatite B"));expect(hepatite.textContent).toMatch(/Hepatite B \(Ao nascer\) — Esquema/);});
+  describe("correções clínicas P0",()=>{
+    it("resgate de HPV: 1 dose de HPV4 recebe 2 doses de HPV9, respeitando 6 meses da 1ª dose",()=>{
+      render(<App/>);go("#intervalos");
+      const hpv=[...document.querySelectorAll("p")].find(p=>p.querySelector("b")?.textContent==="HPV:");
+      expect(hpv.textContent).toContain("1 dose de HPV4: 2 doses de HPV9 (0–6 meses), respeitando 6 meses da 1ª dose de HPV4 (SBIm).");
+      expect(hpv.textContent).not.toContain("completar com HPV9");
+      expect(hpv.textContent).toContain("Não vacinados: 2 doses de HPV9 (0-6 meses).");
+      expect(hpv.textContent).toContain("HPV2 ou HPV4 completo: 2 doses de HPV9 após 1 ano da última dose.");
+    });
+    it("calculadora separa intervalo de rotina de intervalo mínimo/atraso do rotavírus e destaca a idade-limite",()=>{
+      render(<App/>);go("#intervalos");
+      const rotulos=[...document.querySelector("select").options].map(o=>o.textContent);
+      expect(rotulos.some(r=>r.startsWith("Rotavírus (rotina)"))).toBe(true);
+      expect(rotulos.some(r=>r.startsWith("Rotavírus (mínimo/atraso)"))).toBe(true);
+      expect(calcular("Rotavírus (rotina)","2026-01-10")).toContain("10 de março de 2026");
+      expect(calcular("Rotavírus (mínimo/atraso)","2026-01-10")).toContain("9 de fevereiro de 2026");
+      const alerta=document.querySelector("[role=note]").textContent;
+      expect(alerta).toContain("1ª dose no máximo até 11 meses e 29 dias");
+      expect(alerta).toContain("última dose até 23 meses e 29 dias");
+      expect(alerta).toContain("off label");
+      expect(alerta).toContain("6 a 32 semanas, com a 1ª dose até 12 semanas");
+      fireEvent.change(document.querySelector("select"),{target:{value:String(opcaoDe("Hexavalente"))}});
+      expect(document.querySelector("[role=note]")).toBeNull();
+    });
+    it("calculadora de tríplice viral rotula criança (3 meses) e resgate (30 dias), e inclui varicela e tetraviral",()=>{
+      render(<App/>);go("#intervalos");
+      expect(calcular("Tríplice viral, criança (rotina)","2026-01-31")).toContain("30 de abril de 2026");
+      expect(calcular("Tríplice viral, resgate (mínimo/atraso)","2026-01-31")).toContain("2 de março de 2026");
+      const rotulos=[...document.querySelector("select").options].map(o=>o.textContent);
+      expect(rotulos.find(r=>r.startsWith("Tríplice viral, criança"))).toContain("tetraviral a partir dos 15 meses, mantendo 3 meses da dose anterior");
+      expect(rotulos.find(r=>r.startsWith("Tríplice viral, resgate"))).toContain("mais de 1 ano sem esquema completo");
+      expect(calcular("Tetraviral, 2ª dose (rotina)","2026-01-31")).toContain("30 de abril de 2026");
+      expect(calcular("Varicela, abaixo de 13 anos (rotina)","2026-01-31")).toContain("30 de abril de 2026");
+      expect(rotulos.some(r=>r.startsWith("Varicela, a partir de 13 anos"))).toBe(true);
+    });
+    it("vacinas vivas, dengue e HPV trazem a contraindicação no próprio card em todas as telas",()=>{
+      const vistos={};
+      for(const modo of ["privada","sus"]){
+        const lugares=[...calendario[modo].crianca.map(f=>[`faixa ${f[0]}`,"Criança",f[1]]),...Object.entries(calendario[modo].grupos).map(([g,l])=>[g,g,l])];
+        for(const [onde,grupo,vacinas] of lugares)for(const v of vacinas){
+          if(!["Tríplice viral","Tríplice viral (SCR)","Varicela","Tetraviral (SCRV)","Febre amarela","Dengue","Dengue (Butantan)","HPV","HPV quadrivalente"].includes(v[0]))continue;
+          vistos[v[0]]=(vistos[v[0]]??0)+1;
+          const {container,unmount}=render(<Card privado={modo==="privada"} grupo={grupo} v={v}/>);
+          expect(container.textContent,`${modo} / ${onde} / ${v[0]}`).toMatch(/gestantes|gestação/);
+          expect(container.textContent,`${modo} / ${onde} / ${v[0]}`).toContain("imunodeprimidos");
+          unmount();
+        }
+      }
+      for(const nome of ["Tríplice viral","Tríplice viral (SCR)","Varicela","Tetraviral (SCRV)","Febre amarela","Dengue","Dengue (Butantan)","HPV","HPV quadrivalente"])expect(vistos[nome],nome).toBeGreaterThan(0);
+    });
+    it("contraindicações usam a redação conferida: dengue sem recorte de idade do bebê, febre amarela só com avaliação de risco e esperas para engravidar das bulas",()=>{
+      const bloco=(nome,props={})=>{const {container,unmount}=render(<Card privado grupo="Adulto" v={[nome,"",""]} {...props}/>);const t=container.querySelector(".extra-contraindicacao")?.textContent??"";unmount();return t};
+      expect(bloco("Dengue")).toContain("Contraindicada em imunodeprimidos, gestantes e lactantes, sem recorte de idade do bebê (bula Qdenga®).");
+      expect(bloco("Febre amarela")).toContain("Normalmente contraindicada em gestantes; só com avaliação de risco.");
+      expect(bloco("Tríplice viral")).toContain("Aguardar 1 mês após a vacina para engravidar (bula M-M-R II®).");
+      expect(bloco("Varicela")).toContain("Aguardar 3 meses após a vacina para engravidar (bula Varivax®).");
+      const tetra=bloco("Tetraviral (SCRV)");
+      expect(tetra).toContain("1 mês com Priorix Tetra® e 3 meses com ProQuad®");
+      expect(tetra).toContain("ProQuad® só é licenciada de 1 a 12 anos; em adolescente e adulto, a tetraviral é só Priorix Tetra®.");
+      expect(bloco("Hexavalente")).toBe("");
+      expect(calendario.privada.grupos.Adolescente.find(v=>v[0]==="Varicela")[2]).toContain("só Priorix Tetra®; ProQuad® é licenciada de 1 a 12 anos");
+      expect(calendario.privada.grupos.Adulto.find(v=>v[0]==="Varicela")[2]).toContain("só Priorix Tetra®; ProQuad® é licenciada de 1 a 12 anos");
+    });
+    it("grupo Gestante tem cards de contraindicadas na gestação e de febre amarela normalmente contraindicada",()=>{
+      render(<App/>);go("#privada");fireEvent.click(screen.getByRole("button",{name:"Gestante"}));
+      const principais=[...document.querySelector(".grid").querySelectorAll("article.c")];
+      const doGrid=(titulo)=>principais.find(x=>x.querySelector(".card-heading b")?.textContent===titulo);
+      for(const titulo of ["Tríplice viral","Varicela","HPV 9","Dengue"]){
+        expect(doGrid(titulo),titulo).toBeTruthy();
+        expect(doGrid(titulo).textContent,titulo).toContain("Contraindicada na gestação");
+        expect(doGrid(titulo).querySelector(".beneficio"),titulo).toBeNull();
+        expect(doGrid(titulo).querySelector(".cm"),titulo).toBeNull();
+      }
+      expect(doGrid("Dengue").textContent).toContain("lactantes, sem recorte de idade do bebê");
+      expect(doGrid("Febre amarela").textContent).toContain("Normalmente contraindicada na gestação: só com avaliação de risco.");
+      go("#sus");fireEvent.click(screen.getByRole("button",{name:"Gestante"}));
+      for(const titulo of ["Tríplice viral (SCR)","Varicela","HPV quadrivalente","Dengue"])expect(cartao(titulo)?.textContent,titulo).toContain("Contraindicada na gestação");
+    });
+    it("o Guia não indica as vacinas contraindicadas para Gestante",()=>{
+      render(<App/>);go("#guia");
+      for(const titulo of ["Tríplice viral","Varicela","Dengue","Febre amarela"])expect(cartao(titulo)?.textContent,titulo).not.toMatch(/Indicada para:[^.]*Gestante/);
+    });
+    it("Início cobre 19 meses a 3 anos e 7 a 8 anos com influenza anual, dengue a partir dos 4 anos e resgates",()=>{
+      render(<App/>);
+      for(const [a,m,faixa] of [[1,7,"19 meses-3 anos"],[2,0,"19 meses-3 anos"],[3,11,"19 meses-3 anos"],[4,0,"4-6 anos"],[6,11,"4-6 anos"],[7,0,"7-8 anos"],[8,11,"7-8 anos"],[9,0,"9-10 anos"]]){
+        idade(a,m);
+        expect(document.querySelector(".res").textContent,`${a}a${m}m`).toContain(`faixa ${faixa}`);
+        expect(cartao("Gripe (Influenza)"),`${a}a${m}m influenza`).toBeTruthy();
+        expect(txt(),`${a}a${m}m resgate`).toContain("Atraso e esquemas de resgate");
+        expect(txt()).toContain("Hepatite A:");
+      }
+      idade(2,0);expect(cartao("Dengue")).toBeUndefined();
+      idade(7,0);expect(cartao("Dengue")).toBeTruthy();expect(txt()).toContain("Dengue:");
+    });
+    it("Caderneta não repete dengue nem mostra faixa vazia nas novas faixas",()=>{
+      render(<App/>);go("#caderneta");idade(8,0);
+      expect([...document.querySelectorAll(".ck b")].filter(b=>b.textContent==="Dengue")).toHaveLength(1);
+      idade(3,0);
+      expect(screen.queryByRole("heading",{name:"19 meses-3 anos"})).toBeNull();
+    });
+    it("SUS: 2º reforço de VIP aos 4 anos e sem tetraviral de rotina aos 15 meses",()=>{
+      render(<App/>);go("#sus");
+      fireEvent.click(screen.getByRole("button",{name:"4 anos"}));
+      const vip=cartoes().find(x=>x.querySelector(".card-heading b")?.textContent==="VIP");
+      expect(vip.textContent).toContain("2º reforço");
+      expect(cartao("Varicela").textContent).toContain("2ª dose");
+      fireEvent.click(screen.getByRole("button",{name:"15 meses"}));
+      const titulos=cartoes().map(x=>x.querySelector(".card-heading b").textContent);
+      expect(titulos).not.toContain("Tetraviral (SCRV)");
+      expect(cartao("Tríplice viral (SCR)").textContent).toContain("2ª dose");
+      expect(cartao("Varicela").textContent).toContain("monovalente");
+      expect(cartao("Varicela").textContent).toContain("A tetraviral (SCRV) só é usada na falta da varicela monovalente.");
+      expect(titulos).toContain("VIP");
+      expect(cartao("VIP").textContent).toContain("1º reforço");
+    });
+    it("SUS: influenza de rotina só de 6 meses a menores de 6 anos e só trivalente",()=>{
+      render(<App/>);go("#sus");
+      fireEvent.click(screen.getByRole("button",{name:"9 anos"}));
+      expect(cartoes().map(x=>x.querySelector(".card-heading b").textContent).some(t=>/Influenza/.test(t))).toBe(false);
+      for(const faixa of ["9 meses","12 meses","15 meses","4 anos"]){
+        fireEvent.click(screen.getByRole("button",{name:faixa}));
+        const influenza=cartao("Influenza trivalente");
+        expect(influenza.textContent,faixa).toContain("crianças de 6 meses a menores de 6 anos (vacina trivalente)");
+        expect(influenza.textContent,faixa).not.toContain("antes dos 9 anos");
+      }
+      cleanup();render(<App/>);go("#inicio");idade(5,0);fireEvent.click(screen.getByRole("button",{name:"SUS"}));expect(cartao("Influenza trivalente")).toBeTruthy();
+      idade(6,0);expect(cartao("Influenza trivalente")).toBeUndefined();
+      idade(8,0);expect(cartao("Influenza trivalente")).toBeUndefined();
+    });
+    it("VSR do adolescente/adulto: ausente aos 15 anos, presente aos 18, com Arexvy e fonte datada",()=>{
+      render(<App/>);
+      idade(15,0);expect(cartao("VSR (adulto e idoso)")).toBeUndefined();
+      idade(18,0);
+      const vsr=cartao("VSR (adulto e idoso)");
+      expect(vsr.textContent).toContain("Arexvy® é licenciada a partir de 18 anos e não é recomendada em gestantes ou lactantes.");
+      expect(vsr.textContent).toContain("calendário do adulto SBIm 2026/27 (29/09/2026)");
+      expect(vsr.textContent).toContain("livreto SBIm de 29/09/2026 diverge neste ponto; divergência em conferência");
+      idade(30,0);expect(cartao("VSR (adulto e idoso)").textContent).toContain("Arexvy® é licenciada a partir de 18 anos e não é recomendada em gestantes ou lactantes.");
+      go("#privada");fireEvent.click(screen.getByRole("button",{name:"Adolescente"}));
+      expect(cartao("VSR (adulto e idoso)")).toBeUndefined();
+      go("#guia");
+      expect(cartao("VSR (adulto e idoso)").textContent).toContain("Arexvy® é licenciada a partir de 18 anos");
+      expect(cartao("VSR (adulto e idoso)").textContent).not.toMatch(/Indicada para:[^.]*Adolescente/);
+    });
+    it("Gardasil 9 rotula que o esquema segue a SBIm além da bula e o licenciamento",()=>{
+      const conferir=(onde)=>{
+        const hpv=cartao("HPV 9");
+        expect(hpv,onde).toBeTruthy();
+        for(const trecho of ["O esquema do app segue a SBIm, além da bula.","licencia a vacina de 9 a 45 anos","esquema de 2 doses só de 9 a 14 anos","2ª dose entre 5 e 13 meses","se aplicada antes de 5 meses, a 3ª dose é obrigatória","Acima de 45 anos: fora do licenciamento, decisão compartilhada."])expect(hpv.textContent,`${onde}: ${trecho}`).toContain(trecho);
+      };
+      render(<App/>);
+      idade(9,0);conferir("Início 9 anos");
+      idade(15,0);conferir("Início adolescente");
+      idade(50,0);conferir("Início adulto");
+      go("#guia");conferir("Guia");
+      go("#sus");fireEvent.click(screen.getByRole("button",{name:"Adolescente"}));
+      expect(cartao("HPV quadrivalente").textContent).not.toContain("Gardasil");
+    });
+    it("hepatite A na gestante usa a redação da bula Vaqta e não afirma ausência de risco",()=>{
+      const todos=JSON.stringify([calendario,produtos]);
+      expect(todos).not.toMatch(/sem risco para a gestante/);
+      render(<App/>);go("#privada");fireEvent.click(screen.getByRole("button",{name:"Gestante"}));
+      const hepatiteA=cartao("Hepatite A");
+      expect(hepatiteA.textContent).toContain("Na gestação, só se estritamente necessário, após avaliação de risco (bula Vaqta®).");
+      expect(hepatiteA.textContent).not.toMatch(/sem risco|inativada/);
+      expect(txt()).toContain("na gestação, só se estritamente necessário, após avaliação de risco (bula Vaqta®)");
+    });
+  });
   it("não há preços no app",()=>{render(<App/>);expect(txt()).not.toMatch(/R\$/)});
 });
