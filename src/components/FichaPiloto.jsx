@@ -18,10 +18,10 @@ function RodapeFicha({ marca }) {
     <div className="ficha-rodape">
       <div>
         <b>{marca.produto}</b> · {marca.fabricante}
-        <small>Data de aprovação Anvisa: {aprovacao}</small>
+        {aprovacao && !/CONFERIR/i.test(aprovacao) && <small>Data de aprovação Anvisa: {aprovacao}</small>}
       </div>
       <div className="ficha-acoes">
-        <a
+        {!marca.pdf_pendente && !marca.fonte.pdf_pendente && <a
           className="botao-bula"
           href={marca.fonte.arquivo}
           target="_blank"
@@ -29,7 +29,7 @@ function RodapeFicha({ marca }) {
           aria-label={`Bula completa (PDF) de ${marca.produto}, ${marca.fabricante}`}
         >
           Bula completa (PDF)
-        </a>
+        </a>}
       </div>
     </div>
   );
@@ -41,6 +41,10 @@ export default function FichaPiloto({ card, marcaInicial, drawer = false, idadeT
   const [marcaIndex, setMarcaIndex] = useState(indiceInicial);
   const [recolhida, setRecolhida] = useState(false);
   const closeRef = useRef(null);
+
+  useEffect(() => {
+    setMarcaIndex(indiceInicial);
+  }, [indiceInicial]);
 
   useEffect(() => {
     if (!drawer) return;
@@ -86,18 +90,15 @@ export default function FichaPiloto({ card, marcaInicial, drawer = false, idadeT
         <>
           <h3>Pode aplicar hoje?</h3>
           <Linha titulo="Contraindicações" valor={marca.contraindicacoes} />
-          <Linha titulo="Triagem" valor={marca.triagem} />
           <h3>Esquema básico</h3>
           <Linha titulo="" valor={marca.esquema} />
           <h3>Aplicação</h3>
           <Linha titulo="Via e local" valor={marca.via} />
           {idadeTexto && <p className="idade-esquema"><b>Idade informada:</b> {idadeTexto}</p>}
-          <h3>Reações esperadas</h3>
-          <Linha titulo="O que observar" valor={marca.reacoes_conduta} />
-          <details>
-            <summary>Conservação e preparo</summary>
-            <Linha titulo="" valor={marca.conservacao_preparo} />
-          </details>
+          {marca.reacoes_conduta?.filter((item) => !/CONFERIR/i.test(item)).length > 0 && <>
+            <h3>Reações esperadas</h3>
+            <Linha titulo="O que observar" valor={marca.reacoes_conduta.filter((item) => !/CONFERIR/i.test(item))} />
+          </>}
         </>
       )}
       <button type="button" className="botao-recolher-ficha" onClick={() => setRecolhida((valor) => !valor)}>

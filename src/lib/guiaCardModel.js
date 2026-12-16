@@ -15,10 +15,10 @@ export const TEXTOS_GUIA = {
   VSR: ["VSR", "Vírus sincicial respiratório", "Indicada para: adultos a partir dos 18 anos com fatores de risco e idosos (a partir dos 60 anos com risco de forma grave; rotina a partir dos 70 anos). Não é indicada abaixo de 18 anos."],
 };
 export const TERMOS_GUIA = { "Tríplice viral": ["SCR"] };
-export const MARCAS_GUIA = { "Pneumocócica conjugada": "Prevenar 20® (Pfizer)" };
-export const DIFERENCIAIS_GUIA = { "Pneumocócica conjugada": "Pneumo 20 (20 tipos)" };
+export const MARCAS_GUIA = { "Pneumocócica conjugada": "Prevenar 20® (Pfizer) e Vaxneuvance® (MSD)" };
+export const DIFERENCIAIS_GUIA = { "Pneumocócica conjugada": "Cobre 15 ou 20 tipos" };
 export const BENEFICIOS_GUIA = {
-  "Pneumocócica conjugada": "Protege contra 20 tipos de pneumococo, causadores de pneumonia, meningite e infecção no sangue. Quem já recebeu Pneumo 10 pode se beneficiar de doses adicionais de Pneumo 20.",
+  "Pneumocócica conjugada": "Protege contra doenças causadas por pneumococo, como pneumonia e meningite.",
 };
 
 function criarIndice() {

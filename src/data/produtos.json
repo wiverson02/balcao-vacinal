@@ -152,10 +152,10 @@
  },
  "VSR (materna)": {
   "marcas": "Abrysvo® (Pfizer)",
-  "diferencial_sus": "Abrysvo® a partir de 24 semanas conforme bula",
+  "diferencial_sus": "Abrysvo® a partir de 28 semanas",
   "beneficio": {
    "padrao": "Indicação durante a gestação conforme idade gestacional e calendário.",
-   "gestante": "1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico."
+   "gestante": "1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. Entre 24 e 27 semanas, só a critério médico."
   }
  },
  "Nirsevimabe (VSR)": {

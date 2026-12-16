@@ -41,27 +41,31 @@ export function avisoDeLicenciamento(nome,{privado=false,grupo="padrao"}={}){
   };
 }
 
-const triagemPorVacina=(nome)=>{
+const triagemPorVacina=(nome,{grupo="padrao"}={})=>{
   const perguntas=[];
   if(["Hexavalente","Pneumocócica conjugada","Meningocócica B","Meningocócica ACWY","Influenza","Febre amarela","Tríplice viral","Varicela","Tetraviral (SCRV)","Dengue","HPV","Hepatites A e B","Hepatite A","dTpa","dTpa-VIP","Herpes-zóster recombinante","VSR","VSR (materna)","Nirsevimabe (VSR)","Febre tifoide","BCG","DTPa + VIP","Rotavírus","Covid-19","dT (dupla adulto)"].includes(nome)){
     perguntas.push("Febre ou doença aguda hoje? Febre moderada/grave ou doença aguda: adiar e reagendar (bulas).");
   }
-  if(["Hexavalente","Pneumocócica conjugada","Meningocócica B","Meningocócica ACWY","Influenza","Febre amarela","Tríplice viral","Varicela","Tetraviral (SCRV)","Dengue","HPV","Hepatites A e B","Hepatite A","dTpa","dTpa-VIP","Herpes-zóster recombinante","VSR","VSR (materna)","Nirsevimabe (VSR)","Febre tifoide","DTPa + VIP","dT (dupla adulto)"].includes(nome)){
-    perguntas.push("Usa anticoagulante ou tem problema de coagulação/plaquetas baixas? IM com cautela (bulas IM).");
-  }
-  if(nome==="Meningocócica B"){
-    perguntas.push("Bexsero® não deve ser aplicada em trombocitopenia ou distúrbio que contraindique via IM (bula).");
+  if(["Hexavalente","Pneumocócica conjugada","Meningocócica B","Meningocócica ACWY","Influenza","HPV","Hepatites A e B","Hepatite A","dTpa","dTpa-VIP","Herpes-zóster recombinante","VSR","VSR (materna)","Nirsevimabe (VSR)","Febre tifoide","DTPa + VIP","dT (dupla adulto)"].includes(nome)){
+    perguntas.push(nome==="Meningocócica B"
+      ? "Usa anticoagulante ou tem problema de coagulação? Se impedir injeção IM, avaliar se o benefício é claramente maior que o risco."
+      : "Usa anticoagulante ou tem problema de coagulação/plaquetas baixas? Aplicar IM com cautela.");
   }
   if(nome==="Influenza"){
-    perguntas.push("Alergia grave a ovo/proteína de galinha? Influvac Tetra® e Vaxigrip Tetra® são contraindicadas nessa reação; Fluarix Tetra® contém ovalbumina residual e não traz conduta na bula; CONFERIR NA SBIm/BULA.");
+    perguntas.push("Alergia grave a ovo? Avaliar a marca: Influvac Tetra® e Vaxigrip Tetra® são contraindicadas nessa reação.");
+    perguntas.push("Já teve Guillain-Barré? Avaliar benefício e risco.");
   }
   if(nome==="Febre amarela"){
     perguntas.push("Doença do timo, miastenia grave, timoma ou timectomia? Contraindicada em Stamaril® (bula).");
     perguntas.push("Alergia grave a ovo/proteína de galinha? Stamaril® é contraindicada nessa reação (bula).");
   }
-  if(nome==="Tetraviral (SCRV)"||nome==="Varicela"||nome==="Tríplice viral"){
-    perguntas.push("Alergia grave a ovo/proteína de galinha? Priorix Tetra®/ProQuad® são precaução extrema, não contraindicação. Não afirmar que todo alérgico a ovo pode tomar.");
+  if(nome==="Tetraviral (SCRV)"){
+    perguntas.push("Alergia grave a ovo? Priorix Tetra® e ProQuad® exigem precaução extrema.");
   }
+  if(grupo!=="Gestante"&&["Febre amarela","Tríplice viral","Varicela","Tetraviral (SCRV)","Dengue"].includes(nome))
+    perguntas.push(nome==="Febre amarela"
+      ? "Está grávida? Febre amarela exige avaliação de risco na gestação."
+      : "Está grávida? Vacina de vírus vivo atenuado é contraindicada na gestação.");
   if(perguntas.length) return {tipo:"triagem",titulo:"Antes de aplicar, perguntar:",conteudo:perguntas.join(" ")};
   return null;
 };
@@ -83,7 +87,7 @@ const coadministracaoPorVacina=(nome)=>{
     return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"Coadministração com influenza inativada ou Pneumocócica 23 está prevista na bula; fora dessa lista, não recomendado por falta de dados."};
   }
   if(nome==="VSR"){
-    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir de 18 anos (bulas). A prevalência da recomendação SBIm dos 18 aos 59 anos é CONFERIR NA SBIm."};
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir de 18 anos (bulas)."};
   }
   if(nome==="VSR (materna)"||nome==="dTpa"){
     return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"Respeitar 2 semanas de intervalo entre Abrysvo® e dTpa."};
@@ -92,12 +96,12 @@ const coadministracaoPorVacina=(nome)=>{
     return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"A partir de 3 anos, só reforço, dose única. Repetição em geral a cada 10 anos (bula)."};
   }
   if(nome==="Febre tifoide"){
-    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"A partir de 2 anos, dose única; revacinação em até 3 anos se o risco persistir. Via SC ou IM. Febre aguda adia (bula). Prazo/validade do CIVP: CONFERIR NA SBIm/OMS."};
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"A partir de 2 anos, dose única; revacinação em até 3 anos se o risco persistir. Via SC ou IM. Febre aguda adia (bula)."};
   }
   return null;
 };
 
 export const avisosDoCard=(nome,opcoes)=>{
-  const avisos=[avisoDeContraindicacao(nome,opcoes),triagemPorVacina(nome),coadministracaoPorVacina(nome)].filter(Boolean);
+  const avisos=[avisoDeContraindicacao(nome,opcoes),triagemPorVacina(nome,opcoes),coadministracaoPorVacina(nome)].filter(Boolean);
   return avisos;
 };

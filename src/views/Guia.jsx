@@ -11,7 +11,7 @@ import {
   TEXTOS_GUIA,
 } from "../lib/guiaCardModel";
 import {descricaoBusca,rotularCard} from "../lib/rotulosCard";
-import {FICHAS_PILOTO} from "../data/fichas_piloto";
+import {FICHAS_PILOTO, fichaPorCard} from "../data/fichas_piloto";
 
 const normalizarBusca = (texto) =>
   texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -22,14 +22,11 @@ export default function Guia() {
   const [aberta, setAberta] = useState(() => "");
   const { mapa, guias } = indiceGuiaPublico;
   const termo = normalizarBusca(consulta);
-  const termoBusca = termo === "meningite b" ? "meningococica acwy" : termo;
+  const termoBusca = termo === "meningite b" ? "meningococica b" : termo;
   const nomes = Object.keys(mapa).sort().filter((nome) => {
     const guia = guias[nome];
     const modelo = criarModeloCardGuia(nome, guia);
-    const ficha = nome === "Meningocócica ACWY" ? FICHAS_PILOTO[nome]
-      : nome === "VSR (materna)" ? FICHAS_PILOTO[nome]
-      : nome === "Gripe (Influenza)" ? FICHAS_PILOTO["Gripe (Influenza)"]
-      : null;
+    const ficha = fichaPorCard(nome);
     const camposFicha = ficha ? [
       ficha.card,
       ficha.selo,
@@ -95,6 +92,9 @@ export default function Guia() {
             const modelo = criarModeloCardGuia(nome, guias[nome]);
             const estaAberta = aberta === nome;
             const descricao = descricaoBusca(nome, guias[nome], modelo);
+            const marcaEncontrada = termo.length >= 3
+              ? fichaPorCard(nome)?.marcas.find((marca) => normalizarBusca(marca.produto).includes(termo))?.produto
+              : "";
             return (
               <div className="item-vacina" key={nome}>
                 <button
@@ -112,7 +112,7 @@ export default function Guia() {
                 </button>
                 {estaAberta && (
                   <div id={`conteudo-vacina-${nome.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}>
-                    <Card {...modelo} v={rotularCard(nome, modelo.v)} diferencialNoCorpo fichaGuia marcaInicial={marcaInicial} />
+                    <Card {...modelo} v={rotularCard(nome, modelo.v)} diferencialNoCorpo fichaGuia marcaInicial={marcaEncontrada || marcaInicial} />
                   </div>
                 )}
               </div>

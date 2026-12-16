@@ -5,6 +5,9 @@ import path from "node:path";
 import App from "./App";
 import FichaPiloto from "./components/FichaPiloto";
 import { FICHAS_PILOTO } from "./data/fichas_piloto";
+import { avisosDoCard } from "./lib/avisosCard";
+import produtos from "./data/produtos.json";
+import calendario from "./data/calendario.json";
 
 afterEach(() => {
   cleanup();
@@ -38,9 +41,9 @@ describe("fichas piloto da Rodada G", () => {
           expect(marca[campo], `${marca.produto}: ${campo}`).toBeDefined();
         }
         expect(marca.fonte.tipo).toBeTruthy();
-        expect(marca.fonte.data_aprovacao).toBeTruthy();
+        if (!ficha.resumida) expect(marca.fonte.data_aprovacao).toBeTruthy();
         expect(marca.fonte.arquivo).toMatch(/^\/bulas\/.+\.pdf$/);
-        expect(marca.fonte.url_origem).toMatch(/^https?:\/\//);
+        if (!ficha.resumida) expect(marca.fonte.url_origem).toMatch(/^https?:\/\//);
         expect(marca.fonte.data_revisao).toMatch(/^\d{4}-\d{2}-\d{2}$/);
         for (const campo of Object.keys(marca.origem)) {
           expect(marca[campo]).toBeDefined();
@@ -126,5 +129,126 @@ describe("fichas piloto da Rodada G", () => {
     fireEvent.click(screen.getByRole("button", { name: "Recolher ficha" }));
     expect(document.querySelector(".ficha-piloto").textContent).not.toContain("Pode aplicar hoje?");
     expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ })).toBeTruthy();
+  });
+
+  it("alinha o cartão e a ficha materna à recomendação e ao intervalo com dTpa", () => {
+    const cartao = calendario.privada.grupos.Gestante.find((item) => item[0] === "VSR (materna)");
+    expect(produtos.CN["VSR (materna)"].diferencial_sus).toContain("28 semanas");
+    expect(produtos.CN["VSR (materna)"].diferencial_sus).not.toContain("24 semanas");
+    expect(cartao[2]).toMatch(/28 semanas.*sem limite superior.*cada gestação/);
+    expect(cartao[2]).toMatch(/24 e 27.*critério médico/);
+    expect(cartao[2]).toContain("2 semanas");
+    expect(calendario.privada.grupos.Gestante.find((item) => item[0] === "dTpa")[2]).toContain("2 semanas");
+    render(<FichaPiloto card="VSR (materna)" />);
+    const texto = document.body.textContent;
+    expect(texto).toMatch(/28 semanas.*sem limite superior.*cada gestação/);
+    expect(texto).toMatch(/24 e 27 semanas.*critério médico/);
+    expect(texto).toMatch(/2 semanas.*dTpa/);
+    expect(texto).not.toMatch(/CONFERIR/i);
+  });
+
+  it("adapta triagem à vacina e à gestação, sem mais de quatro perguntas", () => {
+    const triagem = (nome, grupo) => avisosDoCard(nome, { grupo, privado: true }).find((aviso) => aviso.tipo === "triagem")?.conteudo || "";
+    expect(triagem("Dengue", "Adulto")).toMatch(/grávida.*vírus vivo/i);
+    expect(triagem("Dengue", "Gestante")).not.toMatch(/grávida|vírus vivo/i);
+    expect(triagem("HPV", "Adulto")).not.toMatch(/grávida|vírus vivo/i);
+    expect(triagem("Febre amarela", "Adulto")).toContain("timo");
+    expect(triagem("Influenza", "Adulto")).not.toContain("timo");
+    expect(triagem("HPV", "Adulto")).not.toContain("ovo");
+    expect(triagem("Meningocócica B", "Adulto")).toContain("benefício");
+    for (const nome of ["Febre amarela", "Influenza", "Tetraviral (SCRV)", "Dengue", "Meningocócica B"]) {
+      expect((triagem(nome, "Adulto").match(/\?/g) || []).length).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it("exibe as novas fichas completas com PDFs locais ou pendência explícita", () => {
+    const arquivos = {
+      HPV: ["gardasil-9-msd.pdf"],
+      "Herpes-zóster recombinante": ["shingrix-gsk.pdf"],
+      "Pneumocócica conjugada": ["prevenar-20-pfizer.pdf", "vaxneuvance-msd.pdf"],
+      "Meningocócica B": ["bexsero-gsk.pdf"],
+      Dengue: ["qdenga-takeda.pdf"],
+    };
+    for (const [nome, nomes] of Object.entries(arquivos)) {
+      const { unmount } = render(<FichaPiloto card={nome} />);
+      for (const [indice, arquivo] of nomes.entries()) {
+        const marca = FICHAS_PILOTO[nome].marcas[indice];
+        if (indice) fireEvent.click(screen.getByRole("tab", { name: marca.produto }));
+        const ficha = document.querySelector(".ficha-piloto");
+        expect(ficha.textContent).toContain("Esquema básico");
+        expect(ficha.textContent).toContain("Contraindicações");
+        expect(ficha.textContent).toContain("Via e local");
+        expect(ficha.textContent).toContain(marca.esquema[0]);
+        expect(ficha.textContent).toContain(marca.contraindicacoes[0]);
+        expect(ficha.textContent).toContain(marca.via);
+        expect(ficha.textContent).not.toMatch(/CONFERIR|além da bula/i);
+        const link = screen.queryByRole("link", { name: /Bula completa \(PDF\)/ });
+        if (marca.pdf_pendente || marca.fonte.pdf_pendente) {
+          expect(link).toBeNull();
+        } else {
+          expect(link.getAttribute("href")).toBe(`/bulas/${arquivo}`);
+          expect(link.getAttribute("target")).toBe("_blank");
+          expect(fs.statSync(path.resolve(process.cwd(), "public", "bulas", arquivo)).size).toBeGreaterThan(0);
+        }
+      }
+      unmount();
+    }
+  });
+
+  it.each([
+    ["HPV", ["9 a 14 anos", "6 a 12 meses", "15 anos", "0, 2 e 6 meses", "45 anos", "gestação", "Amamentando", "15 minutos"]],
+    ["Herpes-zóster recombinante", ["2 e 6 meses", "50 anos", "18 anos", "resolução do episódio", "não reinicia", "Guillain-Barré", "nunca SC", "mal-estar"]],
+    ["Pneumocócica conjugada", ["2, 4 e 6 meses", "12 meses", "50 anos", "comorbidade", "toxoide diftérico", "IM"]],
+    ["Meningocócica B", ["3 e 5 meses", "12 e 15 meses", "2 anos", "1 mês", "benefício", "nunca SC", "Febre"]],
+    ["Dengue", ["4 aos 60 anos", "3 meses", "sem dengue anterior", "imunossupressão", "amamentação", "1 mês", "Somente SC", "30 minutos"]],
+  ])("contém as orientações solicitadas na ficha %s", (nome, trechos) => {
+    render(<FichaPiloto card={nome} />);
+    for (const trecho of trechos) expect(document.querySelector(".ficha-piloto").textContent).toContain(trecho);
+  });
+
+  it("não exibe pendências nas marcas antigas", () => {
+    for (const nome of ["Meningocócica ACWY", "VSR (materna)", "Influenza"]) {
+      const { unmount } = render(<FichaPiloto card={nome} />);
+      for (const marca of FICHAS_PILOTO[nome === "Influenza" ? "Gripe (Influenza)" : nome].marcas) {
+        const aba = screen.queryByRole("tab", { name: marca.produto });
+        if (aba) fireEvent.click(aba);
+        expect(document.body.textContent).not.toMatch(/CONFERIR/i);
+      }
+      unmount();
+    }
+  });
+
+  it("não mostra pendências nem contexto PNI nos cards dos grupos privados", () => {
+    render(<App />);
+    location.hash = "privada";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    for (const grupo of ["Criança", "Adolescente", "Adulto", "Idoso", "Gestante"]) {
+      fireEvent.click(screen.getByRole("button", { name: grupo }));
+      for (const card of document.querySelectorAll("article.c")) {
+        expect(card.textContent).not.toMatch(/CONFERIR|PNI/);
+      }
+    }
+  });
+
+  it("mantém BCG ao nascer e não inclui clesrovimabe no conteúdo vacinal", () => {
+    expect(calendario.privada.crianca[0][0]).toBe("Ao nascer");
+    expect(calendario.privada.crianca[0][1].some((item) => item[0] === "BCG")).toBe(true);
+    expect(JSON.stringify(calendario)).not.toMatch(/clesrovimabe|enflonsia/i);
+    expect(JSON.stringify(FICHAS_PILOTO)).not.toMatch(/clesrovimabe|enflonsia/i);
+  });
+
+  it.each([
+    ["gardasil", "HPV"], ["shingrix", "Herpes-zóster recombinante"],
+    ["zóster", "Herpes-zóster recombinante"], ["prevenar", "Pneumocócica conjugada"],
+    ["vaxneuvance", "Pneumocócica conjugada"], ["bexsero", "Meningocócica B"],
+    ["meningite b", "Meningocócica B"], ["qdenga", "Dengue"], ["dengue", "Dengue"],
+  ])("busca %s encontra a ficha de %s", (termo, nome) => {
+    render(<App />);
+    location.hash = "guia";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    fireEvent.change(screen.getByLabelText("Buscar vacina ou doença"), { target: { value: termo } });
+    expect(document.body.textContent).toContain(nome);
+    expect(document.querySelector(".ficha-piloto")).toBeTruthy();
+    if (termo === "vaxneuvance") expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ }).getAttribute("href")).toBe("/bulas/vaxneuvance-msd.pdf");
   });
 });

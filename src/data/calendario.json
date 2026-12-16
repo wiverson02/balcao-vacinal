@@ -136,7 +136,7 @@
      [
       "Covid-19",
       "Covid-19",
-      "Só no SUS: para crianças de 6 meses a menos de 5 anos, é vacina do PNI e não é aplicada em serviços privados."
+      "Só no SUS: para crianças de 6 meses a menos de 5 anos, não é aplicada em serviços privados."
      ]
     ],
     6
@@ -310,7 +310,7 @@
      [
       "HPV",
       "Papilomavírus humano",
-      "HPV9 preferencial, 2 doses (0 e 6 meses). O PNI oferece HPV4 em dose única de 9 a 14 anos."
+      "HPV9 preferencial, 2 doses (0 e 6 meses)."
      ],
      [
       "dTpa",
@@ -383,7 +383,7 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "Não é rotina. VSR aos 18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir dos 18 anos (bulas). Prevalência da recomendação SBIm nesta faixa é CONFERIR NA SBIm.",
+     "Não é rotina. VSR aos 18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir dos 18 anos (bulas).",
      [
       {
        "tipo": "contraindicacao",
@@ -442,7 +442,7 @@
     [
      "Influenza",
      "Gripe",
-     "Dose anual. Para viajar ao Hemisfério Norte, usar formulação do Hemisfério Norte (SBIm); disponibilidade é CONFERIR NA SBIm."
+     "Dose anual. Para viajar ao Hemisfério Norte, usar formulação do Hemisfério Norte (SBIm)."
     ],
     [
      "Covid-19",
@@ -482,7 +482,7 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "Não é rotina. VSR aos 18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir dos 18 anos (bulas). Prevalência da recomendação SBIm nesta faixa é CONFERIR NA SBIm.",
+     "Não é rotina. VSR aos 18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir dos 18 anos (bulas).",
      [
       {
        "tipo": "contraindicacao",
@@ -536,7 +536,7 @@
     [
      "Covid-19",
      "Covid-19",
-     "PNI: 1 dose a cada 6 meses, com intervalo mínimo de 6 meses da anterior. Fonte: Nota Técnica nº 120/2026, de 03/11/2026."
+     "Avaliar a indicação com profissional de saúde."
     ],
     [
      "Febre amarela",
@@ -573,7 +573,7 @@
     [
      "VSR (materna)",
      "Vírus sincicial respiratório",
-     "Abrysvo®, 1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico. Respeitar 2 semanas de intervalo entre Abrysvo® e dTpa."
+     "Abrysvo®, 1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. Entre 24 e 27 semanas, só a critério médico. Respeitar 2 semanas de intervalo entre Abrysvo® e dTpa."
     ],
     [
      "Hepatite B",
@@ -583,7 +583,7 @@
     [
      "Covid-19",
      "Covid-19",
-     "PNI: 1 dose a cada gestação, com intervalo mínimo de 6 meses da dose anterior. Fontes: Instrução Normativa 2026 e Nota Técnica nº 120/2026, de 03/11/2026."
+     "Avaliar a indicação com profissional de saúde."
     ],
     [
      "Hepatite A",

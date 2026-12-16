@@ -222,8 +222,8 @@ describe("regras vacinais integradas",()=>{
     const beneficio=produtos.CN["VSR (materna)"].beneficio.gestante;
     expect(cartao[2]).toContain("sem limite superior de idade gestacional");
     expect(beneficio).toContain("sem limite superior de idade gestacional");
-    expect(cartao[2]).toContain("24 a 36 semanas");
-    expect(beneficio).toContain("24 a 36 semanas");
+    expect(cartao[2]).toContain("24 e 27 semanas, só a critério médico");
+    expect(beneficio).toContain("24 e 27 semanas, só a critério médico");
   });
   it("influenza do idoso prefere HD3V sem fixar marca",()=>{
     const influenza=cal.privada.grupos.Idoso.find(v=>v[0]==="Influenza");
