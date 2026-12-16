@@ -46,14 +46,20 @@ describe("Balcão Vacinal - regressão da simplificação",()=>{
     expect(document.querySelectorAll("article.c")).toHaveLength(1);
   });
 
-  it("usa o mesmo esquema simples do anticorpo VSR nas três telas privadas",()=>{
-    const texto="Anticorpo monoclonal contra o VSR (não é vacina), dose única IM: Nirsevimabe ou clesrovimabe: bebês abaixo de 12 meses. Nirsevimabe: 50 mg se peso abaixo de 5 kg; 100 mg se peso de 5 kg ou mais. Clesrovimabe: 105 mg, independente do peso. De 12 a menos de 24 meses, só nirsevimabe, para crianças de maior risco: 200 mg.";
-    const textoAntigo="Bebê abaixo de 12 meses ou de 12 a menos de 24 meses";
+  it("usa o esquema Beyfortus® nas três telas privadas e não exibe referências removidas",()=>{
+    const esquema="Esquema, dose única IM ao nascer:\n• Beyfortus®: menos de 5 kg, 50 mg · 5 kg ou mais, 100 mg\n• Se não tomou ao nascer, pode aplicar até antes de 1 ano\n• De 1 ano até quase 2 anos, maior risco: 200 mg";
+    const referenciasRemovidas=["clesro"+"vimabe","En"+"flonsia"];
     const conferirCard=()=>{
       const card=[...document.querySelectorAll("article.c")].find((item)=>item.querySelector(".card-heading b")?.textContent==="Anticorpo VSR (nirsevimabe)");
       expect(card).toBeTruthy();
-      expect(card.textContent).toContain(texto);
-      expect(card.textContent).not.toContain(textoAntigo);
+      expect(card.querySelector(".card-heading small").textContent).toBe("Bronquiolite no bebê");
+      expect(card.querySelector(":scope > p").textContent).toBe(esquema);
+      expect(card.querySelector(".card-diferencial")).toBeNull();
+      expect(card.querySelector(".beneficio").textContent).toBe("💡 Por que recomendar: Ajuda a proteger o bebê contra doença grave causada pelo VSR.");
+      expect(card.textContent).not.toMatch(/anticorpo monoclonal|não é vacina/i);
+      for(const referencia of referenciasRemovidas) {
+        expect(document.body.textContent.toLowerCase()).not.toContain(referencia.toLowerCase());
+      }
     };
 
     render(<App/>);

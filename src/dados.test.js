@@ -103,7 +103,8 @@ describe("produtos.json: dados comerciais da rede",()=>{
   it("cada produto (CN) tem marca, diferencial e benefício preenchidos",()=>{
     Object.entries(produtos.CN).forEach(([n,p])=>{
       expect(texto(p.marcas),`CN "${n}": marcas vazio`).toBe(true);
-      expect(texto(p.diferencial_sus),`CN "${n}": diferencial_sus vazio ou com espaço sobrando`).toBe(true);
+      if(n==="Nirsevimabe (VSR)")expect(texto(p.diferencial_sus),`CN "${n}": não deve acrescentar diferencial ao card simplificado`).toBe(false);
+      else expect(texto(p.diferencial_sus),`CN "${n}": diferencial_sus vazio ou com espaço sobrando`).toBe(true);
       if(typeof p.beneficio==="string")expect(texto(p.beneficio),`CN "${n}": benefício vazio ou com espaço sobrando`).toBe(true);
       else{
         expect(p.beneficio&&typeof p.beneficio==="object"&&!Array.isArray(p.beneficio),`CN "${n}": benefício inválido`).toBe(true);
@@ -121,6 +122,7 @@ describe("produtos.json: dados comerciais da rede",()=>{
       "Criança|BCG":{campos:["marcas","diferencial","benefício"],motivo:"A própria entrada informa que BCG é aplicada somente no SUS."},
       "Criança|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"A marca e os dados comerciais da vacina monovalente neonatal aguardam confirmação documental."},
       "Criança|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada informa que a vacinação infantil é exclusiva do PNI."},
+      "Criança|Nirsevimabe (VSR)":{campos:["diferencial"],motivo:"A apresentação aprovada usa somente o esquema e o benefício simples, sem bloco diferencial."},
       "Adolescente|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas nas fontes cadastradas."},
       "Adulto|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas nas fontes cadastradas."},
       "Idoso|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada identifica a dose como exclusiva do SUS."},
@@ -134,6 +136,7 @@ describe("produtos.json: dados comerciais da rede",()=>{
       "Guia|BCG":{campos:["marcas","diferencial","benefício"],motivo:"O Guia reproduz a entrada SUS-only de BCG, não uma oferta privada."},
       "Guia|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"O Guia não deve afirmar marca ou benefício comercial neonatal sem confirmação documental."},
       "Guia|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas para este card no Guia."},
+      "Guia|Nirsevimabe (VSR)":{campos:["diferencial"],motivo:"A apresentação aprovada usa somente o esquema e o benefício simples, sem bloco diferencial."},
     };
     const vistos=new Set();
     const conferir=(grupo,nome,marca,diferencial,beneficio)=>{
