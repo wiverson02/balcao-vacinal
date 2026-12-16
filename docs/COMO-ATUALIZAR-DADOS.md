@@ -2,7 +2,7 @@
 
 Todos os dados ficam em `src/data/`. Não é preciso mexer em código para atualizá-los.
 
-> **Com o painel (`docs/PAINEL.md`) em uso:** vacinas, faixas, blocos adicionais, fontes e fichas aprovadas do Guia são editadas no painel e chegam aos JSONs por `npm run publicar`. Editar os campos `crianca` e `grupos` de `calendario.json`, `fontes.json` ou `guia_vacinas.json` à mão passa a valer só se o banco também for alterado, porque a próxima publicação pode sobrescrevê-los. `produtos.json` permanece como fallback legado; `intervalos.json`, `materiais.json` e os textos de resgate continuam manuais.
+> **Publicação pelo painel desativada:** `npm run publicar` aborta para não sobrescrever o `calendario.json` versionado. Os dados clínicos são mantidos diretamente nos arquivos versionados.
 
 ## Antes de começar
 1. Trabalhe na branch `develop`, nunca direto na `main`.
@@ -12,8 +12,8 @@ Todos os dados ficam em `src/data/`. Não é preciso mexer em código para atual
 
 | O que mudou | Arquivo | Formato |
 |---|---|---|
-| Vacina, esquema, faixa de idade ou bloco adicional | Painel | O bloco extra tem tipo, título e conteúdo; o calendário público o recebe no quarto elemento opcional da tupla |
-| Ficha clínica/comercial do Guia | Painel | Aprove apenas após revisão e vínculo de uma fonte; `npm run publicar` gera `guia_vacinas.json` |
+| Vacina, esquema, faixa de idade ou bloco adicional | `calendario.json` | O bloco extra tem tipo, título e conteúdo; o calendário público o recebe no quarto elemento opcional da tupla |
+| Ficha clínica/comercial do Guia | `guia_vacinas.json` | Revise o conteúdo e vincule uma fonte |
 | Nome comercial legado ou fallback | `produtos.json` | a chave é o nome da vacina exatamente como está no calendário |
 | Intervalo mínimo entre doses | `intervalos.json` | `["Nome (rotina)", quantidade, "texto", "dias" ou "meses"]`; separe intervalo de rotina de intervalo mínimo/atraso no nome; o 5º item, opcional, é um alerta (ex.: idade-limite) |
 | Links dos PDFs oficiais | `materiais.json` | `["url", "título", "descrição"]` |
@@ -26,6 +26,8 @@ Todos os dados ficam em `src/data/`. Não é preciso mexer em código para atual
 4. Atualize `atualizadoEm` em `meta.json` para a data da alteração. É essa data que aparece no rodapé do app.
 
 ## Conferir e publicar
+> `npm run publicar` está desativado para não sobrescrever o `calendario.json` versionado.
+
 1. `npm test` precisa passar. Os testes de `src/dados.test.js` apontam a vacina ou a faixa com problema.
 2. `git add` apenas dos arquivos alterados, commit e `git push` na `develop`.
 3. Abra o preview da Vercel e confira no celular: Início, Calendário, Caderneta e o rodapé.
@@ -40,6 +42,6 @@ Todos os dados ficam em `src/data/`. Não é preciso mexer em código para atual
 
 ## Pendências conhecidas
 - `intervalos.json` e `produtos.json` (fichas `FI`) ainda não têm fonte declarada em `meta.json`.
-- As bulas (`bula_*.pdf`), as cartilhas, o ebook de administração e o treinamento em imunização, que estão em `fontes/`, ainda não foram identificados nem registrados em `fontes.json`.
+- Algumas bulas (`bula_*.pdf`) já estão identificadas em `fontes.json`; as demais, as cartilhas, o ebook de administração e o treinamento em imunização ainda precisam ser identificados e registrados.
 - O resumo do SUS cita a nota técnica do Espírito Santo, que não está registrada em `fontes.json`.
 - Nenhum item ainda aponta para página do PDF; hoje a fonte é por seção.

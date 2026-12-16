@@ -1,10 +1,13 @@
-// Publicar: lê o banco do painel e atualiza os JSONs de src/data (só itens aprovados). Depois roda os testes.
-import fs from "node:fs";
-import path from "node:path";
-import { execFileSync, execSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
-import { conectar } from "./entrar.js";
-import { publicarDoBanco, substituirArquivosAtomico } from "./lib/banco.js";
+console.error("Publicação desativada para não sobrescrever o calendario.json versionado.");
+process.exit(1);
+
+// Caminho legado preservado, mas inacessível enquanto a publicação estiver desativada.
+const { default: fs } = await import("node:fs");
+const { default: path } = await import("node:path");
+const { execFileSync, execSync } = await import("node:child_process");
+const { fileURLToPath } = await import("node:url");
+const { conectar } = await import("./entrar.js");
+const { publicarDoBanco, substituirArquivosAtomico } = await import("./lib/banco.js");
 
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.join(raiz, "src", "data");

@@ -9,7 +9,7 @@ export default function Intervalos(){
       <select value={k} onChange={x=>setK(+x.target.value)}>{R.map((r,i)=><option key={i} value={i}>{r[0]} ({r[2]})</option>)}</select> <input type="date" value={d} onChange={x=>setD(x.target.value)}/><div className="res">{out}</div>
       {R[k][4]&&<div className="warn" role="note"><b>Atenção:</b> {R[k][4]}</div>}</div>
     <div className="box"><b>Coadministração</b><p>Vacinas inativadas podem ser aplicadas no mesmo dia ou com qualquer intervalo entre elas. Duas vacinas de vírus vivos atenuados injetáveis devem ser aplicadas no mesmo dia ou com intervalo mínimo de 30 dias.</p></div>
-    <div className="box"><b>Atraso e esquemas de resgate (SBIm criança 2026/27)</b><p className="muted">O PDF da SBIm não traz idade mínima nem intervalo mínimo para todas as vacinas, como hexavalente, VIP e pneumocócica na série primária. Para essas, consulte a bula e o manual do PNI.</p>
+    <div className="box"><b>Atraso e esquemas de resgate (SBIm criança 2026/27)</b><p className="muted">Planeje a recuperação o quanto antes, respeitando os intervalos mínimos, os limites de idade e as particularidades de cada produto. Consulte a nota técnica SBIm de 11/03/2026, a bula e o manual do PNI; quando a fonte não esclarecer a conduta, confirme antes de aplicá-la.</p>
       {Object.entries(cal.privada.resgateCrianca).map(([n,t])=><p key={n}><b>{n}:</b> {t}</p>)}</div>
     <div className="box"><b>Intervalos de referência</b><table><tbody>{R.map((r,i)=><tr key={i}><td>{r[0]}</td><td>{r[2]}{r[4]&&<small className="muted"><br/>{r[4]}</small>}</td></tr>)}</tbody></table></div></>);
 }

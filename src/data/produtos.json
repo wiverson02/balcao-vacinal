@@ -23,7 +23,7 @@
  },
  "Meningocócica B": {
   "marcas": "Bexsero® (GSK)",
-  "diferencial_sus": "Exclusiva Rede Privada",
+  "diferencial_sus": "Proteção contra meningococo B",
   "beneficio": {
    "padrao": "Indicação conforme idade e risco epidemiológico.",
    "crianca": "Proteção contra meningite e sepse por meningococo B. Esquema conforme idade.",
@@ -57,8 +57,8 @@
  },
  "Herpes-zóster recombinante": {
   "marcas": "Shingrix® (GSK)",
-  "diferencial_sus": "Exclusiva Rede Privada",
-  "beneficio": "Eficácia superior a 90% para evitar a reativação do vírus (cobreiro) e a neuralgia (dor crônica nos nervos), indicada a partir dos 50 anos."
+  "diferencial_sus": "Vacina recombinante",
+  "beneficio": "Proteção contra herpes-zóster e neuralgia pós-herpética; indicada na rotina a partir dos 50 anos e também a partir dos 18 anos para pessoas imunocomprometidas ou com risco aumentado."
  },
  "Influenza": {
   "marcas": "Influvac Tetra® (Abbott), Fluarix Tetra® (GSK) e Vaxigrip Tetra® (Sanofi)",
@@ -79,7 +79,7 @@
  },
  "Tríplice viral": {
   "marcas": "M-M-R II® (MSD)",
-  "diferencial_sus": "Rede Privada",
+  "diferencial_sus": "M-M-R II®",
   "beneficio": {
    "padrao": "Indicação e esquema variam conforme o histórico vacinal e a situação epidemiológica.",
    "crianca": "Proteção contra sarampo, caxumba e rubéola. O esquema inclui doses aos 12 e 15 meses; em surto ou exposição domiciliar, seguir as orientações do calendário.",
@@ -140,7 +140,7 @@
  },
  "VSR": {
   "marcas": "Arexvy® (GSK) e Abrysvo® (Pfizer)",
-  "diferencial_sus": "Exclusiva Rede Privada",
+  "diferencial_sus": "Vacina contra VSR para adultos",
   "beneficio": {
    "padrao": "A indicação depende do grupo e dos fatores de risco previstos no calendário.",
    "adolescente": "Não é rotina. Indicada a partir dos 18 anos para doença cardiovascular ou respiratória crônica clinicamente relevante, com prioridade para insuficiência cardíaca, doença coronariana, DPOC, asma moderada/grave e imunodeficiência moderada/grave, especialmente em pessoas frágeis, acamadas ou institucionalizadas. Diabetes, doença hepática crônica, obesidade, condições neurológicas e outras comorbidades de risco: a critério médico. Dose única (Arexvy® ou Abrysvo®).",
@@ -150,7 +150,7 @@
  },
  "VSR (materna)": {
   "marcas": "Abrysvo® (Pfizer)",
-  "diferencial_sus": "Exclusiva Rede Privada",
+  "diferencial_sus": "Abrysvo® a partir de 24 semanas conforme bula",
   "beneficio": {
    "padrao": "Indicação durante a gestação conforme idade gestacional e calendário.",
    "gestante": "1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico."
@@ -158,12 +158,12 @@
  },
  "Nirsevimabe (VSR)": {
   "marcas": "Beyfortus® (Sanofi)",
-  "diferencial_sus": "Rede privada e PNI para grupos elegíveis",
+  "diferencial_sus": "Anticorpos monoclonais preventivos",
   "beneficio": "Anticorpo monoclonal preventivo contra VSR; elegibilidade, dose e momento variam conforme idade, vacinação materna, prematuridade e comorbidades."
  },
  "Febre tifoide": {
   "marcas": "Typhim Vi® (Sanofi)",
-  "diferencial_sus": "Exclusiva Rede Privada",
+  "diferencial_sus": "Vacina para viajantes",
   "beneficio": "Proteção fundamental transmitida por água e alimentos para quem viaja para áreas endêmicas."
  }
  },

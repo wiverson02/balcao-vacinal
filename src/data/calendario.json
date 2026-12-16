@@ -17,7 +17,7 @@
      [
       "Nirsevimabe (VSR)",
       "Vírus sincicial respiratório",
-      "Dose única até 11 meses se a mãe não foi vacinada, é imunossuprimida ou o parto ocorreu menos de 14 dias após a vacinação materna; também para prematuros (<37 semanas) até antes dos 12 meses. Com comorbidade elegível, Nirsevimabe até antes dos 24 meses. No PNI: prematuros (<37 semanas) até 5 meses e 29 dias e crianças com comorbidades elegíveis até antes dos 24 meses, de fevereiro a agosto. Em 12-23 meses, a dose é 200 mg (2 doses de 100 mg). Confirme elegibilidade e dose com o pediatra."
+      "SBIm/rede privada: nirsevimabe ou clesrovimabe abaixo de 12 meses quando a mãe não foi vacinada, é imunossuprimida ou o parto ocorreu antes de 14 dias da vacinação materna; também em prematuros abaixo de 37 semanas e crianças de maior risco. De 12 a menos de 24 meses, somente nirsevimabe. Nirsevimabe abaixo de 12 meses: 50 mg IM se peso menor que 5 kg; 100 mg IM se 5 kg ou mais. De 12 a 23 meses: 200 mg IM (duas aplicações de 100 mg). Clesrovimabe: dose única de 105 mg IM abaixo de 12 meses, independentemente do peso. Prematuro abaixo de 12 meses cuja primeira dose foi há mais de 6 meses: considerar nova dose em decisão compartilhada. Crianças a termo sem fatores de risco abaixo de 12 meses e crianças sem fatores de risco de 12 a menos de 24 meses: decisão compartilhada entre família e pediatra conforme risco individual e epidemiológico. ANS: cobertura do nirsevimabe para prematuros com menos de 37 semanas até 11 meses e 29 dias e para menores de 2 anos com comorbidades elegíveis. PNI: prematuros até 36 semanas e 6 dias de gestação, até 5 meses e 29 dias de idade, em qualquer época; menores de 24 meses com comorbidades elegíveis, de fevereiro a agosto."
      ]
     ],
     0
@@ -507,17 +507,22 @@
     [
      "dTpa",
      "Difteria, tétano e coqueluche",
-     "Rotina: reforço com dTpa a cada 10 anos. Incompleto: 1 dose de dTpa e dT até somar 3 doses."
+     "Rotina: reforço com dTpa a cada 10 anos. Incompleto: 1 dose de dTpa e dT até somar 3 doses. Sem histórico: 1 dose de dTpa e 2 doses de dT (0-2-4 a 8 meses)."
     ],
     [
-     "Hepatites A e B",
-     "Hepatites A e B",
-     "Só em não vacinados: A+B combinada, 3 doses (0-1-6). A hepatite B isolada é só do SUS; a hepatite A isolada, só após sorologia, exposição ou surto."
+     "Hepatite A",
+     "Hepatite A",
+     "Após sorologia, exposição ou surto: 2 doses (0-6 meses). A vacina combinada A+B pode ser considerada conforme o histórico."
+    ],
+    [
+     "Hepatite B",
+     "Hepatite B",
+     "Em não vacinados: 3 doses (0-1-6). A vacina isolada é disponibilizada no SUS; a combinada A+B pode ser considerada conforme o histórico."
     ],
     [
      "Covid-19",
      "Covid-19",
-     "Só no SUS: 1 dose a cada 6 meses. Não é aplicada em serviços privados."
+     "PNI: 1 dose a cada 6 meses, com intervalo mínimo de 6 meses da anterior. Fonte: Nota Técnica nº 120/2026, de 03/11/2026."
     ],
     [
      "Febre amarela",
@@ -564,7 +569,7 @@
     [
      "Covid-19",
      "Covid-19",
-     "Só no SUS: dose única a cada gestação. Não é aplicada em serviços privados."
+     "PNI: 1 dose a cada gestação, com intervalo mínimo de 6 meses da dose anterior. Fontes: Instrução Normativa 2026 e Nota Técnica nº 120/2026, de 03/11/2026."
     ],
     [
      "Hepatite A",
@@ -641,12 +646,34 @@
     ]
    ]
   },
+  "prematuro": [
+   [
+    "Idade cronológica",
+    "Vacinar pela idade cronológica: aos 2 meses, rotavírus, DTPa, Hib, VIP e pneumocócica; aos 3 meses, meningocócicas. Preferir vacinas acelulares. Rotavírus é contraindicado no ambiente hospitalar. Calendário SBIm prematuro 2026/27: primeiro ano de vida; comorbidades exigem avaliação nos calendários de pacientes especiais."
+   ],
+   [
+    "Hepatite B",
+    "Primeira dose nas primeiras 12 horas de vida. Para peso ao nascer inferior a 2.000 g ou idade gestacional menor que 33 semanas, são obrigatórias 4 doses: ao nascer, 2, 4 e 6 meses."
+   ],
+   [
+    "BCG",
+    "Adiar até atingir pelo menos 2.000 g; avaliar condições clínicas."
+   ],
+   [
+    "Meningocócica B",
+    "Preferencialmente separar da pneumocócica e das vacinas com componente pertussis. A SBIm aconselha paracetamol profilático nas primeiras 24 horas após a vacinação; orientar com o médico."
+   ],
+   [
+    "Contactantes",
+    "Atualizar a vacinação de quem convive com o prematuro, incluindo coqueluche, influenza, varicela, tríplice viral e covid-19."
+   ]
+  ],
   "resgateCrianca": {
    "Hepatite B": "Esquema 0, 1 e 6 meses (4 doses se usar combinada com hepatite B). Mãe HBsAg positiva: aplicar também HBIG até 7 dias após o parto.",
    "Rotavírus": "Em atraso: 1ª dose até 11 meses e 29 dias e última até 23 meses e 29 dias (uso off label, SBIm; a bula do RotaTeq® licencia de 6 a 32 semanas, com a 1ª dose até 12 semanas). Intervalo mínimo de 30 dias entre doses. Se alguma dose for pentavalente ou desconhecida, aplicar 3 doses.",
-   "Pneumocócica conjugada": "Esquema 3+1 para quem inicia até os 6 meses, respeitando a bula para a idade de início. Quem tomou Pneumo 10 se beneficia de doses adicionais de Pneumo 20 ou Pneumo 15. Saudável com VPC13 completa não precisa revacinar.",
-   "Meningocócica ACWY": "Quem tomou MenC: intervalo mínimo de 1 mês da última dose. Seguir o esquema do fabricante para a idade de início. 2º reforço aos 5-6 anos ou 5 anos após a última dose.",
-   "Meningocócica B": "A partir de 2 meses. De 12 a 23 meses: 2 doses com 2 meses de intervalo e reforço (ver comentário 9 do PDF). A partir de 24 meses: 2 doses com intervalo mínimo de 1 a 2 meses.",
+   "Pneumocócica conjugada": "Prevenar 20®, não vacinados: início de 7 a menos de 12 meses, 2 doses com intervalo mínimo de 4 semanas e reforço no 2º ano; de 12 a menos de 24 meses, 2 doses com intervalo mínimo de 8 semanas; de 2 a menos de 5 anos, dose única. De 15 meses a menos de 18 anos, previamente vacinados: 1 dose, com intervalo mínimo de 8 semanas da vacina pneumocócica conjugada anterior. Vaxneuvance®: CONFERIR na bula profissional; não usar automaticamente o esquema da Prevenar 20®. Quem iniciou até os 6 meses segue o esquema correspondente à vacina e ao histórico. Saudável com VPC13 completa não precisa revacinar, conforme SBIm.",
+   "Meningocócica ACWY": "Menveo®, início de 2 a 6 meses: 3 doses primárias com intervalo mínimo de 2 meses e uma 4ª no 2º ano; sem risco de sorogrupo A ou comorbidade, pode-se usar 2 doses primárias com intervalo mínimo de 2 meses e uma 3ª no 2º ano; com risco, 4 doses. Início de 7 a 23 meses, em não vacinados: 2 doses com intervalo mínimo de 2 meses, a 2ª no 2º ano de vida; a partir de 2 anos, dose única. Nimenrix®: CONFERIR NA BULA o esquema próprio. Quem tomou MenC: intervalo mínimo de 1 mês da última dose. A SBIm recomenda 2º reforço aos 5-6 anos ou 5 anos após a última dose.",
+   "Meningocócica B": "Bexsero®: início de 2 a 5 meses, 3 doses primárias com mínimo de 1 mês entre elas ou 2 doses com mínimo de 2 meses; reforço entre 12 e 15 meses de idade, pelo menos 6 meses após a primária. Início de 6 a 11 meses: 2 doses com mínimo de 2 meses e reforço no 2º ano de vida, ao menos 2 meses após a primária. Início de 12 a 23 meses: 2 doses com mínimo de 2 meses e reforço 12 a 23 meses após o esquema primário. A partir de 24 meses: 2 doses com mínimo de 1 mês; necessidade de reforço não estabelecida.",
    "Influenza": "Primovacinação em menores de 9 anos: 2 doses com 30 dias de intervalo. Depois, dose única anual.",
    "Febre amarela": "Doses aos 9 meses e aos 4 anos. Se a 1ª foi a partir dos 5 anos, o PNI considera dose única e a SBIm recomenda nova dose 10 anos depois. Em menores de 2 anos, 30 dias de intervalo da tríplice viral.",
    "Hepatite A": "2 doses (0-6 meses). A partir de 12 meses, quem não tomou hepatite B no 1º ano pode usar a combinada A+B formulação adulto, em 2 doses (0-6 meses).",
@@ -654,7 +681,8 @@
    "Varicela": "Vacinada é quem recebeu 2 doses após 1 ano de idade, com 3 meses de intervalo. Em surto ou exposição domiciliar: 1ª dose a partir de 9 meses e mais 2 doses após 1 ano.",
    "Tetraviral (SCRV)": "A SBIm prefere a tetraviral (SCRV) para a 2ª dose de tríplice viral e varicela, a partir de 15 meses, com 3 meses de intervalo da dose anterior.",
    "HPV": "Não vacinados: 2 doses de HPV9 (0-6 meses). 1 dose de HPV4: 2 doses de HPV9 (0–6 meses), respeitando 6 meses da 1ª dose de HPV4 (SBIm). HPV2 ou HPV4 completo: 2 doses de HPV9 após 1 ano da última dose.",
-   "DTPa + VIP": "Inclua o reforço de Hib aos 15–18 meses, conforme o histórico: vacina combinada DTPa-VIP-Hib ou DTPa-VIP + Hib. Não há Hib de rotina em crianças saudáveis a partir dos 5 anos.",
+   "Hexavalente": "Infanrix Hexa®: intervalo mínimo de 1 mês entre as doses primárias; reforço pelo menos 6 meses após a última dose da primária. Consulte a bula da vacina utilizada.",
+   "DTPa + VIP": "Infanrix Penta®: intervalo mínimo de 1 mês entre as doses primárias e reforço pelo menos 6 meses após a primária; não recomendada acima de 5 anos. Inclua o reforço de Hib aos 15–18 meses, conforme o histórico: vacina combinada DTPa-VIP-Hib ou DTPa-VIP + Hib. Não há Hib de rotina em crianças saudáveis a partir dos 5 anos.",
    "dTpa-VIP": "Reforço indicado entre 4 e 6 anos (Refortrix IPV®). O reforço seguinte será com dTpa (Refortrix®) 5 anos depois, entre 9 e 11 anos.",
    "Dengue": "A partir de 4 anos, 2 doses (0-3 meses), sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes.",
    "Nirsevimabe (VSR)": "Menores de 12 meses: 50 mg IM se peso abaixo de 5 kg; 100 mg se 5 kg ou mais. De 12 a 23 meses com risco: 200 mg (2 doses de 100 mg)."
@@ -801,7 +829,7 @@
     ],
     [
      "VSR",
-     "Abrysvo®, 1 dose IM a partir de 28 semanas, sem limite superior de idade gestacional, em gestantes de qualquer idade e a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico. Pode ser coadministrada com as outras vacinas de rotina. A alternativa é o nirsevimabe no bebê."
+     "Abrysvo®, 1 dose IM a partir de 28 semanas, sem limite superior de idade gestacional, em gestantes de qualquer idade e a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico. Pode ser coadministrada com as outras vacinas de rotina. O uso de nirsevimabe ou clesrovimabe no bebê depende dos critérios da SBIm e do PNI."
     ],
     [
      "Febre amarela",
@@ -832,6 +860,11 @@
       "Hepatite B",
       "Hepatite B",
       "1ª dose."
+     ],
+     [
+      "Nirsevimabe (VSR)",
+      "Vírus sincicial respiratório",
+      "PNI: prematuros nascidos até 36 semanas e 6 dias de gestação, até 5 meses e 29 dias de idade, em qualquer época do ano; crianças menores de 24 meses com comorbidades elegíveis, de fevereiro a agosto. A dose e a elegibilidade devem ser avaliadas pelo serviço de saúde."
      ]
     ],
     0
@@ -926,7 +959,7 @@
      [
       "Covid-19 (Pfizer pediátrica)",
       "Formas graves da covid-19",
-      "1ª dose."
+      "1ª dose. PNI: esquema Pfizer aos 6, 7 e 9 meses. Fontes: Instrução Normativa 2026 e Nota Técnica nº 120/2026, de 03/11/2026."
      ],
      [
       "Influenza trivalente",
@@ -1088,7 +1121,7 @@
     [
      "Dengue",
      "Dengue (sorotipos 1, 2, 3 e 4)",
-     "2 doses, dos 10 aos 14 anos."
+     "Qdenga®: 2 doses (0-3 meses), dos 10 aos 14 anos. Butantan-DV: estratégia temporariamente descontinuada desde 08/06/2026, sem retomada informada."
     ],
     [
      "Meningocócica ACWY",
@@ -1114,6 +1147,11 @@
      "Febre amarela",
      "Febre amarela",
      "Dose única."
+    ],
+    [
+     "Covid-19",
+     "Formas graves da covid-19",
+     "PNI: grupos especiais a partir de 5 anos, em geral dose anual; imunocomprometidos, a cada 6 meses. População de 5 a 59 anos sem nenhuma dose: vacinação recomendada. Fonte: Nota Técnica nº 120/2026, de 03/11/2026."
     ]
    ],
    "Jovem": [
@@ -1143,11 +1181,6 @@
      "Somente para trabalhadores da saúde."
     ],
     [
-     "Dengue (Butantan)",
-     "Dengue",
-     "Somente para trabalhadores da Atenção Primária à Saúde, conforme a estratégia vigente do PNI."
-    ],
-    [
      "Varicela",
      "Catapora",
      "Somente para indígenas e trabalhadores da saúde sem histórico da doença."
@@ -1161,6 +1194,11 @@
      "HPV quadrivalente",
      "HPV",
      "Somente para grupos prioritários, conforme o PNI."
+    ],
+    [
+     "Covid-19",
+     "Formas graves da covid-19",
+     "PNI: grupos especiais, em geral dose anual; imunocomprometidos, a cada 6 meses. População de 5 a 59 anos sem nenhuma dose: vacinação recomendada. Fonte: Nota Técnica nº 120/2026, de 03/11/2026."
     ]
    ],
    "Adulto": [
@@ -1193,6 +1231,11 @@
      "Varicela",
      "Catapora",
      "2 doses, somente indígenas e trabalhadores de saúde sem histórico da doença."
+    ],
+    [
+     "Covid-19",
+     "Formas graves da covid-19",
+     "PNI: grupos especiais, em geral dose anual; imunocomprometidos, a cada 6 meses. População de 5 a 59 anos sem nenhuma dose: vacinação recomendada. Fonte: Nota Técnica nº 120/2026, de 03/11/2026."
     ]
    ],
    "Idoso": [
@@ -1204,7 +1247,7 @@
     [
      "Covid-19",
      "Formas graves da covid-19",
-     "1 dose semestral."
+     "1 dose a cada 6 meses, com intervalo mínimo de 6 meses da dose anterior. Fonte: Nota Técnica PNI nº 120/2026, de 03/11/2026."
     ],
     [
      "Hepatite B",
@@ -1256,7 +1299,7 @@
     [
      "Covid-19",
      "Formas graves da covid-19",
-     "1 dose a cada gestação."
+     "1 dose a cada gestação, com intervalo mínimo de 6 meses da dose anterior. Fontes: Instrução Normativa 2026 e Nota Técnica nº 120/2026, de 03/11/2026."
     ],
     [
      "dTpa",

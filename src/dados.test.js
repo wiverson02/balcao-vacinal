@@ -77,7 +77,7 @@ describe("calendario.json: vacinas (nome, protege contra, esquema)",()=>{
     expect(Object.keys(cal.sus.grupos)).toEqual(["Adolescente","Jovem","Adulto","Idoso","Gestante"]);
     expect(cal.sus.grupos.Jovem.map(v=>v[0])).toEqual([
       "Hepatite B","dT (dupla adulto)","Febre amarela","Tríplice viral (SCR)","dTpa",
-      "Dengue (Butantan)","Varicela","Pneumocócica 23-valente","HPV quadrivalente",
+      "Varicela","Pneumocócica 23-valente","HPV quadrivalente","Covid-19",
     ]);
     expect(cal.sus.grupos.Jovem.some(v=>v[0]==="Meningocócica ACWY"||v[0]==="Dengue")).toBe(false);
   });
@@ -124,6 +124,7 @@ describe("produtos.json: dados comerciais da rede",()=>{
       "Adolescente|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas nas fontes cadastradas."},
       "Adulto|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"Não há marca nem indicação de oferta privada confirmadas nas fontes cadastradas."},
       "Idoso|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada identifica a dose como exclusiva do SUS."},
+      "Idoso|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"A vacina monovalente consta no SUS; a combinada é descrita separadamente."},
       "Gestante|Hepatite B":{campos:["marcas","diferencial","benefício"],motivo:"A dose isolada é exclusiva do SUS; a opção privada A+B aparece em card próprio."},
       "Gestante|Covid-19":{campos:["marcas","diferencial","benefício"],motivo:"A entrada informa que a vacinação é exclusiva do SUS."},
       "Gestante|Tríplice viral":{campos:["marcas","diferencial","benefício"],motivo:"Card de vacina contraindicada na gestação: sem oferta comercial a destacar."},
@@ -245,7 +246,7 @@ describe("fontes.json: registro dos documentos",()=>{
 describe("meta.json: data dos dados e fonte de cada seção",()=>{
   const ids=new Set(fontes.map(f=>f.id));
   const secoesDoCalendario=()=>{
-    const r=["privada.crianca","sus.crianca","privada.resgateCrianca"];
+    const r=["privada.crianca","privada.prematuro","sus.crianca","privada.resgateCrianca"];
     for(const m of ["privada","sus"])Object.keys(cal[m].grupos).forEach(g=>r.push(`${m}.grupos.${g}`));
     Object.keys(cal.privada.resgateGrupos).forEach(g=>r.push(`privada.resgateGrupos.${g}`));
     return r;

@@ -11,7 +11,7 @@ export const TEXTOS_GUIA = {
   "Pneumocócica conjugada": ["Pneumocócica conjugada", "Doenças pneumocócicas", "Indicada para: crianças conforme o calendário; adultos a partir dos 50 anos (rotina) e adultos menores de 50 com comorbidade de risco; gestantes com risco de doença pneumocócica invasiva."],
   Dengue: ["Dengue", "Dengue (4 sorotipos)", "Qdenga®: 2 doses (0-3 meses), licenciada dos 4 aos 60 anos. Contraindicada para imunodeprimidos, gestantes e lactantes."],
   "Tríplice viral": ["Tríplice viral", "Sarampo, caxumba e rubéola", "Para suscetíveis acima de 1 ano: 2 doses, com intervalo mínimo de 1 mês, conforme histórico. A partir dos 60 anos, não é de rotina; pode ser considerada em situações de risco, a critério médico. Contraindicada durante a gestação e em imunodeprimidos."],
-  "Nirsevimabe (VSR)": ["Nirsevimabe (VSR)", "Proteção contra formas graves da infecção pelo VSR", "SBIm: dose única até 11 meses para recém-nascidos de mães não vacinadas, imunossuprimidas ou vacinadas há menos de 14 dias no parto, e para prematuros (<37 semanas). Com comorbidade elegível, Nirsevimabe até antes dos 24 meses. PNI: prematuros (<37 semanas) até 5 meses e 29 dias e crianças com comorbidades elegíveis até antes dos 24 meses, de fevereiro a agosto. Em 12-23 meses, a dose é 200 mg (2 doses de 100 mg)."],
+  "Nirsevimabe (VSR)": calendario.privada.crianca[0][1].find((item)=>item[0]==="Nirsevimabe (VSR)"),
   VSR: ["VSR", "Vírus sincicial respiratório", "Indicada para: adultos a partir dos 18 anos com fatores de risco e idosos (a partir dos 60 anos com risco de forma grave; rotina a partir dos 70 anos). Não é indicada abaixo de 18 anos."],
 };
 export const TERMOS_GUIA = { "Tríplice viral": ["SCR"] };

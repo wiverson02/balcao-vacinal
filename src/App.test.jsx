@@ -1,6 +1,7 @@
 window.scrollTo=()=>{};
-import {render,screen,fireEvent,cleanup} from "@testing-library/react";import {describe,it,expect,afterEach} from "vitest";import App from "./App";
+import {render,screen,fireEvent,cleanup,act} from "@testing-library/react";import {describe,it,expect,afterEach,vi} from "vitest";import App from "./App";
 import Card from "./components/Card";
+import ResgateHPV from "./components/ResgateHPV";
 import calendario from "./data/calendario.json";import produtos from "./data/produtos.json";import {resolverBeneficio} from "./lib";
 afterEach(()=>{cleanup();location.hash=""});
 const go=h=>{location.hash=h;fireEvent(window,new HashChangeEvent("hashchange"))};
@@ -49,13 +50,13 @@ describe("Balcão Vacinal",()=>{
   it("alternar para SUS tira as etiquetas Pague Menos",()=>{render(<App/>);idade(0,2);expect(document.querySelectorAll(".pill").length).toBeGreaterThan(0);fireEvent.click(screen.getByRole("button",{name:"SUS"}));expect(document.querySelectorAll(".pill").length).toBe(0);expect(txt()).toContain("Pentavalente")});
   it("calendário privado: mostra atrasos e orientações especiais por grupo",()=>{render(<App/>);go("#privada");for(const g of ["Adolescente","Adulto","Idoso"]){fireEvent.click(screen.getByRole("button",{name:g}));expect(txt()).toContain("Atraso e esquemas incompletos")}fireEvent.click(screen.getByRole("button",{name:"Gestante"}));expect(txt()).toContain("Orientações especiais e esquemas de resgate")});
   it("calendário SUS tem a aba Jovem sem alterar os grupos privados",()=>{render(<App/>);go("#sus");expect(screen.getByRole("button",{name:"Jovem"})).toBeTruthy();go("#privada");expect(screen.queryByRole("button",{name:"Jovem"})).toBeNull()});
-  it("SUS separa Jovem de Adulto dos 20 aos 24 anos; rede privada mantém Adulto aos 20",()=>{render(<App/>);idade(20,0);expect(document.querySelector(".res").textContent).toBe("20 anos · Adulto");fireEvent.click(screen.getByRole("button",{name:"SUS"}));expect(document.querySelector(".res").textContent).toBe("20 anos · Jovem");for(const nome of ["Hepatite B","dT (dupla adulto)","Febre amarela","Tríplice viral (SCR)","dTpa","Dengue (Butantan)","Varicela","Pneumocócica 23-valente","HPV quadrivalente"])expect(txt()).toContain(nome);expect(txt()).not.toContain("Meningocócica ACWY");expect(txt()).not.toContain("Dengue (sorotipos 1, 2, 3 e 4)");idade(24,11);expect(document.querySelector(".res").textContent).toContain("Jovem");idade(25,0);expect(document.querySelector(".res").textContent).toContain("Adulto")});
+  it("SUS separa Jovem de Adulto dos 20 aos 24 anos; rede privada mantém Adulto aos 20",()=>{render(<App/>);idade(20,0);expect(document.querySelector(".res").textContent).toBe("20 anos · Adulto");fireEvent.click(screen.getByRole("button",{name:"SUS"}));expect(document.querySelector(".res").textContent).toBe("20 anos · Jovem");for(const nome of ["Hepatite B","dT (dupla adulto)","Febre amarela","Tríplice viral (SCR)","dTpa","Covid-19","Varicela","Pneumocócica 23-valente","HPV quadrivalente"])expect(txt()).toContain(nome);expect(txt()).not.toContain("Dengue (Butantan)");expect(txt()).not.toContain("Meningocócica ACWY");expect(txt()).not.toContain("Dengue (sorotipos 1, 2, 3 e 4)");idade(24,11);expect(document.querySelector(".res").textContent).toContain("Jovem");idade(25,0);expect(document.querySelector(".res").textContent).toContain("Adulto")});
   it("calendário SUS e privado abrem todas as faixas da criança",()=>{for(const h of ["#privada","#sus"]){render(<App/>);go(h);for(const b of document.querySelectorAll(".tabs button")){fireEvent.click(b);expect(document.querySelectorAll("article.c").length).toBeGreaterThan(0)}cleanup()}});
   it("dTpa-VIP aparece na faixa de 4-6 anos em Início, calendário, Guia, Intervalos e Caderneta",()=>{render(<App/>);idade(4,0);expect(txt()).toContain("dTpa-VIP");expect(txt()).toContain("Refortrix IPV® (GSK)");go("#privada");fireEvent.click(screen.getByRole("button",{name:"4-6 anos"}));expect(txt()).toContain("dTpa-VIP");fireEvent.click(screen.getByRole("button",{name:"15 meses"}));expect(txt()).toContain("DTPa + VIP");fireEvent.click(screen.getByRole("button",{name:"4-6 anos"}));go("#guia");fireEvent.change(screen.getByPlaceholderText(/Buscar vacina/),{target:{value:"dTpa-VIP"}});expect(txt()).toContain("dTpa-VIP");go("#intervalos");expect(txt()).toContain("dTpa-VIP:");go("#caderneta");idade(4,0);expect(txt()).toContain("dTpa-VIP")});
   it("resgates de adolescente, adulto e idoso usam o título dTpa",()=>{render(<App/>);go("#privada");for(const g of ["Adolescente","Adulto","Idoso"]){fireEvent.click(screen.getByRole("button",{name:g}));expect(txt()).toContain("dTpa:");expect(txt()).not.toContain("dTpa / dT")}});
   it("Nirsevimabe aparece ao nascer na tela inicial, Rede privada e Guia, mas não na Caderneta",()=>{render(<App/>);idade(0,0);expect(txt()).toContain("Anticorpo VSR (nirsevimabe)");go("#privada");expect(txt()).toContain("Anticorpo VSR (nirsevimabe)");expect(txt()).toContain("BCG");expect(txt()).toContain("Hepatite B");go("#guia");expect(txt()).toContain("Anticorpo VSR (nirsevimabe)");go("#caderneta");idade(0,0);expect(txt()).not.toContain("Anticorpo VSR (nirsevimabe)");expect(txt()).toContain("Pendentes: 1")});
   it("Início mostra o nirsevimabe só na faixa Ao nascer, na Particular e no SUS",()=>{render(<App/>);const meses=[2,4,6,12,15,18,23];idade(0,0);expect(document.querySelector(".res").textContent).toContain("faixa Ao nascer");expect(txt()).toContain("Anticorpo VSR (nirsevimabe)");for(const m of meses){idade(Math.floor(m/12),m%12);expect(txt()).not.toContain("Anticorpo VSR (nirsevimabe)")}fireEvent.click(screen.getByRole("button",{name:"SUS"}));idade(0,0);expect(txt()).toContain("Nirsevimabe (VSR)");for(const m of meses){idade(Math.floor(m/12),m%12);expect(txt()).not.toContain("Nirsevimabe (VSR)")}});
-  it("indicação de nirsevimabe informa os critérios SBIm e PNI",()=>{render(<App/>);idade(0,0);const nirsevimabe=[...document.querySelectorAll("article.c")].find(x=>x.querySelector(".card-heading b")?.textContent==="Anticorpo VSR (nirsevimabe)");expect(nirsevimabe.textContent).toContain("a mãe não foi vacinada, é imunossuprimida ou o parto ocorreu menos de 14 dias");expect(nirsevimabe.textContent).toContain("prematuros (<37 semanas) até antes dos 12 meses");expect(nirsevimabe.textContent).toContain("comorbidades elegíveis até antes dos 24 meses, de fevereiro a agosto");expect(nirsevimabe.textContent).toContain("Em 12-23 meses, a dose é 200 mg");go("#guia");const guia=[...document.querySelectorAll("article.c")].find(x=>x.querySelector(".card-heading b")?.textContent==="Anticorpo VSR (nirsevimabe)");expect(guia.querySelector(".card-diferencial").textContent).toContain("PNI para grupos elegíveis");expect(guia.textContent).toContain("mães não vacinadas, imunossuprimidas")});
+  it("indicação de nirsevimabe e clesrovimabe informa os critérios SBIm e PNI",()=>{render(<App/>);idade(0,0);const nirsevimabe=cartao("Anticorpo VSR (nirsevimabe)");for(const trecho of ["SBIm/rede privada","Clesrovimabe: dose única de 105 mg","50 mg IM se peso menor que 5 kg","100 mg IM se 5 kg ou mais","há mais de 6 meses","PNI: prematuros","de fevereiro a agosto"])expect(nirsevimabe.textContent).toContain(trecho);go("#guia");expect(cartao("Anticorpo VSR (nirsevimabe)").textContent).toContain("Clesrovimabe: dose única de 105 mg")});
   it("guia busca e febre tifoide aparece",()=>{render(<App/>);go("#guia");fireEvent.change(screen.getByPlaceholderText(/Buscar vacina/),{target:{value:"tifoide"}});expect(txt()).toContain("Typhim")});
   it("guia busca marca, fabricante, diferencial, benefício, público-alvo e sigla SCR",()=>{render(<App/>);go("#guia");const busca=screen.getByPlaceholderText(/Buscar vacina/),cards=()=>[...document.querySelectorAll("article.c")].map(x=>x.textContent).join(" ");fireEvent.change(busca,{target:{value:"QDENGA®"}});expect(cards()).toContain("Qdenga®");expect(cards()).toContain("Dengue");fireEvent.change(busca,{target:{value:"TAKEDA"}});expect(cards()).toContain("Qdenga®");fireEvent.change(busca,{target:{value:"Hexavalente acelular"}});expect(cards()).toContain("Hexavalente (6 em 1)");fireEvent.change(busca,{target:{value:"menos picadas"}});expect(cards()).toContain("Hexavalente (6 em 1)");fireEvent.change(busca,{target:{value:"Hexavalente (6 em 1)"}});expect(cards()).toContain("Hexaxim®");fireEvent.change(busca,{target:{value:"adolescentes e adultos, conforme bula"}});expect(cards()).toContain("Refortrix IPV® (GSK)");fireEvent.change(busca,{target:{value:"tifóide"}});expect(cards()).toContain("Typhim Vi®");fireEvent.change(busca,{target:{value:"Viajantes"}});expect(cards()).toContain("Typhim Vi®");fireEvent.change(busca,{target:{value:"SCR"}});expect(cards()).toContain("Tríplice viral");expect(cards()).toContain("Tetraviral")});
   it("Guia encontra VSR e herpes-zóster com benefícios em objeto",()=>{render(<App/>);go("#guia");const busca=screen.getByPlaceholderText(/Buscar vacina/),cards=()=>[...document.querySelectorAll("article.c")].map(x=>x.textContent).join(" ");fireEvent.change(busca,{target:{value:"vsr"}});expect(cards()).toContain("Abrysvo®");fireEvent.change(busca,{target:{value:"zoster"}});expect(cards()).toContain("Shingrix®")});
@@ -123,7 +124,7 @@ describe("Balcão Vacinal",()=>{
           unmount();
         }
       }
-      for(const nome of ["Tríplice viral","Tríplice viral (SCR)","Varicela","Tetraviral (SCRV)","Febre amarela","Dengue","Dengue (Butantan)","HPV","HPV quadrivalente"])expect(vistos[nome],nome).toBeGreaterThan(0);
+      for(const nome of ["Tríplice viral","Tríplice viral (SCR)","Varicela","Tetraviral (SCRV)","Febre amarela","Dengue","HPV","HPV quadrivalente"])expect(vistos[nome],nome).toBeGreaterThan(0);
     });
     it("contraindicações usam a redação conferida: dengue sem recorte de idade do bebê, febre amarela só com avaliação de risco e esperas para engravidar das bulas",()=>{
       const bloco=(nome,props={})=>{const {container,unmount}=render(<Card privado grupo="Adulto" v={[nome,"",""]} {...props}/>);const t=container.querySelector(".extra-contraindicacao")?.textContent??"";unmount();return t};
@@ -242,6 +243,40 @@ describe("Balcão Vacinal",()=>{
       expect(hepatiteA.textContent).not.toMatch(/sem risco|inativada/);
       expect(txt()).toContain("na gestação, só se estritamente necessário, após avaliação de risco (bula Vaqta®)");
     });
+  });
+  it("resgate infantil distingue esquemas por fabricante e idade de início",()=>{
+    render(<App/>);go("#intervalos");
+    for(const trecho of ["Prevenar 20®","7 a menos de 12 meses","12 a menos de 24 meses","mínimo de 8 semanas","15 meses a menos de 18 anos","Vaxneuvance®: CONFERIR","Menveo®","7 a 23 meses","Nimenrix®: CONFERIR NA BULA","12 a 23 meses após o esquema primário","necessidade de reforço não estabelecida","Infanrix Hexa®","Infanrix Penta®"])expect(txt()).toContain(trecho);
+  });
+  it("prematuro e pacientes especiais aparecem com as orientações pertinentes",()=>{
+    render(<App/>);go("#privada");fireEvent.click(screen.getByRole("button",{name:"Prematuro"}));
+    for(const trecho of ["idade cronológica","inferior a 2.000 g","menor que 33 semanas","obrigatórias 4 doses","ao nascer, 2, 4 e 6 meses","paracetamol profilático","Contactantes"])expect(txt()).toContain(trecho);
+    for(const grupo of ["Adulto","Idoso","Gestante"]){
+      fireEvent.click(screen.getByRole("button",{name:grupo}));
+      const aviso=screen.getByRole("region",{name:"Pacientes especiais e imunossuprimidos"});
+      expect(aviso.textContent).toContain("Não aplicar vacina viva sem avaliação médica");
+      expect(aviso.textContent).toContain("Atraso além de 6 meses: CONFERIR");
+      expect(aviso.textContent).toContain("HPV em imunossuprimidos de 9 a 45 anos");
+    }
+    fireEvent.click(screen.getByRole("button",{name:"Idoso"}));expect(cartao("dTpa (reforço)").textContent).toContain("Sem histórico: 1 dose de dTpa e 2 doses de dT (0-2-4 a 8 meses)");
+  });
+  it("card SUS ao nascer usa a recomendação do PNI e não a da rede privada",()=>{
+    render(<App/>);go("#sus");const card=cartao("Nirsevimabe (VSR)");
+    expect(card.textContent).toContain("36 semanas e 6 dias");expect(card.textContent).toContain("5 meses e 29 dias");expect(card.textContent).toContain("de fevereiro a agosto");expect(card.textContent).not.toContain("Clesrovimabe");
+  });
+  it("selos não atribuem exclusividade à VSR materna ou à tríplice viral",()=>{
+    render(<App/>);go("#privada");fireEvent.click(screen.getByRole("button",{name:"Gestante"}));
+    expect(cartao("VSR (gestante)").textContent).not.toContain("Exclusiva Rede Privada");
+    fireEvent.click(screen.getByRole("button",{name:"Adulto"}));const card=cartao("Tríplice viral");expect(card.textContent).not.toContain("Rede Privada");expect(card.textContent).toContain("M-M-R II®");
+  });
+  it("resgate HPV expira à meia-noite de 1º de janeiro e respeita a idade",()=>{
+    vi.useFakeTimers();vi.setSystemTime(new Date(2026,11,31,23,59,59));
+    try{
+      const {rerender,unmount}=render(<ResgateHPV idadeMeses={179}/>);expect(screen.queryByText("Resgate HPV no SUS")).toBeNull();
+      rerender(<ResgateHPV idadeMeses={180}/>);expect(screen.getByText("Resgate HPV no SUS")).toBeTruthy();expect(txt()).toContain("31/12/2026");
+      rerender(<ResgateHPV idadeMeses={240}/>);expect(screen.queryByText("Resgate HPV no SUS")).toBeNull();
+      rerender(<ResgateHPV idadeMeses={239}/>);act(()=>vi.advanceTimersByTime(1000));expect(screen.queryByText("Resgate HPV no SUS")).toBeNull();unmount();
+    }finally{vi.useRealTimers()}
   });
   it("não há preços no app",()=>{render(<App/>);expect(txt()).not.toMatch(/R\$/)});
 });

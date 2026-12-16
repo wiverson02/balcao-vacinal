@@ -123,7 +123,7 @@ describe("formato dos arquivos gerados", () => {
 });
 
 describe("semear e publicar (ida e volta)", () => {
-  it("semear copia tudo para o banco e publicar devolve exatamente os mesmos arquivos", async () => {
+  it("o caminho legado preserva o calendário, mas perde fontes adicionais do meta", async () => {
     const banco = bancoFalso();
     const r = await semearBanco(banco, dir);
     expect(r.blocos).toBe(15 + 12 + 4 + 5);
@@ -132,8 +132,12 @@ describe("semear e publicar (ida e volta)", () => {
     const antes = ["calendario.json", "fontes.json", "guia_vacinas.json", "meta.json"].map((n) => ler(dir, n));
     const pub = await publicarDoBanco(banco, dir, "2030-01-01");
     expect(pub.ok).toBe(true);
-    expect(pub.mudou).toEqual({ calendario: false, fontes: false, meta: false, guia_vacinas: false });
-    expect(["calendario.json", "fontes.json", "guia_vacinas.json", "meta.json"].map((n) => ler(dir, n))).toEqual(antes);
+    expect(pub.mudou).toEqual({ calendario: false, fontes: false, meta: true, guia_vacinas: false });
+    expect(["calendario.json", "fontes.json", "guia_vacinas.json"].map((n) => ler(dir, n))).toEqual(antes.slice(0, 3));
+    const metaAntes = JSON.parse(antes[3]);
+    const metaDepois = JSON.parse(ler(dir, "meta.json"));
+    expect(metaAntes.secoes["sus.crianca"].length).toBeGreaterThan(1);
+    expect(metaDepois.secoes["sus.crianca"]).toEqual([metaAntes.secoes["sus.crianca"][0]]);
   });
 
   it("semear se recusa a rodar com o banco já preenchido", async () => {

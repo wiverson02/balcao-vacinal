@@ -1,5 +1,5 @@
 // Avisos clínicos que acompanham o card de certas vacinas em qualquer tela (Início, calendários, Guia).
-// Ficam no código, e não no calendario.json, para sobreviverem ao `npm run publicar`.
+// Ficam no código para acompanhar o card nas diferentes telas.
 const IMUNODEPRIMIDOS="Em imunodeprimidos, o uso exige avaliação médica.";
 const GESTANTES="Contraindicada em gestantes.";
 
@@ -41,4 +41,16 @@ export function avisoDeLicenciamento(nome,{privado=false,grupo="padrao"}={}){
   };
 }
 
-export const avisosDoCard=(nome,opcoes)=>[avisoDeContraindicacao(nome,opcoes),avisoDeLicenciamento(nome,opcoes)].filter(Boolean);
+export function contextoPNI(nome,{privado=false,grupo="padrao"}={}){
+  if(!privado||grupo==="Gestante"&&nome==="HPV")return null;
+  const notas={
+    "Meningocócica ACWY":"PNI: ACWY para adolescentes de 11 a 14 anos.",
+    Dengue:"PNI: Qdenga® de 10 a 14 anos, 2 doses (0-3 meses).",
+    "Pneumocócica conjugada":"PNI: VPC20 a partir de 85 anos conforme histórico; de 60 a 84 anos, estratégia especial para acamados ou institucionalizados e pessoas com condições clínicas elegíveis na RIE.",
+    HPV:"PNI: dose única aos 9-14 anos; grupos prioritários incluem usuários de PrEP a partir de 15 anos, pessoas em situação de violência sexual, papilomatose respiratória recorrente a partir dos 2 anos e mulheres tratadas por excisão de lesões cervicais de alto grau, sem limite de idade para este último grupo. Consulte os critérios vigentes.",
+    dTpa:"PNI: também indicada para profissionais de saúde e puérperas, conforme critérios do programa.",
+  };
+  return notas[nome]?{tipo:"nota",titulo:"Contexto PNI",conteudo:notas[nome]}:null;
+}
+
+export const avisosDoCard=(nome,opcoes)=>[avisoDeContraindicacao(nome,opcoes),avisoDeLicenciamento(nome,opcoes),contextoPNI(nome,opcoes)].filter(Boolean);
