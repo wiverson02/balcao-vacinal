@@ -6,8 +6,8 @@ export default function Caderneta(){
   const [a,setA]=useState(""),[e,setE]=useState(""),[n,setN]=useState(""),[sus,setSus]=useState(false),[ck,setCk]=useState({});
   const m=idadeMeses(a,e,n),adolescenteSus=sus&&m!==null&&m>=120,track=adolescenteSus?"adolescente":"crianca";
   const F=adolescenteSus?[["Adolescente",cal.sus.grupos.Adolescente,120]]:(sus?cal.sus:cal.privada).crianca;
-  const T=adolescenteSus?[120]:sus?TS:TP,RES=cal.privada.resgateCrianca,maxMeses=sus?239:131;
-  const soSus=v=>!sus&&/^Só no SUS/.test(v[2]),rs=nm=>!sus&&RES[nm]?<small> — {RES[nm]}</small>:null;
+  const T=adolescenteSus?[120]:sus?TS:TP,maxMeses=sus?239:131;
+  const soSus=v=>!sus&&/^Só no SUS/.test(v[2]);
   const key=(i,j)=>`${sus}${track}${i}_${j}`,isNirsevimabe=v=>v[0]==="Nirsevimabe (VSR)";
   const influenzaAnual=(v,i)=>T[i]>=9&&/^Influenza/.test(v[0]);
   const repetida=(v,i)=>F.slice(0,i).some(b=>b[1].some(x=>x[0]===v[0]&&x[2]===v[2])),oculto=(v,i)=>isNirsevimabe(v)||influenzaAnual(v,i)||repetida(v,i);
@@ -25,8 +25,8 @@ export default function Caderneta(){
     <div className="chips" style={{margin:0}}><button className={sus?"":"on"} onClick={()=>setSus(false)}>Particular</button><button className={sus?"on":""} onClick={()=>setSus(true)}>SUS</button></div></div>
     {m!==null&&!ok&&<div id="idade-error" className="warn error" role="alert">{mensagemLimite} Para maiores, use a consulta por idade na tela inicial.</div>}
     {ok&&<><div className="box"><b>{pend.length?`Pendentes: ${pend.length}`:"Nenhuma dose pendente para a idade"}</b>
-      <ul className="pd">{pend.map(([b,v],i)=><li key={i}><b>{v[0]}</b> ({b}){rs(v[0])}</li>)}</ul>
+      <ul className="pd">{pend.map(([b,v],i)=><li key={i}><b>{v[0]}</b> ({b})</li>)}</ul>
       {enc.length>0&&<p className="muted">Só no SUS, encaminhar à UBS: {enc.join(", ")}.</p>}{prox&&<p className="muted">Próxima faixa: {prox}.</p>}
-      <div className="warn">Esquema atrasado não se reinicia: continue de onde parou, respeitando os intervalos mínimos. A influenza é anual e deve ser conferida pela data da última dose.</div></div>
-      {F.map((b,i)=>m>=T[i]&&b[1].some(v=>!oculto(v,i))&&<div key={i}><h3>{b[0]}</h3>{b[1].map((v,j)=>oculto(v,i)?null:<label className="ck" key={j}><input type="checkbox" checked={!!ck[key(i,j)]} disabled={soSus(v)} onChange={x=>setCk({...ck,[key(i,j)]:x.target.checked})}/><span><b>{v[0]}</b><small>{v[2]}</small>{rs(v[0])}</span></label>)}</div>)}</>}</>);
+    </div>
+      {F.map((b,i)=>m>=T[i]&&b[1].some(v=>!oculto(v,i))&&<div key={i}><h3>{b[0]}</h3>{b[1].map((v,j)=>oculto(v,i)?null:<label className="ck" key={j}><input type="checkbox" checked={!!ck[key(i,j)]} disabled={soSus(v)} onChange={x=>setCk({...ck,[key(i,j)]:x.target.checked})}/><span><b>{v[0]}</b><small>{v[2]}</small></span></label>)}</div>)}</>}</>);
 }

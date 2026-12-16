@@ -33,7 +33,7 @@ export default function Card({v,privado,produtoKey,marcas,diferencial_sus,benefi
   const textoMarcas=marcas??camposCard.marcas??dadosGuia?.nome_comercial??c?.marcas;
   const textoDiferencial=diferencial_sus??camposCard.diferencial_sus??dadosGuia?.diferenciais_clinicos?.join("; ")??c?.diferencial_sus;
   const textoBeneficio=resolverBeneficio(grupo,beneficio,camposCard.beneficio,dadosGuia?.beneficio,c?.beneficio);
-  const blocos=[...(extras??dadosGuia?.extras??v[3]??[]),...(semAvisos?[]:avisosDoCard(k,{privado:Boolean(privado),grupo})),...(privado&&c?.notaRecuperacao?[{tipo:"nota",titulo:"Atraso da 2ª dose",conteudo:c.notaRecuperacao}]:[])];
+  const blocos=[...(extras??dadosGuia?.extras??v[3]??[]),...(semAvisos?[]:avisosDoCard(k,{privado:Boolean(privado),grupo}))];
   const ficha=fichaPorCard(k);
   const fecharDrawer=()=>{setDrawerAberta(false);requestAnimationFrame(()=>botaoFicha.current?.focus())};
   const abrirDrawer=()=>setDrawerAberta(true);

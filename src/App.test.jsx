@@ -1,9 +1,24 @@
 import {afterEach,describe,it,expect} from "vitest";
 import {cleanup,fireEvent,render,screen} from "@testing-library/react";
 import App from "./App";
+import Intervalos from "./views/Intervalos";
 
 afterEach(()=>{cleanup();location.hash="";sessionStorage.clear()});
 const go=h=>{location.hash=h;fireEvent(window,new HashChangeEvent("hashchange"))};
+const conferirSemBlocosResgate=()=>{
+  const texto=document.body.textContent;
+  for(const trecho of [
+    "Atraso e esquemas de resgate",
+    "Atraso e esquemas incompletos",
+    "Orientações especiais e esquemas de resgate",
+    "Resgate HPV no SUS",
+    "Nimenrix® (Pfizer), bula profissional, Tabela 18",
+    "Vaxneuvance® (MSD), SBIm — NT de recuperação de esquemas em atraso",
+    "Atrasou a 2ª dose além de 6 meses?",
+    "Esquema atrasado não se reinicia",
+    "Prevenar 20®, não vacinados: início de 7 a menos de 12 meses",
+  ]) expect(texto).not.toContain(trecho);
+};
 
 describe("Balcão Vacinal - regressão da simplificação",()=>{
   it("mostra apenas as abas de navegação disponíveis",()=>{
@@ -44,6 +59,52 @@ describe("Balcão Vacinal - regressão da simplificação",()=>{
     fireEvent.change(screen.getByPlaceholderText(/Buscar vacina ou doença/),{target:{value:"nimenrix"}});
     expect(document.body.textContent).toContain("Meningocócica ACWY");
     expect(document.querySelectorAll("article.c")).toHaveLength(1);
+  });
+
+  it("oculta os blocos de resgate nas telas e mantém os cartões normais",()=>{
+    render(<App/>);
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"0"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    expect(document.querySelectorAll("article.c").length).toBeGreaterThan(0);
+    conferirSemBlocosResgate();
+
+    go("#privada");
+    fireEvent.click(screen.getByRole("button",{name:"Adulto"}));
+    expect(document.querySelectorAll("article.c").length).toBeGreaterThan(0);
+    conferirSemBlocosResgate();
+    fireEvent.click(screen.getByRole("button",{name:"Gestante"}));
+    expect(document.querySelectorAll("article.c").length).toBeGreaterThan(0);
+    conferirSemBlocosResgate();
+
+    go("#sus");
+    fireEvent.click(screen.getByRole("button",{name:"Adolescente"}));
+    expect(document.querySelectorAll("article.c").length).toBeGreaterThan(0);
+    conferirSemBlocosResgate();
+
+    go("#inicio");
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"16"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    fireEvent.click(screen.getByRole("button",{name:"SUS"}));
+    expect(document.querySelectorAll("article.c").length).toBeGreaterThan(0);
+    conferirSemBlocosResgate();
+
+    go("#guia");
+    fireEvent.change(screen.getByPlaceholderText(/Buscar vacina ou doença/),{target:{value:"nimenrix"}});
+    expect(document.querySelectorAll("article.c").length).toBeGreaterThan(0);
+    conferirSemBlocosResgate();
+
+    go("#caderneta");
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"1"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    expect(document.querySelectorAll(".ck").length).toBeGreaterThan(0);
+    conferirSemBlocosResgate();
+  });
+
+  it("mantém o calculador de intervalos sem o bloco de resgate",()=>{
+    render(<Intervalos/>);
+    expect(screen.getByText("Coadministração")).toBeTruthy();
+    expect(screen.getByText("Intervalos de referência")).toBeTruthy();
+    conferirSemBlocosResgate();
   });
 
   it("reordena recomendações de saúde sem remover cards e restaura a ordem ao desmarcar",()=>{
@@ -94,13 +155,14 @@ describe("Balcão Vacinal - regressão da simplificação",()=>{
     expect(pneumo.textContent).toContain("Recomendada para diabetes");
   });
 
-  it("mostra a orientação de recuperação da segunda dose no card de herpes-zóster",()=>{
+  it("mantém o card normal de herpes-zóster e oculta a nota arquivada de recuperação",()=>{
     render(<App/>);
     fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"55"}});
     fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
     const card=[...document.querySelectorAll("article.c")].find((item)=>item.querySelector(".card-heading b")?.textContent==="Herpes-zóster");
-    expect(card.textContent).toContain("Atrasou a 2ª dose além de 6 meses? Não reinicie");
-    expect(card.textContent).toContain("A bula prevê a 2ª dose entre 2 e 6 meses");
+    expect(card).toBeTruthy();
+    expect(card.textContent).toContain("Rotina a partir de 50 anos: 2 doses com 2 meses de intervalo.");
+    expect(card.textContent).not.toContain("Atrasou a 2ª dose além de 6 meses?");
   });
 
   it("mantém o recolhimento da ficha como botão e o PDF como link",()=>{
