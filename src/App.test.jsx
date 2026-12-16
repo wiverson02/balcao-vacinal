@@ -46,12 +46,26 @@ describe("Balcão Vacinal - regressão da simplificação",()=>{
     expect(document.querySelectorAll("article.c")).toHaveLength(1);
   });
 
-  it("nirsevimabe da rede privada usa o resumo simples por peso",()=>{
+  it("usa o mesmo esquema simples do anticorpo VSR nas três telas privadas",()=>{
+    const texto="Anticorpo monoclonal contra o VSR (não é vacina), dose única IM: Nirsevimabe ou clesrovimabe: bebês abaixo de 12 meses. Nirsevimabe: 50 mg se peso abaixo de 5 kg; 100 mg se peso de 5 kg ou mais. Clesrovimabe: 105 mg, independente do peso. De 12 a menos de 24 meses, só nirsevimabe, para crianças de maior risco: 200 mg.";
+    const textoAntigo="Bebê abaixo de 12 meses ou de 12 a menos de 24 meses";
+    const conferirCard=()=>{
+      const card=[...document.querySelectorAll("article.c")].find((item)=>item.querySelector(".card-heading b")?.textContent==="Anticorpo VSR (nirsevimabe)");
+      expect(card).toBeTruthy();
+      expect(card.textContent).toContain(texto);
+      expect(card.textContent).not.toContain(textoAntigo);
+    };
+
     render(<App/>);
     fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"0"}});
     fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
-    expect(document.body.textContent).toContain("Anticorpo monoclonal, não é vacina");
-    expect(document.body.textContent).toContain("50 mg");
-    expect(document.body.textContent).toContain("100 mg");
+    conferirCard();
+
+    go("#privada");
+    conferirCard();
+
+    go("#guia");
+    fireEvent.change(screen.getByPlaceholderText(/Buscar vacina ou doença/),{target:{value:"nirsevimabe"}});
+    conferirCard();
   });
 });
