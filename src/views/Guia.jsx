@@ -59,12 +59,10 @@ export default function Guia() {
   });
   useEffect(() => {
     if (!marcaInicial) return;
-    const ficha = Object.entries(FICHAS_PILOTO).find(([, dados]) =>
-      dados.marcas.some((marca) => marca.produto === marcaInicial)
+    const ficha = Object.entries(FICHAS_PILOTO).find(([nome, dados]) =>
+      nomes.includes(nome) && dados.marcas.some((marca) => marca.produto === marcaInicial)
     );
-    if (ficha && nomes.includes(ficha[0].replace("Gripe (Influenza)", "Gripe (Influenza)"))) {
-      setAberta(ficha[0] === "Gripe (Influenza)" ? "Gripe (Influenza)" : ficha[0]);
-    }
+    if (ficha) setAberta(ficha[0]);
   }, [marcaInicial, nomes.join("|")]);
   useEffect(() => {
     if (!consulta) {

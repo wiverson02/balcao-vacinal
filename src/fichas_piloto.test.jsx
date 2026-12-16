@@ -251,4 +251,71 @@ describe("fichas piloto da Rodada G", () => {
     expect(document.querySelector(".ficha-piloto")).toBeTruthy();
     if (termo === "vaxneuvance") expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ }).getAttribute("href")).toBe("/bulas/vaxneuvance-msd.pdf");
   });
+
+  it.each([
+    ["Febre amarela", "Stamaril®", "stamaril-sanofi.pdf", ["9 meses", "4 anos", "10 dias", "menos de 6 meses", "ovo", "imunodeprimido", "timo", "miastenia", "timectomia", "látex", "60 anos", "gestante", "amamentando", "avaliação médica", "SC ou IM", "coagulação", "2 a 8 °C", "logo após preparar"]],
+    ["Nirsevimabe (VSR)", "Beyfortus®", "beyfortus-sanofi.pdf", ["ao nascer", "menos de 5 kg, 50 mg", "5 kg ou mais, 100 mg", "antes de 1 ano", "quase 2 anos", "maior risco: 200 mg", "Alergia grave a componente", "IM na coxa", "mesma visita", "local diferente", "2 a 8 °C", "não congelar", "8 horas", "não volta para a geladeira"]],
+    ["Hexavalente", "Hexaxim®", "hexaxim-sanofi.pdf", ["2, 4 e 6 meses", "15 meses", "6 semanas", "Alergia grave", "encefalopatia até 7 dias", "pertussis", "fenilalanina", "fenilcetonúria", "IM", "2 a 8 °C", "não congelar"]],
+    ["Hexavalente", "Infanrix Hexa®", "infanrix-hexa-gsk.pdf", ["2, 4 e 6 meses", "15 meses", "2 meses", "Alergia grave", "encefalopatia até 7 dias", "pertussis", "IM", "2 a 8 °C", "não congelar", "após preparar, aplicar logo"]],
+    ["VSR", "Arexvy®", "arexvy-gsk.pdf", ["Dose única IM no braço", "15 minutos", "18 anos", "gestante", "lactante", "Guillain-Barré", "2 a 8 °C", "até 4 horas"]],
+    ["VSR", "Abrysvo®", "abrysvo-pfizer.pdf", ["Dose única IM no braço", "15 minutos", "18 a 59 anos", "alto risco", "60 anos", "mesma vacina da gestante", "Guillain-Barré", "2 a 8 °C", "até 4 horas"]],
+  ])("exibe conteúdo e PDF da ficha %s, marca %s", (nome, produto, arquivo, trechos) => {
+    render(<FichaPiloto card={nome} />);
+    const marca = FICHAS_PILOTO[nome].marcas.find((item) => item.produto === produto);
+    if (FICHAS_PILOTO[nome].marcas.length > 1) {
+      expect(document.querySelector(".ficha-selo").textContent).toContain("muda por marca");
+      fireEvent.click(screen.getByRole("tab", { name: produto }));
+    }
+    const texto = document.querySelector(".ficha-piloto").textContent;
+    for (const trecho of trechos) expect(texto).toContain(trecho);
+    expect(texto).not.toMatch(/CONFERIR|clesrovimabe|enflonsia|além da bula/i);
+    const link = screen.queryByRole("link", { name: /Bula completa \(PDF\)/ });
+    if (marca.pdf_pendente || marca.fonte.pdf_pendente) {
+      expect(link).toBeNull();
+    } else {
+      expect(link.getAttribute("href")).toBe(`/bulas/${arquivo}`);
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(fs.statSync(path.resolve(process.cwd(), "public", "bulas", arquivo)).size).toBeGreaterThan(0);
+    }
+  });
+
+  it.each([
+    ["Hexavalente", "Hexaxim®", "Infanrix Hexa®", "fenilcetonúria", "após preparar, aplicar logo", "/bulas/infanrix-hexa-gsk.pdf"],
+    ["VSR", "Arexvy®", "Abrysvo®", "gestante nem lactante", "só com alto risco", "/bulas/abrysvo-pfizer.pdf"],
+  ])("troca ficha e PDF entre as marcas de %s", (nome, primeira, segunda, textoPrimeira, textoSegunda, pdf) => {
+    render(<FichaPiloto card={nome} />);
+    expect(document.querySelector(".ficha-piloto").textContent).toContain(textoPrimeira);
+    fireEvent.click(screen.getByRole("tab", { name: segunda }));
+    expect(screen.getByRole("tab", { name: primeira }).getAttribute("aria-selected")).toBe("false");
+    expect(screen.getByRole("tab", { name: segunda }).getAttribute("aria-selected")).toBe("true");
+    expect(document.querySelector(".ficha-piloto").textContent).not.toContain(textoPrimeira);
+    expect(document.querySelector(".ficha-piloto").textContent).toContain(textoSegunda);
+    expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ }).getAttribute("href")).toBe(pdf);
+  });
+
+  it.each([
+    ["febre amarela", "Febre amarela", "stamaril-sanofi.pdf"],
+    ["stamaril", "Febre amarela", "stamaril-sanofi.pdf"],
+    ["beyfortus", "Nirsevimabe (VSR)", "beyfortus-sanofi.pdf"],
+    ["hexavalente", "Hexavalente", "hexaxim-sanofi.pdf"],
+    ["hexaxim", "Hexavalente", "hexaxim-sanofi.pdf"],
+    ["infanrix hexa", "Hexavalente", "infanrix-hexa-gsk.pdf"],
+    ["arexvy", "VSR", "arexvy-gsk.pdf"],
+  ])("busca %s abre a ficha de %s", (termo, nome, arquivo) => {
+    render(<App />);
+    location.hash = "guia";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    fireEvent.change(screen.getByLabelText("Buscar vacina ou doença"), { target: { value: termo } });
+    expect(document.body.textContent).toContain(nome);
+    expect(screen.getByRole("link", { name: /Bula completa \(PDF\)/ }).getAttribute("href")).toBe(`/bulas/${arquivo}`);
+  });
+
+  it("abre a ficha materna quando a busca inicial por Abrysvo é da gestante", () => {
+    sessionStorage.setItem("balcao-guia-busca", "VSR (materna)");
+    sessionStorage.setItem("balcao-guia-ficha", "Abrysvo®");
+    render(<App />);
+    location.hash = "guia";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(document.querySelector(".ficha-piloto").textContent).toContain("28 semanas");
+  });
 });

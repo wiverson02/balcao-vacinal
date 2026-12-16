@@ -20,7 +20,70 @@ const pneumo = {
   via: "IM: coxa na criança e deltoide no adulto.",
 };
 
+const hexavalente = {
+  esquema: ["Doses aos 2, 4 e 6 meses. Reforço aos 15 meses conforme o histórico."],
+  contraindicacoes: ["Alergia grave a componente; encefalopatia até 7 dias após vacina com componente pertussis."],
+};
+
+const vsrAdulto = {
+  esquema: ["Dose única IM no braço; observar 15 minutos."],
+};
+
 export const FICHAS_PILOTO = {
+  "Febre amarela": {
+    card: "Febre amarela", resumida: true,
+    marcas: [marcaResumida("Stamaril®", "Sanofi", "/bulas/stamaril-sanofi.pdf", {
+      esquema: ["Dose única SC ou IM a partir de 9 meses; criança aos 9 meses e aos 4 anos (SBIm). Para viagem, aplicar pelo menos 10 dias antes."],
+      contraindicacoes: ["Não aplicar em bebê com menos de 6 meses, alergia grave a ovo ou proteína de galinha, imunodeprimido, doença do timo, miastenia ou timectomia.", "Perguntar sobre alergia a látex: a tampa da seringa contém látex. Aos 60 anos ou mais sem dose anterior, gestante e mãe amamentando bebê com menos de 6 meses: só com avaliação médica."],
+      via: "SC ou IM; com problema de coagulação, usar SC. Conservar de 2 a 8 °C e usar logo após preparar.",
+      fonte: { tipo: origemBula, arquivo: "/bulas/stamaril-sanofi.pdf", data_aprovacao: "03/07/2023", data_revisao: revisao },
+    })],
+  },
+  "Nirsevimabe (VSR)": {
+    card: "Nirsevimabe (VSR)", resumida: true,
+    marcas: [marcaResumida("Beyfortus®", "Sanofi", "/bulas/beyfortus-sanofi.pdf", {
+      esquema: ["Dose única IM ao nascer: menos de 5 kg, 50 mg; 5 kg ou mais, 100 mg. Se não tomou ao nascer, pode aplicar até antes de 1 ano.", "De 1 ano até quase 2 anos, com maior risco: 200 mg."],
+      contraindicacoes: ["Alergia grave a componente."],
+      via: "IM na coxa; pode aplicar na mesma visita das vacinas de rotina, em local diferente. Conservar de 2 a 8 °C, não congelar; fora da geladeira, no máximo 8 horas e não volta para a geladeira.",
+      fonte: { tipo: origemBula, arquivo: "/bulas/beyfortus-sanofi.pdf", data_aprovacao: "22/06/2026", data_revisao: revisao },
+    })],
+  },
+  Hexavalente: {
+    card: "Hexavalente", resumida: true, selo: "⚠ muda por marca",
+    marcas: [
+      marcaResumida("Hexaxim®", "Sanofi", "/bulas/hexaxim-sanofi.pdf", {
+        ...hexavalente,
+        esquema: [...hexavalente.esquema, "A partir de 6 semanas."],
+        contraindicacoes: [...hexavalente.contraindicacoes, "Contém fenilalanina: perguntar sobre fenilcetonúria."],
+        via: "IM. Conservar de 2 a 8 °C, não congelar.",
+        fonte: { tipo: origemBula, arquivo: "/bulas/hexaxim-sanofi.pdf", data_aprovacao: "30/03/2026", data_revisao: revisao },
+      }),
+      marcaResumida("Infanrix Hexa®", "GSK", "/bulas/infanrix-hexa-gsk.pdf", {
+        ...hexavalente,
+        esquema: [...hexavalente.esquema, "A partir de 2 meses."],
+        via: "IM. Conservar de 2 a 8 °C, não congelar; após preparar, aplicar logo.",
+      }),
+    ],
+  },
+  VSR: {
+    card: "VSR", resumida: true, selo: "⚠ muda por marca",
+    marcas: [
+      marcaResumida("Arexvy®", "GSK", "/bulas/arexvy-gsk.pdf", {
+        ...vsrAdulto,
+        esquema: [...vsrAdulto.esquema, "A partir de 18 anos."],
+        contraindicacoes: ["Não recomendada em gestante nem lactante. Perguntar se já teve Guillain-Barré."],
+        via: "IM no braço. Conservar de 2 a 8 °C; após preparar, usar em até 4 horas.",
+        fonte: { tipo: origemBula, arquivo: "/bulas/arexvy-gsk.pdf", data_aprovacao: "10/08/2026", data_revisao: revisao },
+      }),
+      marcaResumida("Abrysvo®", "Pfizer", "/bulas/abrysvo-pfizer.pdf", {
+        ...vsrAdulto,
+        esquema: [...vsrAdulto.esquema, "De 18 a 59 anos, só com alto risco; a partir de 60 anos. É a mesma vacina da gestante, em outro card."],
+        contraindicacoes: ["Perguntar se já teve Guillain-Barré."],
+        via: "IM no braço. Conservar de 2 a 8 °C; após preparar, usar em até 4 horas.",
+        fonte: { tipo: origemBula, arquivo: "/bulas/abrysvo-pfizer.pdf", data_aprovacao: "24/06/2026", data_revisao: revisao },
+      }),
+    ],
+  },
   HPV: {
     card: "HPV", resumida: true,
     marcas: [marcaResumida("Gardasil 9®", "MSD", "/bulas/gardasil-9-msd.pdf", {
