@@ -24,6 +24,7 @@ export default function Guia() {
   const termo = normalizarBusca(consulta);
   const termoBusca = termo === "meningite b" ? "meningococica b" : termo;
   const nomes = Object.keys(mapa).sort().filter((nome) => {
+    if (consulta.trim() && !termoBusca) return false;
     const guia = guias[nome];
     const modelo = criarModeloCardGuia(nome, guia);
     const ficha = fichaPorCard(nome);
@@ -116,7 +117,7 @@ export default function Guia() {
               </div>
             );
           })
-          : <p className="muted">Nenhuma vacina encontrada. Tente outro termo.</p>}
+          : <p className="muted">Nenhuma vacina encontrada.</p>}
       </div>
     </>
   );

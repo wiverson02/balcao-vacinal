@@ -50,7 +50,9 @@ const extrasDoCalendario = (nome) =>
 export function criarModeloCardGuia(nome, vacina = indiceGuiaPublico.guias[nome]) {
   const item = indiceGuiaPublico.mapa[nome] ?? { p: vacina?.indicacoes?.join("; ") || nome, d: new Set(), g: new Set() };
   const produto = produtos.CN[nome];
-  const publicos = [...item.g];
+  const publicos = [...item.g].filter((grupo) =>
+    grupo !== "Gestante" || !["Herpes-zóster recombinante", "Meningocócica B"].includes(nome)
+  );
   const texto = vacina
     ? [
       nome,

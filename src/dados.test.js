@@ -225,9 +225,9 @@ describe("regras vacinais integradas",()=>{
     expect(cartao[2]).toContain("24 e 27 semanas, só a critério médico");
     expect(beneficio).toContain("24 e 27 semanas, só a critério médico");
   });
-  it("influenza do idoso prefere HD3V sem fixar marca",()=>{
+  it("influenza do idoso prefere alta dose sem fixar marca",()=>{
     const influenza=cal.privada.grupos.Idoso.find(v=>v[0]==="Influenza");
-    expect(influenza[2]).toContain("de preferência a HD3V");
+    expect(influenza[2]).toBe("Dose única anual. A partir dos 60 anos, preferir a vacina de alta dose.");
     expect(influenza[2]).not.toMatch(/Influvac|Abbott/);
   });
 });

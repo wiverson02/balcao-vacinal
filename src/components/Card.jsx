@@ -30,14 +30,16 @@ export default function Card({v,privado,produtoKey,marcas,diferencial_sus,benefi
   const [drawerAberta,setDrawerAberta]=useState(false);
   const botaoFicha=useRef(null);
   const camposCard=v[4]??{};
+  const contraindicadaGestacao=grupo==="Gestante"&&/^Contraindicada na gestação\b/i.test(v[2]);
+  const gripeIdoso=privado&&grupo==="Idoso"&&k==="Influenza";
   const textoMarcas=marcas??camposCard.marcas??dadosGuia?.nome_comercial??c?.marcas;
-  const textoDiferencial=diferencial_sus??camposCard.diferencial_sus??dadosGuia?.diferenciais_clinicos?.join("; ")??c?.diferencial_sus;
-  const textoBeneficio=resolverBeneficio(grupo,beneficio,camposCard.beneficio,dadosGuia?.beneficio,c?.beneficio);
+  const textoDiferencial=gripeIdoso?"":diferencial_sus??camposCard.diferencial_sus??dadosGuia?.diferenciais_clinicos?.join("; ")??c?.diferencial_sus;
+  const textoBeneficio=gripeIdoso?"":resolverBeneficio(grupo,beneficio,camposCard.beneficio,dadosGuia?.beneficio,c?.beneficio);
   const blocos=[...(extras??dadosGuia?.extras??v[3]??[]),...(semAvisos?[]:avisosDoCard(k,{privado:Boolean(privado),grupo}))];
   const ficha=fichaPorCard(k);
   const fecharDrawer=()=>{setDrawerAberta(false);requestAnimationFrame(()=>botaoFicha.current?.focus())};
   const abrirDrawer=()=>setDrawerAberta(true);
-  return(<article className="c"><div className="card-heading"><b>{v[0]}</b>{textoDiferencial&&!diferencialNoCorpo&&<span className="diferencial">{textoDiferencial}</span>}<small>{v[1]}</small></div>
+  return(<article className={`c${contraindicadaGestacao?" contraindicada-gestacao":""}`}><div className="card-heading"><b>{v[0]}</b>{contraindicadaGestacao&&<span className="selo-gestacao">Não aplicar na gestação</span>}{textoDiferencial&&!diferencialNoCorpo&&<span className="diferencial">{textoDiferencial}</span>}<small>{v[1]}</small></div>
     {textoDiferencial&&diferencialNoCorpo&&<div className="guia-detalhe card-diferencial">{textoDiferencial}</div>}
     {recomendacoesCondicao.map((recomendacao)=>(
       <div className={`condicao-card condicao-${recomendacao.tipo}`} key={`${recomendacao.condicao}-${recomendacao.card}`}>

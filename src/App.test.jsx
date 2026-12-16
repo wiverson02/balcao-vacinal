@@ -1,5 +1,5 @@
 import {afterEach,describe,it,expect} from "vitest";
-import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
 import App from "./App";
 import Intervalos from "./views/Intervalos";
 import {avisoDeLicenciamento} from "./lib/avisosCard";
@@ -60,6 +60,59 @@ describe("Balcão Vacinal - regressão da simplificação",()=>{
     fireEvent.change(screen.getByPlaceholderText(/Buscar vacina ou doença/),{target:{value:"nimenrix"}});
     expect(document.body.textContent).toContain("Meningocócica ACWY");
     expect(document.querySelectorAll("article.c")).toHaveLength(1);
+  });
+
+  it.each(["shingrix","bexsero"])("não inclui gestante no público indicado de %s",termo=>{
+    render(<App/>);go("#guia");
+    fireEvent.change(screen.getByLabelText("Buscar vacina ou doença"),{target:{value:termo}});
+    const card=document.querySelector("article.c");
+    const indicacao=[...card.querySelectorAll("p")].find(p=>p.textContent.startsWith("Indicada para:"));
+    expect(indicacao).toBeTruthy();
+    expect(indicacao.textContent).not.toContain("Gestante");
+    expect(indicacao.textContent).toMatch(/Adulto/);
+  });
+
+  it("mostra somente a orientação simples de gripe no card particular do idoso",()=>{
+    render(<App/>);
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"60"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    const verificar=()=>{
+      const card=[...document.querySelectorAll("article.c")].find(item=>item.querySelector(".card-heading b")?.textContent==="Gripe (Influenza)");
+      expect(card.textContent).toContain("Dose única anual. A partir dos 60 anos, preferir a vacina de alta dose.");
+      expect(card.textContent).not.toMatch(/tetravalente|4 cepas|3V ou 4V|HD3V/i);
+    };
+    verificar();
+    go("#privada");
+    fireEvent.click(screen.getByRole("button",{name:"Idoso"}));
+    verificar();
+  });
+
+  it.each(["#privada","#sus"])("destaca as vacinas contraindicadas na gestação em %s",aba=>{
+    render(<App/>);go(aba);
+    fireEvent.click(screen.getByRole("button",{name:"Gestante"}));
+    const cards=[...document.querySelectorAll("article.c")];
+    for(const nome of ["Tríplice viral","Varicela","HPV","Dengue"]){
+      const card=cards.find(item=>item.querySelector(".card-heading b")?.textContent.startsWith(nome));
+      expect(card.classList.contains("contraindicada-gestacao")).toBe(true);
+      expect(within(card).getByText("Não aplicar na gestação").classList.contains("selo-gestacao")).toBe(true);
+    }
+    for(const nome of ["Febre amarela","Gripe"]){
+      const card=cards.find(item=>item.querySelector(".card-heading b")?.textContent.startsWith(nome)||item.querySelector(".card-heading small")?.textContent===nome);
+      expect(card.querySelector(".selo-gestacao")).toBeNull();
+      expect(card.classList.contains("contraindicada-gestacao")).toBe(false);
+    }
+  });
+
+  it("mostra mensagem sem lista quando a busca não encontra vacina",()=>{
+    render(<App/>);go("#guia");
+    const busca=screen.getByLabelText("Buscar vacina ou doença");
+    for(const termo of ["vacina inexistente xyz","!!!"]){
+      fireEvent.change(busca,{target:{value:termo}});
+      expect(screen.getByText("Nenhuma vacina encontrada.")).toBeTruthy();
+      expect(document.querySelectorAll(".item-vacina")).toHaveLength(0);
+    }
+    fireEvent.change(busca,{target:{value:""}});
+    expect(document.querySelectorAll(".item-vacina").length).toBeGreaterThan(0);
   });
 
   it("oculta os blocos de resgate nas telas e mantém os cartões normais",()=>{
