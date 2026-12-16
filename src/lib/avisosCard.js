@@ -41,4 +41,63 @@ export function avisoDeLicenciamento(nome,{privado=false,grupo="padrao"}={}){
   };
 }
 
-export const avisosDoCard=(nome,opcoes)=>[avisoDeContraindicacao(nome,opcoes)].filter(Boolean);
+const triagemPorVacina=(nome)=>{
+  const perguntas=[];
+  if(["Hexavalente","Pneumocócica conjugada","Meningocócica B","Meningocócica ACWY","Influenza","Febre amarela","Tríplice viral","Varicela","Tetraviral (SCRV)","Dengue","HPV","Hepatites A e B","Hepatite A","dTpa","dTpa-VIP","Herpes-zóster recombinante","VSR","VSR (materna)","Nirsevimabe (VSR)","Febre tifoide","BCG","DTPa + VIP","Rotavírus","Covid-19","dT (dupla adulto)"].includes(nome)){
+    perguntas.push("Febre ou doença aguda hoje? Febre moderada/grave ou doença aguda: adiar e reagendar (bulas).");
+  }
+  if(["Hexavalente","Pneumocócica conjugada","Meningocócica B","Meningocócica ACWY","Influenza","Febre amarela","Tríplice viral","Varicela","Tetraviral (SCRV)","Dengue","HPV","Hepatites A e B","Hepatite A","dTpa","dTpa-VIP","Herpes-zóster recombinante","VSR","VSR (materna)","Nirsevimabe (VSR)","Febre tifoide","DTPa + VIP","dT (dupla adulto)"].includes(nome)){
+    perguntas.push("Usa anticoagulante ou tem problema de coagulação/plaquetas baixas? IM com cautela (bulas IM).");
+  }
+  if(nome==="Meningocócica B"){
+    perguntas.push("Bexsero® não deve ser aplicada em trombocitopenia ou distúrbio que contraindique via IM (bula).");
+  }
+  if(nome==="Influenza"){
+    perguntas.push("Alergia grave a ovo/proteína de galinha? Influvac Tetra® e Vaxigrip Tetra® são contraindicadas nessa reação; Fluarix Tetra® contém ovalbumina residual e não traz conduta na bula; CONFERIR NA SBIm/BULA.");
+  }
+  if(nome==="Febre amarela"){
+    perguntas.push("Doença do timo, miastenia grave, timoma ou timectomia? Contraindicada em Stamaril® (bula).");
+    perguntas.push("Alergia grave a ovo/proteína de galinha? Stamaril® é contraindicada nessa reação (bula).");
+  }
+  if(nome==="Tetraviral (SCRV)"||nome==="Varicela"||nome==="Tríplice viral"){
+    perguntas.push("Alergia grave a ovo/proteína de galinha? Priorix Tetra®/ProQuad® são precaução extrema, não contraindicação. Não afirmar que todo alérgico a ovo pode tomar.");
+  }
+  if(perguntas.length) return {tipo:"triagem",titulo:"Antes de aplicar, perguntar:",conteudo:perguntas.join(" ")};
+  return null;
+};
+
+const coadministracaoPorVacina=(nome)=>{
+  if(nome==="Febre amarela"){
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"Em menores de 2 anos, não aplicar no mesmo dia da tríplice viral: intervalo de 30 dias (SBIm)."};
+  }
+  if(nome==="Tríplice viral"||nome==="Tetraviral (SCRV)"||nome==="Varicela"){
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"Vivas com sarampo/varicela não aplicadas no mesmo dia: mínimo de 1 mês entre doses; Priorix Tetra® ≥6 semanas, nunca menos de 4 (bulas). Imunoglobulina recente: tríplice viral/tetraviral/varicela adiar ≥3 meses (VZIG 5 meses). Em menores de 2 anos, febre amarela não deve ser aplicada no mesmo dia da tríplice viral; intervalo de 30 dias (SBIm)."};
+  }
+  if(nome==="Dengue"){
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"Imunoglobulina recente: esperar ≥6 semanas, de preferência 3 meses (bula). Observar 15 minutos após a dose; 30 minutos se houver alergia grave. Evitar gravidez por 1 mês após a dose."};
+  }
+  if(nome==="Nirsevimabe (VSR)"||nome==="BCG"){
+    if(nome==="Nirsevimabe (VSR)") return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"Beyfortus® pode ser aplicado no mesmo dia das vacinas de rotina, em locais diferentes (bula/SBIm). Cirurgia cardíaca com circulação extracorpórea: dose adicional quando estável (bula). Acima de 24 meses, segurança e eficácia não estabelecidas."};
+  }
+  if(nome==="Herpes-zóster recombinante"){
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"Coadministração com influenza inativada ou Pneumocócica 23 está prevista na bula; fora dessa lista, não recomendado por falta de dados."};
+  }
+  if(nome==="VSR"){
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir de 18 anos (bulas). A prevalência da recomendação SBIm dos 18 aos 59 anos é CONFERIR NA SBIm."};
+  }
+  if(nome==="VSR (materna)"||nome==="dTpa"){
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"Respeitar 2 semanas de intervalo entre Abrysvo® e dTpa."};
+  }
+  if(nome==="dTpa-VIP"){
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"A partir de 3 anos, só reforço, dose única. Repetição em geral a cada 10 anos (bula)."};
+  }
+  if(nome==="Febre tifoide"){
+    return {tipo:"coadministracao",titulo:"Pode aplicar junto?",conteudo:"A partir de 2 anos, dose única; revacinação em até 3 anos se o risco persistir. Via SC ou IM. Febre aguda adia (bula). Prazo/validade do CIVP: CONFERIR NA SBIm/OMS."};
+  }
+  return null;
+};
+
+export const avisosDoCard=(nome,opcoes)=>{
+  const avisos=[avisoDeContraindicacao(nome,opcoes),triagemPorVacina(nome),coadministracaoPorVacina(nome)].filter(Boolean);
+  return avisos;
+};

@@ -7,7 +7,7 @@ import {avisosDoCard} from "../lib/avisosCard";
 import FichaPiloto from "./FichaPiloto";
 import {fichaPorCard} from "../data/fichas_piloto";
 import {recomendacoesParaCard} from "../lib/condicoesSaude";
-const TIPOS_EXTRA=new Set(["alerta","nota","esquema","contraindicacao"]);
+const TIPOS_EXTRA=new Set(["alerta","nota","esquema","contraindicacao","triagem","coadministracao"]);
 function ConteudoGuia({dados}){
   if(!dados)return null;
   const campos = [
@@ -49,7 +49,9 @@ export default function Card({v,privado,produtoKey,marcas,diferencial_sus,benefi
     {textoMarcas&&<p className="cm"><span className="pill">Nomes comerciais</span>{textoMarcas}</p>}
     {textoBeneficio&&<p className="beneficio"><b>💡 Por que recomendar:</b> {textoBeneficio}</p>}
     <ConteudoGuia dados={dadosGuia}/>
-    {blocos.filter(x=>x&&TIPOS_EXTRA.has(x.tipo)&&x.titulo&&x.conteudo).map((x,i)=><div className={`extra extra-${x.tipo}`} key={`${x.tipo}-${i}`}><b>{x.titulo}</b><p>{x.conteudo}</p></div>)}
+    {blocos.filter(x=>x&&TIPOS_EXTRA.has(x.tipo)&&x.titulo&&x.conteudo).map((x,i)=>(x.tipo==="triagem"||x.tipo==="coadministracao"
+      ?<details className={`extra extra-${x.tipo}`} key={`${x.tipo}-${i}`}><summary>{x.titulo}</summary><p>{x.conteudo}</p></details>
+      :<div className={`extra extra-${x.tipo}`} key={`${x.tipo}-${i}`}><b>{x.titulo}</b><p>{x.conteudo}</p></div>))}
     {ficha && fichaGuia && <FichaPiloto card={k} marcaInicial={marcaInicial}/>}
     {ficha && !fichaGuia && <button ref={botaoFicha} type="button" className="botao-ficha" onClick={abrirDrawer}>Bula resumida</button>}
     {drawerAberta && ficha && <div className="ficha-overlay" role="presentation" onClick={(evento)=>{if(evento.target===evento.currentTarget)fecharDrawer()}}><section role="dialog" aria-modal="true" aria-label={`Bula resumida de ${v[0]}`}><FichaPiloto card={k} marcaInicial={marcaInicial} drawer idadeTexto={idadeTexto} onClose={fecharDrawer}/></section></div>}

@@ -82,6 +82,7 @@
 }
 .card-diferencial { margin-top: 12px; }
 .extra p { margin: 4px 0 0; }
+.extra summary { cursor: pointer; font-weight: 750; }
 .extra-alerta,
 .extra-contraindicacao { border-left-color: #b3261e; }
 

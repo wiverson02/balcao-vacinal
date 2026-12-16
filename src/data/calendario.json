@@ -17,7 +17,14 @@
      [
       "Nirsevimabe (VSR)",
       "Vírus sincicial respiratório",
-      "Esquema, dose única IM ao nascer:\n• Beyfortus®: menos de 5 kg, 50 mg · 5 kg ou mais, 100 mg\n• Se não tomou ao nascer, pode aplicar até antes de 1 ano\n• De 1 ano até quase 2 anos, maior risco: 200 mg"
+      "Esquema, dose única IM ao nascer:\n• Beyfortus®: menos de 5 kg, 50 mg · 5 kg ou mais, 100 mg\n• Se não tomou ao nascer, pode aplicar até antes de 1 ano\n• De 1 ano até quase 2 anos, maior risco: 200 mg",
+      [
+       {
+        "tipo": "nota",
+        "titulo": "Cirurgia cardíaca",
+        "conteudo": "Cirurgia cardíaca com circulação extracorpórea: dose adicional quando estável, conforme a bula. Acima de 24 meses, segurança e eficácia não estabelecidas."
+       }
+      ]
      ]
     ],
     0
@@ -28,7 +35,7 @@
      [
       "Hexavalente",
       "Difteria, tétano, coqueluche, poliomielite, Hib e hepatite B",
-      "1ª dose.",
+      "1ª dose da primária. Intervalo mínimo de 1 mês entre doses primárias; reforço mínimo de 6 meses após a primária.",
       [],
       {
        "marcas": "Hexaxim® (Sanofi) ou Infanrix Hexa® (GSK)",
@@ -72,7 +79,7 @@
      [
       "Hexavalente",
       "Difteria, tétano, coqueluche, poliomielite, Hib e hepatite B",
-      "2ª dose."
+      "2ª dose da primária. Intervalo mínimo de 1 mês entre doses primárias."
      ],
      [
       "Pneumocócica conjugada",
@@ -109,7 +116,7 @@
      [
       "Hexavalente",
       "Difteria, tétano, coqueluche, poliomielite, Hib e hepatite B",
-      "3ª dose."
+      "3ª dose da primária. Reforço mínimo de 6 meses após a primária."
      ],
      [
       "Pneumocócica conjugada",
@@ -329,12 +336,19 @@
     [
      "HPV",
      "Papilomavírus humano",
-     "HPV9 preferencial, 2 doses (0 e 6 meses) em menores de 20 anos. O PNI oferece HPV4 em dose única de 9 a 14 anos."
+     "HPV9 preferencial, 2 doses (0 e 6 meses) em menores de 20 anos. Após uma dose de HPV4, receber 2 doses de HPV9 (0–6 meses), respeitando 6 meses da dose de HPV4."
     ],
     [
      "Meningocócica ACWY",
      "Meningococos A, C, W e Y",
-     "Vacinados na infância: reforço aos 11 anos ou 5 anos após a última dose. Não vacinados até 15 anos: 2 doses com 5 anos de intervalo; a partir de 16 anos, 1 dose."
+     "Vacinados na infância: reforço aos 11 anos ou 5 anos após a última dose. Não vacinados até 15 anos: 2 doses com 5 anos de intervalo; a partir de 16 anos, 1 dose.",
+     [
+      {
+       "tipo": "nota",
+       "titulo": "Alto risco",
+       "conteudo": "Esquema difere — só com avaliação médica (SBIm)."
+      }
+     ]
     ],
     [
      "Meningocócica B",
@@ -369,7 +383,7 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos.",
+     "Não é rotina. VSR aos 18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir dos 18 anos (bulas). Prevalência da recomendação SBIm nesta faixa é CONFERIR NA SBIm.",
      [
       {
        "tipo": "contraindicacao",
@@ -403,7 +417,7 @@
     [
      "Hepatites A e B",
      "Hepatites A e B",
-     "Hepatite A: 2 doses (0-6 meses). A+B combinada: 3 doses (0-1-6). A hepatite B isolada é só do SUS."
+     "Hepatite A: 2 doses (0-6 meses). Para viagem, Twinrix acelerado em 0-7-21 dias + 4ª dose aos 12 meses. Vaqta®: reforço 6–18 meses e 1ª dose pelo menos 2 semanas antes da viagem."
     ],
     [
      "dTpa",
@@ -423,12 +437,12 @@
     [
      "HPV",
      "Papilomavírus humano",
-     "HPV9, 3 doses (0, 1 a 2 e 6 meses) a partir dos 20 anos. Acima de 45 anos, só em decisão compartilhada com o médico."
+     "HPV9, 3 doses (0, 1 a 2 e 6 meses) a partir dos 20 anos. Após uma dose de HPV4, receber 2 doses de HPV9 (0–6 meses), respeitando 6 meses da dose de HPV4."
     ],
     [
      "Influenza",
      "Gripe",
-     "Dose anual."
+     "Dose anual. Para viajar ao Hemisfério Norte, usar formulação do Hemisfério Norte (SBIm); disponibilidade é CONFERIR NA SBIm."
     ],
     [
      "Covid-19",
@@ -443,7 +457,7 @@
     [
      "Dengue",
      "Dengue (4 sorotipos)",
-     "Qdenga®, 2 doses (0-3 meses), até 60 anos, sem exigir contato prévio. Contraindicada para imunodeprimidos, gestantes e lactantes."
+     "Qdenga®, 2 doses (0-3 meses), até 60 anos, sem exigir contato prévio. Observar 15 minutos após a dose; 30 minutos se houver alergia grave. Evitar gravidez por 1 mês após a dose. Contraindicada para imunodeprimidos, gestantes e lactantes."
     ],
     [
      "Herpes-zóster recombinante",
@@ -458,7 +472,7 @@
     [
      "Pneumocócica conjugada",
      "Doenças pneumocócicas",
-     "Rotina a partir dos 50 anos: Pneumo 20 em dose única. Em qualquer idade, se houver comorbidade de risco."
+     "Comorbidade que indica: confirmar no calendário SBIm de pacientes especiais. Pneumo 20 em dose única a partir dos 50 anos."
     ],
     [
      "Meningocócica ACWY",
@@ -468,7 +482,7 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "Não é rotina. A partir dos 18 anos, dose única (Arexvy® ou Abrysvo®), conforme os fatores de risco descritos.",
+     "Não é rotina. VSR aos 18–59 anos: Abrysvo® só com alto risco; Arexvy® a partir dos 18 anos (bulas). Prevalência da recomendação SBIm nesta faixa é CONFERIR NA SBIm.",
      [
       {
        "tipo": "contraindicacao",
@@ -502,7 +516,7 @@
     [
      "VSR",
      "Vírus sincicial respiratório",
-     "1 dose, em qualquer época do ano. A partir dos 60 anos para quem tem risco de forma grave; rotina a partir dos 70 anos."
+     "Dose única. Revacinação não estabelecida (bulas Arexvy®/Abrysvo®). A partir dos 60 anos para quem tem risco de forma grave; rotina a partir dos 70 anos."
     ],
     [
      "dTpa",
@@ -527,7 +541,7 @@
     [
      "Febre amarela",
      "Febre amarela",
-     "Para idosos não vacinados: avaliar risco e benefício. SBIm: 2 doses, a 2ª 10 anos depois."
+     "Nunca tomou e tem 60 anos ou mais: só com avaliação médica. Perguntar timo/timectomia, alergia grave a ovo e imunidade baixa."
     ],
     [
      "Dengue",
@@ -542,24 +556,24 @@
     [
      "Tríplice viral",
      "Sarampo, caxumba e rubéola",
-     "Situações de risco aumentado: 1 dose, a critério médico. Contraindicada em imunodeprimidos."
+     "Situação de risco: 1 dose, a critério médico. Contraindicada em imunodeprimido. Triagem por marca: ovo, gelatina e neomicina; imunoglobulina recente adiar ≥3 meses."
     ]
    ],
    "Gestante": [
     [
      "dTpa",
      "Difteria, tétano e coqueluche",
-     "1 dose a cada gestação, a partir da 20ª semana. Esquema incompleto: completar com dT, com 1 mês entre as doses."
+     "1 dose a cada gestação, a partir da 20ª semana. Esquema incompleto: completar com dT, com 1 mês entre as doses. Respeitar 2 semanas de intervalo entre Abrysvo® e dTpa."
     ],
     [
      "Influenza",
      "Gripe",
-     "Dose única anual, na sazonalidade do vírus, mesmo no 1º trimestre."
+     "Dose única anual, inclusive no 1º trimestre. Reação grave a ovo/proteína de galinha: Influvac Tetra® e Vaxigrip Tetra® são contraindicadas; Fluarix Tetra® só declara ovalbumina residual."
     ],
     [
      "VSR (materna)",
      "Vírus sincicial respiratório",
-     "Abrysvo®, 1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico."
+     "Abrysvo®, 1 dose a partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação. A bula autoriza de 24 a 36 semanas; entre 24 e 27, a critério médico. Respeitar 2 semanas de intervalo entre Abrysvo® e dTpa."
     ],
     [
      "Hepatite B",
@@ -594,7 +608,7 @@
     [
      "Tríplice viral",
      "Sarampo, caxumba e rubéola",
-     "Contraindicada na gestação. Pode ser aplicada no puerpério e durante a amamentação.",
+     "Contraindicada na gestação. Pode ser aplicada no puerpério e durante a amamentação. Aguardar 1 mês após a vacina para engravidar (bula M-M-R II®).",
      [],
      {
       "marcas": "",
@@ -606,7 +620,7 @@
     [
      "Varicela",
      "Catapora",
-     "Contraindicada na gestação. Pode ser aplicada no puerpério e durante a amamentação.",
+     "Contraindicada na gestação. Pode ser aplicada no puerpério e durante a amamentação. Aguardar 3 meses após a vacina para engravidar (bula Varivax®).",
      [],
      {
       "marcas": "",
@@ -630,7 +644,7 @@
     [
      "Dengue",
      "Dengue (4 sorotipos)",
-     "Contraindicada na gestação e em lactantes, sem recorte de idade do bebê (bula Qdenga®).",
+     "Contraindicada na gestação e em lactantes (bula Qdenga®). Evitar gravidez por 1 mês após a dose.",
      [],
      {
       "marcas": "",
