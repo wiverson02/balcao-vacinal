@@ -30,8 +30,10 @@ export default defineConfig({
         // O app inteiro (JS, CSS, JSONs embutidos) fica em cache para abrir sem internet.
         globPatterns:["**/*.{js,css,html,png,svg,ico,webmanifest}"],
         navigateFallback:"index.html",
-        navigateFallbackDenylist:[/^\/_vercel\//],
+        navigateFallbackDenylist:[/^\/_vercel\//,/^\/bulas\/.*\.pdf(?:\?.*)?$/i],
         cleanupOutdatedCaches:true,
+        skipWaiting:true,
+        clientsClaim:true,
         runtimeCaching:[
           // Fonte Outfit: guarda depois do primeiro acesso; sem ela o app usa a fonte do sistema.
           {urlPattern:/^https:\/\/fonts\.googleapis\.com\/.*/i,handler:"StaleWhileRevalidate",options:{cacheName:"google-fonts-css"}},

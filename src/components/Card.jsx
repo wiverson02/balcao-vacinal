@@ -35,7 +35,7 @@ export default function Card({v,privado,produtoKey,marcas,diferencial_sus,benefi
   const blocos=[...(extras??dadosGuia?.extras??v[3]??[]),...(semAvisos?[]:avisosDoCard(k,{privado:Boolean(privado),grupo}))];
   const ficha=fichaPorCard(k);
   const fecharDrawer=()=>{setDrawerAberta(false);requestAnimationFrame(()=>botaoFicha.current?.focus())};
-  const abrirDrawer=()=>{sessionStorage.setItem("balcao-voltar-atendimento",location.hash||"#inicio");setDrawerAberta(true)};
+  const abrirDrawer=()=>setDrawerAberta(true);
   return(<article className="c"><div className="card-heading"><b>{v[0]}</b>{textoDiferencial&&!diferencialNoCorpo&&<span className="diferencial">{textoDiferencial}</span>}<small>{v[1]}</small></div>
     {textoDiferencial&&diferencialNoCorpo&&<div className="guia-detalhe card-diferencial">{textoDiferencial}</div>}
     <p>{v[2]}</p>
@@ -45,7 +45,7 @@ export default function Card({v,privado,produtoKey,marcas,diferencial_sus,benefi
     {blocos.filter(x=>x&&TIPOS_EXTRA.has(x.tipo)&&x.titulo&&x.conteudo).map((x,i)=><div className={`extra extra-${x.tipo}`} key={`${x.tipo}-${i}`}><b>{x.titulo}</b><p>{x.conteudo}</p></div>)}
     {ficha && fichaGuia && <FichaPiloto card={k} marcaInicial={marcaInicial}/>}
     {ficha && !fichaGuia && <button ref={botaoFicha} type="button" className="botao-ficha" onClick={abrirDrawer}>Bula resumida</button>}
-    {drawerAberta && ficha && <div className="ficha-overlay" role="dialog" aria-modal="true" aria-label={`Bula resumida de ${v[0]}`}><FichaPiloto card={k} marcaInicial={marcaInicial} drawer idadeTexto={idadeTexto} onClose={fecharDrawer}/></div>}
+    {drawerAberta && ficha && <div className="ficha-overlay" role="presentation" onClick={(evento)=>{if(evento.target===evento.currentTarget)fecharDrawer()}}><section role="dialog" aria-modal="true" aria-label={`Bula resumida de ${v[0]}`}><FichaPiloto card={k} marcaInicial={marcaInicial} drawer idadeTexto={idadeTexto} onClose={fecharDrawer}/></section></div>}
   </article>);
 }
 export const Lista=({itens,privado,grupo="padrao",rotular=false,diferencialNoCorpo=false,semMarcas=[],idadeTexto=""})=><div className="grid">{itens.map((v,i)=><Card key={i} v={rotular?rotularCard(v[0],v):v} produtoKey={v[0]} privado={privado} grupo={grupo} diferencialNoCorpo={diferencialNoCorpo} marcas={semMarcas.includes(v[0])?"":undefined} idadeTexto={idadeTexto}/>)}</div>;

@@ -23,7 +23,6 @@ const camposObrigatorios = [
   "coadministracao",
   "reacoes_conduta",
   "conservacao_preparo",
-  "excipientes_triagem",
   "sbim",
   "fonte",
   "origem",
@@ -105,6 +104,20 @@ describe("fichas piloto da Rodada G", () => {
     fireEvent.click(abrir);
     expect(document.querySelector(".ficha-drawer")).toBeTruthy();
     fireEvent.keyDown(document, { key: "Escape" });
+    expect(document.querySelector(".ficha-drawer")).toBeNull();
+  });
+
+  it("gaveta fecha no backdrop, mas não ao clicar dentro", () => {
+    render(<App />);
+    location.hash = "inicio";
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    fireEvent.change(screen.getByLabelText(/^Anos/), { target: { value: "30" } });
+    fireEvent.change(screen.getByLabelText(/^Meses/), { target: { value: "0" } });
+    const abrir = [...document.querySelectorAll("button")].find((botao) => botao.textContent === "Bula resumida");
+    fireEvent.click(abrir);
+    fireEvent.click(document.querySelector(".ficha-drawer"));
+    expect(document.querySelector(".ficha-drawer")).toBeTruthy();
+    fireEvent.click(document.querySelector(".ficha-overlay"));
     expect(document.querySelector(".ficha-drawer")).toBeNull();
   });
 

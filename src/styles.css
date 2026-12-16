@@ -449,6 +449,66 @@ select:focus-visible {
   box-shadow: 0 0 0 5px var(--bg);
 }
 
+.lista-vacinas {
+  display: grid;
+  gap: 10px;
+}
+
+.item-vacina {
+  min-width: 0;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.botao-vacina {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--tx);
+  text-align: left;
+  cursor: pointer;
+}
+
+.botao-vacina > span:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.botao-vacina b {
+  font-size: 17px;
+}
+
+.botao-vacina small {
+  color: var(--mu);
+  overflow-wrap: anywhere;
+}
+
+.botao-vacina[aria-expanded="true"] {
+  border-bottom: 1px solid var(--bd);
+  background: rgb(255 255 255 / 8%);
+}
+
+.chevron {
+  flex: 0 0 auto;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.item-vacina .c {
+  margin: 12px;
+  border: 1px solid var(--bd);
+  box-shadow: none;
+}
+
 .hero button:focus-visible,
 .hero a:focus-visible,
 .hero input:focus-visible {

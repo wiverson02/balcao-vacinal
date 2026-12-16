@@ -1,7 +1,7 @@
 /**
  * Estrutura versionada das fichas piloto da Rodada G.
  * `origem` registra a fonte auditavel de cada bloco exibido.
- * @typedef {{produto:string,fabricante:string,idade_licenciada:string,via:string,esquema:Array<string>,contraindicacoes:Array<string>,triagem:Array<string>,coadministracao:Array<string>,reacoes_conduta:Array<string>,conservacao_preparo:Array<string>,excipientes_triagem:Array<string>,sbim:Array<string>,fonte:{tipo:string,data_aprovacao:string,arquivo:string,url_origem:string,data_revisao:string,pdf_pendente?:boolean},origem:Object<string,string>,pdf_pendente?:boolean}} MarcaFicha
+ * @typedef {{produto:string,fabricante:string,idade_licenciada:string,via:string,esquema:Array<string>,contraindicacoes:Array<string>,triagem:Array<string>,coadministracao:Array<string>,reacoes_conduta:Array<string>,conservacao_preparo:Array<string>,sbim:Array<string>,fonte:{tipo:string,data_aprovacao:string,arquivo:string,url_origem:string,data_revisao:string,pdf_pendente?:boolean},origem:Object<string,string>,pdf_pendente?:boolean}} MarcaFicha
  */
 
 const origemBula = "Bula do profissional de saúde";
@@ -11,8 +11,6 @@ export const FICHAS_PILOTO = {
   "Meningocócica ACWY": {
     card: "Meningocócica ACWY",
     selo: "⚠ muda por marca",
-    comparativo:
-      "A marca muda o esquema. Começando aos 7–11 meses: Nimenrix® 1 dose + reforço aos 12 meses; Menveo® 2 doses. Aos 12–23 meses: Nimenrix® dose única; Menveo® 2 doses. A partir de 2 anos: dose única nas duas.",
     marcas: [
       {
         produto: "Menveo®",
@@ -30,10 +28,9 @@ export const FICHAS_PILOTO = {
         coadministracao: ["Menveo® 1 mês depois de dTpa reduziu resposta ao W-135; relevância clínica desconhecida."],
         reacoes_conduta: ["Em crianças de 2–23 meses: sensibilidade no local, irritabilidade e cansaço entre as mais comuns; maior taxa após a 1ª dose."],
         conservacao_preparo: ["Apresentação em estoque: conferir se é solução injetável pronta 0,5 mL (aspirar 0,5 mL e trocar agulha).", "Existe apresentação pó liofilizado + diluente."],
-        excipientes_triagem: ["Excipientes da solução: cloreto de sódio, fosfatos e água para injetáveis.", "Látex: a bula silencia — CONFERIR NA BULA."],
         sbim: ["Rotina 3-5-12 meses + reforço 5–6 anos e adolescente (SBIm)."],
         fonte: { tipo: origemBula, data_aprovacao: "CONFERIR NA BULA", arquivo: "/bulas/menveo-gsk.pdf", url_origem: "https://br.gsk.com/media/7948/menveo-solu%C3%A7%C3%A3o-injet%C3%A1vel.pdf", data_revisao: revisao },
-        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", excipientes_triagem: "bula", sbim: "SBIm" },
+        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", sbim: "SBIm" },
       },
       {
         produto: "Nimenrix®",
@@ -46,10 +43,9 @@ export const FICHAS_PILOTO = {
         coadministracao: ["Sem nota de redução pós-dTpa nesta bula. Ausência da nota não prova ausência de efeito."],
         reacoes_conduta: ["CONFERIR NA BULA"],
         conservacao_preparo: ["Pó liofilizado + seringa de diluente, dose 0,5 mL.", "Reconstituir e usar imediatamente; estabilidade demonstrada por até 8 h a 30 °C, mas uso tardio não recomendado.", "Geladeira 2–8 °C; não congelar; proteger da luz.", "Frasco fechado estável por 72 h entre 0–2 °C ou 8–25 °C."],
-        excipientes_triagem: ["Sacarose e trometamol.", "Látex: a bula silencia — CONFERIR NA BULA."],
         sbim: ["Rotina 3-5-12 meses + reforço 5–6 anos e adolescente (SBIm)."],
         fonte: { tipo: origemBula, data_aprovacao: "05/05/2025", arquivo: "/bulas/nimenrix-pfizer.pdf", url_origem: "https://www.pfizer.com.br/files/Nimenrix_Profissional_de_Saude_37.pdf", data_revisao: revisao },
-        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", excipientes_triagem: "bula", sbim: "SBIm" },
+        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", sbim: "SBIm" },
       },
     ],
   },
@@ -66,16 +62,14 @@ export const FICHAS_PILOTO = {
       coadministracao: ["Intervalo mínimo de 2 semanas da dTpa. Não agendar no mesmo dia sem conferir a SBIm.", "Locais de injeção diferentes quando coadministrar.", "Coadministração além da bula: CONFERIR NA SBIm."],
       reacoes_conduta: ["Observar por pelo menos 15 minutos após a vacinação.", "Manter tratamento para anafilaxia prontamente disponível.", "Prevenir lesão por síncope.", "Lista de reações comuns: CONFERIR NA BULA."],
       conservacao_preparo: ["Geladeira 2–8 °C; não congelar; descartar se congelada; proteger da luz.", "Após reconstituir, aplicar imediatamente ou até 4 h refrigerado (2–8 °C) ou em temperatura ambiente (15–30 °C); depois descartar."],
-      excipientes_triagem: ["Polissorbato 80 e trometamol."],
       sbim: ["A partir de 28 semanas, sem limite superior de idade gestacional, a cada gestação (SBIm). Bula não estabelece revacinação em gestações subsequentes.", "Alternativa registrada (SBIm): nirsevimabe no bebê."],
       fonte: { tipo: origemBula, data_aprovacao: "24/06/2026", arquivo: "/bulas/abrysvo-pfizer.pdf", url_origem: "https://www.pfizer.com.br/files/Abrysvo_Profissional_de_Saude_CDS18_v1a.pdf", data_revisao: revisao },
-      origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", excipientes_triagem: "bula", sbim: "SBIm" },
+      origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", sbim: "SBIm" },
     }],
   },
   "Gripe (Influenza)": {
     card: "Gripe (Influenza)",
     selo: "⚠ muda por marca",
-    comparativo: "Confira a marca em estoque: via e alergia a ovo mudam por marca. Fluarix Tetra® é só IM; Influvac Tetra® e Vaxigrip Tetra® são IM preferencial ou SC profunda alternativa.",
     marcas: [
       {
         produto: "Influvac Tetra®",
@@ -88,10 +82,9 @@ export const FICHAS_PILOTO = {
         coadministracao: ["CONFERIR NA BULA"],
         reacoes_conduta: ["CONFERIR NA BULA.", "Guillain-Barré consta em reações; não estabelecer relação causal."],
         conservacao_preparo: ["Geladeira 2–8 °C; proteger da luz."],
-        excipientes_triagem: ["Resíduos: ovo, gentamicina e hidrocortisona.", "Látex: a bula silencia — CONFERIR NA BULA."],
         sbim: ["Idoso de preferência vacina de altas concentrações HD3V; sem ela, usar 3V/4V disponível (SBIm). Marca da HD3V: CONFERIR NA SBIm/BULA."],
         fonte: { tipo: origemBula, data_aprovacao: "25/11/2025", arquivo: "/bulas/influvac-tetra-abbott.pdf", url_origem: "https://www.abbottbrasil.com.br/content/dam/corp/abbott/pt-br/documents/pdfs/nossas-bulas/I/BU-14-INFLUVAC-TETRA-Bula-Profissional-FINAL.pdf", data_revisao: revisao },
-        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", excipientes_triagem: "bula", sbim: "SBIm" },
+        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", sbim: "SBIm" },
       },
       {
         produto: "Fluarix Tetra®",
@@ -104,10 +97,9 @@ export const FICHAS_PILOTO = {
         coadministracao: ["CONFERIR NA BULA"],
         reacoes_conduta: ["CONFERIR NA BULA.", "Guillain-Barré consta em reações; não estabelecer relação causal."],
         conservacao_preparo: ["Geladeira 2–8 °C; proteger da luz."],
-        excipientes_triagem: ["Ovalbumina, gentamicina, formaldeído e hidrocortisona residuais.", "Sem látex natural, conforme declara a bula."],
         sbim: ["Idoso de preferência vacina de altas concentrações HD3V; sem ela, usar 3V/4V disponível (SBIm). Marca da HD3V: CONFERIR NA SBIm/BULA."],
         fonte: { tipo: origemBula, data_aprovacao: "CONFERIR NA BULA", arquivo: "/bulas/fluarix-tetra-gsk.pdf", url_origem: "https://br.gsk.com/media/1pqpcbdq/fluarix-tetra.pdf", data_revisao: revisao },
-        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", excipientes_triagem: "bula", sbim: "SBIm" },
+        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", sbim: "SBIm" },
       },
       {
         produto: "Vaxigrip Tetra®",
@@ -120,10 +112,9 @@ export const FICHAS_PILOTO = {
         coadministracao: ["CONFERIR NA BULA"],
         reacoes_conduta: ["CONFERIR NA BULA.", "Guillain-Barré consta em reações; não estabelecer relação causal."],
         conservacao_preparo: ["Geladeira 2–8 °C; proteger da luz."],
-        excipientes_triagem: ["Formaldeído, octoxinol-9, neomicina e ovalbumina.", "Látex: a bula silencia — CONFERIR NA BULA."],
         sbim: ["Idoso de preferência vacina de altas concentrações HD3V; sem ela, usar 3V/4V disponível (SBIm). Marca da HD3V: CONFERIR NA SBIm/BULA."],
         fonte: { tipo: origemBula, data_aprovacao: "27/11/2025", arquivo: "/bulas/vaxigrip-tetra-sanofi.pdf", url_origem: "https://sm.far.br/assets/pdfs/bula_183260341_0211486264_1_p.pdf", data_revisao: revisao },
-        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", excipientes_triagem: "bula", sbim: "SBIm" },
+        origem: { idade_licenciada: "bula", via: "bula", esquema: "bula", contraindicacoes: "bula", triagem: "bula", coadministracao: "bula", reacoes_conduta: "bula", conservacao_preparo: "bula", sbim: "SBIm" },
       },
     ],
   },

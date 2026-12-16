@@ -27,6 +27,6 @@ export default function Caderneta(){
     {ok&&<><div className="box"><b>{pend.length?`Pendentes: ${pend.length}`:"Nenhuma dose pendente para a idade"}</b>
       <ul className="pd">{pend.map(([b,v],i)=><li key={i}><b>{v[0]}</b> ({b}){rs(v[0])}</li>)}</ul>
       {enc.length>0&&<p className="muted">Só no SUS, encaminhar à UBS: {enc.join(", ")}.</p>}{prox&&<p className="muted">Próxima faixa: {prox}.</p>}
-      <div className="warn">Esquema atrasado não se reinicia: continue de onde parou, respeitando os intervalos mínimos (tela Quando voltar?). A influenza é anual e deve ser conferida pela data da última dose.</div></div>
+      <div className="warn">Esquema atrasado não se reinicia: continue de onde parou, respeitando os intervalos mínimos. A influenza é anual e deve ser conferida pela data da última dose.</div></div>
       {F.map((b,i)=>m>=T[i]&&b[1].some(v=>!oculto(v,i))&&<div key={i}><h3>{b[0]}</h3>{b[1].map((v,j)=>oculto(v,i)?null:<label className="ck" key={j}><input type="checkbox" checked={!!ck[key(i,j)]} disabled={soSus(v)} onChange={x=>setCk({...ck,[key(i,j)]:x.target.checked})}/><span><b>{v[0]}</b><small>{v[2]}</small>{rs(v[0])}</span></label>)}</div>)}</>}</>);
 }

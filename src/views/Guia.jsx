@@ -19,10 +19,7 @@ const normalizarBusca = (texto) =>
 export default function Guia() {
   const [consulta, setConsulta] = useState(() => sessionStorage.getItem("balcao-guia-busca") || "");
   const [marcaInicial] = useState(() => sessionStorage.getItem("balcao-guia-ficha") || "");
-  const [voltarAtendimento] = useState(() => sessionStorage.getItem("balcao-voltar-atendimento") || "");
-  useEffect(() => {
-    sessionStorage.removeItem("balcao-guia-busca");
-  }, []);
+  const [aberta, setAberta] = useState(() => "");
   const { mapa, guias } = indiceGuiaPublico;
   const termo = normalizarBusca(consulta);
   const termoBusca = termo === "meningite b" ? "meningococica acwy" : termo;
@@ -36,7 +33,6 @@ export default function Guia() {
     const camposFicha = ficha ? [
       ficha.card,
       ficha.selo,
-      ficha.comparativo,
       ...ficha.marcas.flatMap((marca) => [
         marca.produto,
         marca.fabricante,
@@ -64,10 +60,25 @@ export default function Guia() {
     ].filter(Boolean);
     return normalizarBusca(campos.join(" ")).includes(termoBusca);
   });
+  useEffect(() => {
+    if (!marcaInicial) return;
+    const ficha = Object.entries(FICHAS_PILOTO).find(([, dados]) =>
+      dados.marcas.some((marca) => marca.produto === marcaInicial)
+    );
+    if (ficha && nomes.includes(ficha[0].replace("Gripe (Influenza)", "Gripe (Influenza)"))) {
+      setAberta(ficha[0] === "Gripe (Influenza)" ? "Gripe (Influenza)" : ficha[0]);
+    }
+  }, [marcaInicial, nomes.join("|")]);
+  useEffect(() => {
+    if (!consulta) {
+      setAberta("");
+      return;
+    }
+    setAberta((atual) => nomes.includes(atual) ? atual : nomes[0] || "");
+  }, [consulta, nomes.join("|")]);
 
   return (
     <>
-      {voltarAtendimento && <button type="button" className="link-ficha" onClick={() => location.hash = voltarAtendimento.replace(/^#/, "")}>voltar ao atendimento</button>}
       <h2>Buscar vacina</h2>
       <label htmlFor="busca-guia-publico">Buscar vacina ou doença</label>
       <input
@@ -78,11 +89,34 @@ export default function Guia() {
         onChange={(evento) => setConsulta(evento.target.value)}
         style={{ width: "100%", marginBottom: 14 }}
       />
-      <div className="grid">
+      <div className="lista-vacinas">
         {nomes.length
           ? nomes.map((nome) => {
             const modelo = criarModeloCardGuia(nome, guias[nome]);
-            return <Card key={nome} {...modelo} v={rotularCard(nome, modelo.v)} diferencialNoCorpo fichaGuia marcaInicial={marcaInicial} />;
+            const estaAberta = aberta === nome;
+            const descricao = guias[nome]?.indicacoes?.join("; ") || modelo.v[1] || rotularCard(nome, modelo.v)[1];
+            return (
+              <div className="item-vacina" key={nome}>
+                <button
+                  type="button"
+                  className="botao-vacina"
+                  aria-expanded={estaAberta}
+                  aria-controls={`conteudo-vacina-${nome.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}
+                  onClick={() => setAberta((atual) => atual === nome ? "" : nome)}
+                >
+                  <span>
+                    <b>{nome}</b>
+                    <small>{descricao}</small>
+                  </span>
+                  <span className="chevron" aria-hidden="true">{estaAberta ? "⌃" : "⌄"}</span>
+                </button>
+                {estaAberta && (
+                  <div id={`conteudo-vacina-${nome.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}>
+                    <Card {...modelo} v={rotularCard(nome, modelo.v)} diferencialNoCorpo fichaGuia marcaInicial={marcaInicial} />
+                  </div>
+                )}
+              </div>
+            );
           })
           : <p className="muted">Nenhuma vacina encontrada. Tente outro termo.</p>}
       </div>
