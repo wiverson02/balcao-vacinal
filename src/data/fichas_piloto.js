@@ -1,14 +1,14 @@
 /**
  * Estrutura versionada das fichas piloto da Rodada G.
  * `origem` registra a fonte auditavel de cada bloco exibido.
- * @typedef {{produto:string,fabricante:string,idade_licenciada:string,via:string,esquema:Array<string>,contraindicacoes:Array<string>,triagem:Array<string>,coadministracao:Array<string>,reacoes_conduta:Array<string>,conservacao_preparo:Array<string>,sbim:Array<string>,fonte:{tipo:string,data_aprovacao:string,arquivo:string,url_origem:string,data_revisao:string,pdf_pendente?:boolean},origem:Object<string,string>,pdf_pendente?:boolean}} MarcaFicha
+ * @typedef {{produto:string,fabricante:string,idade_licenciada:string,via:string,esquema:Array<string>,contraindicacoes:Array<string>,precaucoes?:Array<string>,triagem:Array<string>,coadministracao:Array<string>,reacoes_conduta:Array<string>,conservacao_preparo:Array<string>,sbim:Array<string>,fonte:{tipo:string,data_aprovacao:string,arquivo:string,url_origem:string,data_revisao:string,pdf_pendente?:boolean},origem:Object<string,string>,pdf_pendente?:boolean}} MarcaFicha
  */
 
 const origemBula = "Bula do profissional de saúde";
 const revisao = "2026-12-16";
 
 const marcaResumida = (produto, fabricante, arquivo, dados) => ({
-  produto, fabricante, idade_licenciada: "", triagem: [], coadministracao: [],
+  produto, fabricante, idade_licenciada: "", precaucoes: [], triagem: [], coadministracao: [],
   reacoes_conduta: [], conservacao_preparo: [], sbim: [], origem: {},
   fonte: { tipo: origemBula, arquivo, data_revisao: revisao },
   ...dados,
@@ -48,27 +48,28 @@ export const FICHAS_PILOTO = {
     card: "Hepatite A", resumida: true,
     marcas: [marcaResumida("Vaqta®", "MSD", "/bulas/vaqta-msd.pdf", {
       esquema: ["2 doses, com 6 meses de intervalo; na criança, iniciar aos 12 meses."],
-      contraindicacoes: ["Na gestação, só se estritamente necessário, após avaliação de risco."],
+      contraindicacoes: ["Hipersensibilidade a qualquer componente da vacina."],
+      precaucoes: ["Na gestação, só se estritamente necessário, após avaliação de risco."],
       via: "",
-      origem: { esquema: "Calendário privado e SBIm criança e adolescente 2026/27", contraindicacoes: "Calendário privado: bula Vaqta®" },
+      origem: { esquema: "Calendário privado e SBIm criança e adolescente 2026/27", contraindicacoes: "Bula Vaqta®", precaucoes: "Bula Vaqta®" },
     })],
   },
   "Hepatites A e B": {
     card: "Hepatites A e B", resumida: true,
     marcas: [marcaResumida("Twinrix®", "GSK", "/bulas/twinrix-gsk.pdf", {
       esquema: ["Adolescente abaixo de 16 anos: 2 doses (0 e 6 meses). A partir de 16 anos: 3 doses (0, 1 e 6 meses).", "A partir de 12 meses, quem não tomou hepatite B no primeiro ano pode usar a formulação adulto em 2 doses (0 e 6 meses)."],
-      contraindicacoes: [],
+      contraindicacoes: ["Hipersensibilidade a qualquer componente ou a dose anterior."],
       via: "",
-      origem: { esquema: "Calendário privado e SBIm criança, adolescente e adulto 2026/27" },
+      origem: { esquema: "Calendário privado e SBIm criança, adolescente e adulto 2026/27", contraindicacoes: "Bula Twinrix®" },
     })],
   },
   "Rotavírus": {
     card: "Rotavírus", resumida: true,
     marcas: [marcaResumida("RotaTeq®", "MSD", "/bulas/rotateq-msd.pdf", {
       esquema: ["3 doses aos 2, 4 e 6 meses. Pela bula, de 6 a 32 semanas; primeira dose até 12 semanas."],
-      contraindicacoes: [],
+      contraindicacoes: ["Hipersensibilidade a dose anterior ou componente; intussuscepção prévia; imunodeficiência combinada grave."],
       via: "Via oral.",
-      origem: { esquema: "Calendário privado e intervalos: bula RotaTeq®", via: "Conteúdo fornecido para o lote 5" },
+      origem: { esquema: "Calendário privado e intervalos: bula RotaTeq®", contraindicacoes: "Bula RotaTeq®", via: "Conteúdo fornecido para o lote 5" },
     })],
   },
   "Tríplice viral": {
@@ -93,9 +94,9 @@ export const FICHAS_PILOTO = {
     card: "Febre tifoide", resumida: true,
     marcas: [marcaResumida("Typhim Vi®", "Sanofi", "/bulas/typhim-vi-sanofi.pdf", {
       esquema: ["Para viagem a área de risco: dose única a partir de 2 anos; revacinação em até 3 anos se o risco persistir."],
-      contraindicacoes: [],
+      contraindicacoes: ["Hipersensibilidade a qualquer componente ou reação grave a vacina com os mesmos componentes."],
       via: "SC ou IM.",
-      origem: { esquema: "Cadastro de produtos e avisos do card: bula", via: "Avisos do card: bula" },
+      origem: { esquema: "Cadastro de produtos e avisos do card: bula", contraindicacoes: "Bula Typhim Vi®", via: "Avisos do card: bula" },
     })],
   },
   "DTPa + VIP": {
@@ -192,14 +193,16 @@ export const FICHAS_PILOTO = {
       marcaResumida("Arexvy®", "GSK", "/bulas/arexvy-gsk.pdf", {
         ...vsrAdulto,
         esquema: [...vsrAdulto.esquema, "A partir de 18 anos."],
-        contraindicacoes: ["Não recomendada em gestante nem lactante. Perguntar se já teve Guillain-Barré."],
+        contraindicacoes: ["Hipersensibilidade a qualquer componente."],
+        precaucoes: ["Guillain-Barré prévio; gestação ou amamentação: avaliar antes de aplicar."],
         via: "IM no braço. Conservar de 2 a 8 °C; após preparar, usar em até 4 horas.",
         fonte: { tipo: origemBula, arquivo: "/bulas/arexvy-gsk.pdf", data_aprovacao: "10/08/2026", data_revisao: revisao },
       }),
       marcaResumida("Abrysvo®", "Pfizer", "/bulas/abrysvo-pfizer.pdf", {
         ...vsrAdulto,
         esquema: [...vsrAdulto.esquema, "De 18 a 59 anos, só com alto risco; a partir de 60 anos. É a mesma vacina da gestante, em outro card."],
-        contraindicacoes: ["Perguntar se já teve Guillain-Barré."],
+        contraindicacoes: ["Hipersensibilidade a qualquer componente."],
+        precaucoes: ["Guillain-Barré prévio; gestação ou amamentação: avaliar antes de aplicar."],
         via: "IM no braço. Conservar de 2 a 8 °C; após preparar, usar em até 4 horas.",
         fonte: { tipo: origemBula, arquivo: "/bulas/abrysvo-pfizer.pdf", data_aprovacao: "24/06/2026", data_revisao: revisao },
       }),
@@ -208,7 +211,7 @@ export const FICHAS_PILOTO = {
   HPV: {
     card: "HPV", resumida: true,
     marcas: [marcaResumida("Gardasil 9®", "MSD", "/bulas/gardasil-9-msd.pdf", {
-      esquema: ["9 a 14 anos: 2 doses (0 e 6 a 12 meses).", "A partir de 15 anos: 3 doses (0, 2 e 6 meses). Acima de 45 anos, só com avaliação médica."],
+      esquema: ["9 a 14 anos: 2 doses (0 e 6 a 12 meses).", "15 a 19 anos: 2 doses (0-6 meses), pela SBIm.", "A partir de 20 anos: 3 doses (0, 2 e 6 meses). Acima de 45 anos, só com avaliação médica."],
       contraindicacoes: ["Alergia grave a dose anterior ou componente; não aplicar na gestação. Amamentando pode aplicar."],
       via: "IM no deltoide ou na coxa. Observar cerca de 15 minutos sentado ou deitado, pois pode ocorrer desmaio, principalmente em adolescente.",
     })],
@@ -278,7 +281,7 @@ export const FICHAS_PILOTO = {
         esquema: ["6 semanas–<6 meses: 2 doses com intervalo de 2 meses + reforço aos 12 meses.", "6–<12 meses: 1 dose + reforço aos 12 meses, com ≥2 meses após a primária.", "A partir de 12 meses: dose única; reforço não rotineiro."],
         contraindicacoes: ["Alergia grave a dose anterior ou componente."],
         triagem: ["Doença febril aguda adia.", "Cautela na IM em trombocitopenia/transtorno de coagulação.", "Carreador: toxoide tetânico.", "Deficiência de complemento, asplenia ou inibidor do complemento terminal (ex.: eculizumabe): resposta pode ser inadequada — avaliação médica."],
-        coadministracao: ["Sem nota de redução pós-dTpa nesta bula. Ausência da nota não prova ausência de efeito."],
+        coadministracao: ["Um mês após a coadministração com dTpa, foram observados títulos menores para os antígenos da coqueluche; relevância clínica desconhecida."],
         reacoes_conduta: ["CONFERIR NA BULA"],
         conservacao_preparo: ["Pó liofilizado + seringa de diluente, dose 0,5 mL.", "Reconstituir e usar imediatamente; estabilidade demonstrada por até 8 h a 30 °C, mas uso tardio não recomendado.", "Geladeira 2–8 °C; não congelar; proteger da luz.", "Frasco fechado estável por 72 h entre 0–2 °C ou 8–25 °C."],
         sbim: ["Rotina 3-5-12 meses + reforço 5–6 anos e adolescente (SBIm)."],

@@ -43,6 +43,26 @@ describe("Balcão Vacinal - regressão da simplificação",()=>{
     );
   });
 
+  it("usa o mesmo corte SUS aos 10 anos no Início e na Caderneta, com dengue",()=>{
+    render(<App/>);
+    go("#inicio");
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"10"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    fireEvent.click(screen.getByRole("button",{name:"SUS"}));
+    expect(document.querySelector(".res").textContent).toContain("Adolescente");
+    expect([...document.querySelectorAll("article.c .card-heading b")].some(item=>item.textContent==="Dengue")).toBe(true);
+
+    go("#caderneta");
+    fireEvent.click(screen.getByRole("button",{name:"SUS"}));
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"9"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"11"}});
+    const temDengue=()=>[...document.querySelectorAll(".ck b")].some(item=>item.textContent==="Dengue");
+    expect(temDengue()).toBe(false);
+    fireEvent.change(screen.getByLabelText(/^Anos/),{target:{value:"10"}});
+    fireEvent.change(screen.getByLabelText(/^Meses/),{target:{value:"0"}});
+    expect(temDengue()).toBe(true);
+  });
+
   it("Buscar vacina começa fechada e abre somente o item escolhido",()=>{
     render(<App/>);go("#guia");
     expect(document.querySelectorAll("article.c")).toHaveLength(0);

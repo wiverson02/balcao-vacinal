@@ -92,6 +92,7 @@ export default function FichaPiloto({ card, marcaInicial, drawer = false, idadeT
             <h3>Pode aplicar hoje?</h3>
             <Linha titulo="Contraindicações" valor={marca.contraindicacoes} />
           </>}
+          {marca.precaucoes?.length > 0 && <Linha titulo="Precauções" valor={marca.precaucoes} />}
           <h3>Esquema básico</h3>
           <Linha titulo="" valor={marca.esquema} />
           {marca.via && <>

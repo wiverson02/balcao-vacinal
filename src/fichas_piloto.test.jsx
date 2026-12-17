@@ -74,6 +74,51 @@ describe("fichas piloto da Rodada G", () => {
     }
   });
 
+  it.each([
+    ["Rotavírus", "Hipersensibilidade a dose anterior ou componente; intussuscepção prévia; imunodeficiência combinada grave."],
+    ["Hepatites A e B", "Hipersensibilidade a qualquer componente ou a dose anterior."],
+    ["Febre tifoide", "Hipersensibilidade a qualquer componente ou reação grave a vacina com os mesmos componentes."],
+    ["Hepatite A", "Hipersensibilidade a qualquer componente da vacina."],
+  ])("exibe a contraindicação básica de %s", (nome, contraindicacao) => {
+    const { unmount } = render(<FichaPiloto card={nome} />);
+    expect(screen.getByText("Pode aplicar hoje?")).toBeTruthy();
+    expect(screen.getByText(contraindicacao)).toBeTruthy();
+    unmount();
+  });
+
+  it("separa contraindicação e precaução nas fichas adultas de VSR", () => {
+    for (const produto of ["Arexvy®", "Abrysvo®"]) {
+      const marca = FICHAS_PILOTO.VSR.marcas.find((item) => item.produto === produto);
+      expect(marca.contraindicacoes).toEqual(["Hipersensibilidade a qualquer componente."]);
+      expect(marca.precaucoes).toEqual(["Guillain-Barré prévio; gestação ou amamentação: avaliar antes de aplicar."]);
+      const { unmount } = render(<FichaPiloto card="VSR" marcaInicial={produto} />);
+      expect(screen.getByText("Pode aplicar hoje?")).toBeTruthy();
+      expect(screen.getByText("Precauções")).toBeTruthy();
+      expect(screen.getByText(marca.precaucoes[0])).toBeTruthy();
+      unmount();
+    }
+  });
+
+  it("mantém card e ficha HPV concisos e alinhados para 15 a 19 anos", () => {
+    const card = calendario.privada.grupos.Adolescente.find((item) => item[0] === "HPV");
+    const ficha = FICHAS_PILOTO.HPV.marcas[0];
+    expect(card[2]).toContain("2 doses (0-6 meses)");
+    expect(card[2]).toContain("pela SBIm");
+    expect(card[2]).not.toContain("HPV4");
+    expect(ficha.esquema).toContain("15 a 19 anos: 2 doses (0-6 meses), pela SBIm.");
+    render(<FichaPiloto card="HPV" />);
+    expect(document.querySelector(".ficha-piloto").textContent).toContain("15 a 19 anos: 2 doses (0-6 meses), pela SBIm.");
+  });
+
+  it("corrige a coadministração oculta de Nimenrix com dTpa sem exibi-la na ficha", () => {
+    const nimenrix = FICHAS_PILOTO["Meningocócica ACWY"].marcas.find((item) => item.produto === "Nimenrix®");
+    expect(nimenrix.coadministracao).toEqual([
+      "Um mês após a coadministração com dTpa, foram observados títulos menores para os antígenos da coqueluche; relevância clínica desconhecida.",
+    ]);
+    render(<FichaPiloto card="Meningocócica ACWY" marcaInicial="Nimenrix®" />);
+    expect(document.querySelector(".ficha-piloto").textContent).not.toContain("títulos menores");
+  });
+
   it("cada aba piloto usa o href padronizado e troca a marca junto com a data", () => {
     render(<FichaPiloto card="Meningocócica ACWY" />);
     let link = screen.getByRole("link", { name: /Bula completa \(PDF\)/ });
@@ -196,7 +241,7 @@ describe("fichas piloto da Rodada G", () => {
   });
 
   it.each([
-    ["HPV", ["9 a 14 anos", "6 a 12 meses", "15 anos", "0, 2 e 6 meses", "45 anos", "gestação", "Amamentando", "15 minutos"]],
+    ["HPV", ["9 a 14 anos", "6 a 12 meses", "15 a 19 anos", "2 doses (0-6 meses)", "20 anos", "0, 2 e 6 meses", "45 anos", "gestação", "Amamentando", "15 minutos"]],
     ["Herpes-zóster recombinante", ["2 e 6 meses", "50 anos", "18 anos", "resolução do episódio", "não reinicia", "Guillain-Barré", "nunca SC", "mal-estar"]],
     ["Pneumocócica conjugada", ["2, 4 e 6 meses", "12 meses", "50 anos", "comorbidade", "toxoide diftérico", "IM"]],
     ["Meningocócica B", ["3 e 5 meses", "12 e 15 meses", "2 anos", "1 mês", "benefício", "nunca SC", "Febre"]],
@@ -257,8 +302,8 @@ describe("fichas piloto da Rodada G", () => {
     ["Nirsevimabe (VSR)", "Beyfortus®", "beyfortus-sanofi.pdf", ["ao nascer", "menos de 5 kg, 50 mg", "5 kg ou mais, 100 mg", "antes de 1 ano", "quase 2 anos", "maior risco: 200 mg", "Alergia grave a componente", "IM na coxa", "mesma visita", "local diferente", "2 a 8 °C", "não congelar", "8 horas", "não volta para a geladeira"]],
     ["Hexavalente", "Hexaxim®", "hexaxim-sanofi.pdf", ["2, 4 e 6 meses", "15 meses", "6 semanas", "Alergia grave", "encefalopatia até 7 dias", "pertussis", "fenilalanina", "fenilcetonúria", "IM", "2 a 8 °C", "não congelar"]],
     ["Hexavalente", "Infanrix Hexa®", "infanrix-hexa-gsk.pdf", ["2, 4 e 6 meses", "15 meses", "2 meses", "Alergia grave", "encefalopatia até 7 dias", "pertussis", "IM", "2 a 8 °C", "não congelar", "após preparar, aplicar logo"]],
-    ["VSR", "Arexvy®", "arexvy-gsk.pdf", ["Dose única IM no braço", "15 minutos", "18 anos", "gestante", "lactante", "Guillain-Barré", "2 a 8 °C", "até 4 horas"]],
-    ["VSR", "Abrysvo®", "abrysvo-pfizer.pdf", ["Dose única IM no braço", "15 minutos", "18 a 59 anos", "alto risco", "60 anos", "mesma vacina da gestante", "Guillain-Barré", "2 a 8 °C", "até 4 horas"]],
+    ["VSR", "Arexvy®", "arexvy-gsk.pdf", ["Dose única IM no braço", "15 minutos", "18 anos", "gestação", "amamentação", "Guillain-Barré", "2 a 8 °C", "até 4 horas"]],
+    ["VSR", "Abrysvo®", "abrysvo-pfizer.pdf", ["Dose única IM no braço", "15 minutos", "18 a 59 anos", "alto risco", "60 anos", "mesma vacina da gestante", "gestação", "amamentação", "Guillain-Barré", "2 a 8 °C", "até 4 horas"]],
   ])("exibe conteúdo e PDF da ficha %s, marca %s", (nome, produto, arquivo, trechos) => {
     render(<FichaPiloto card={nome} />);
     const marca = FICHAS_PILOTO[nome].marcas.find((item) => item.produto === produto);
@@ -281,7 +326,7 @@ describe("fichas piloto da Rodada G", () => {
 
   it.each([
     ["Hexavalente", "Hexaxim®", "Infanrix Hexa®", "fenilcetonúria", "após preparar, aplicar logo", "/bulas/infanrix-hexa-gsk.pdf"],
-    ["VSR", "Arexvy®", "Abrysvo®", "gestante nem lactante", "só com alto risco", "/bulas/abrysvo-pfizer.pdf"],
+    ["VSR", "Arexvy®", "Abrysvo®", "A partir de 18 anos.", "só com alto risco", "/bulas/abrysvo-pfizer.pdf"],
   ])("troca ficha e PDF entre as marcas de %s", (nome, primeira, segunda, textoPrimeira, textoSegunda, pdf) => {
     render(<FichaPiloto card={nome} />);
     expect(document.querySelector(".ficha-piloto").textContent).toContain(textoPrimeira);
@@ -435,9 +480,10 @@ describe("fichas piloto da Rodada G", () => {
     }
   });
 
-  it("não mostra seções vazias quando dados da ficha não estão confirmados", () => {
+  it("exibe a contraindicação preenchida de Twinrix sem seções vazias", () => {
     render(<FichaPiloto card="Hepatites A e B" />);
-    expect(screen.queryByText("Pode aplicar hoje?")).toBeNull();
+    expect(screen.getByText("Pode aplicar hoje?")).toBeTruthy();
+    expect(screen.getByText("Hipersensibilidade a qualquer componente ou a dose anterior.")).toBeTruthy();
     expect(screen.queryByText("Aplicação")).toBeNull();
     expect(screen.queryByText("Reações esperadas")).toBeNull();
     expect(screen.getByText("Esquema básico")).toBeTruthy();
